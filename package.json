@@ -1,0 +1,24 @@
+{
+  "name": "trend-vs-your-bodyshape",
+  "version": "1.0.0",
+  "description": "Videos and posts for the \"Trend vs Your Body Shape\" series (Refind Her. Restyle her.), made with [ContentSkills by Blotato](https://github.com/blotato/contentskills).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gfs-123/trend-vs-your-bodyshape.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/gfs-123/trend-vs-your-bodyshape/issues"
+  },
+  "homepage": "https://github.com/gfs-123/trend-vs-your-bodyshape#readme",
+  "private": "true",
+  "dependencies": {
+    "hyperframes": "^0.9.107"
+  }
+}
