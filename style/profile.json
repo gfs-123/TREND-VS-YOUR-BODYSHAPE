@@ -1,0 +1,74 @@
+{
+  "name": "Editorial talkback (brand: cream, gold, black)",
+  "made": "2026-11-29",
+  "colors": {
+    "accent": "#B99042",
+    "accent2": "#111111",
+    "accent3": "#F6F1E7",
+    "ink": "#111111",
+    "paper": "#F6F1E7"
+  },
+  "fonts": {
+    "display": "Montserrat",
+    "text": "Montserrat"
+  },
+  "captions": {
+    "font": "Montserrat",
+    "weight": 500,
+    "size": 4.4,
+    "case": "lower",
+    "color": "#111111",
+    "tracking": 0,
+    "highlight": {
+      "mode": "none"
+    },
+    "background": {
+      "mode": "box",
+      "color": "#FFFFFF",
+      "opacity": 1,
+      "radius": 0
+    },
+    "future": "hide",
+    "words": 4,
+    "shadow": false
+  },
+  "grade": {
+    "warmth": 0.02,
+    "saturation": 0,
+    "contrast": 0.04,
+    "brightness": 0,
+    "fade": 0.02,
+    "grain": 0,
+    "vignette": 0.05
+  },
+  "pace": {
+    "cutsPerSecond": 0.5,
+    "medianShot": 1.8,
+    "textOnScreen": 0.7
+  },
+  "notes": [
+    "From the user's reference reel (style/references/editorial-talkback/reference.md).",
+    "Hook: heavy lowercase white words stacked one per line in the middle of a full-bleed photo.",
+    "Statement words: big Montserrat 500 capitals, hyphenated over two lines, off-centre, in the accent with a soft shadow (fashion piece overlays/editorial-photo).",
+    "Captions: lowercase black on white highlight boxes, wiped in left to right, mid-left.",
+    "Thin double-headed arrows crossing in an X over a photo; a blurred-photo moment; a handwritten journal page (overlays/notebook-card) to close.",
+    "Brand: cream #F6F1E7, gold #B99042, black #111111. Never yellow: the reel's yellow and red become gold."
+  ],
+  "prefs": [
+    {
+      "note": "never yellow; brand palette cream #F6F1E7, gold #B99042, black #111111",
+      "date": "2026-11-29",
+      "project": "pyjama-party-trend"
+    },
+    {
+      "note": "never say 'weight loss', 'hide' or 'slim'; body-shape figures are kind and illustrated",
+      "date": "2026-11-29",
+      "project": "pyjama-party-trend"
+    },
+    {
+      "note": "body-shape base figure: one woman about 55, brunette chic bob (not silver: most women dye their hair), same face, hair and pose in every beat; only the clothes change",
+      "date": "2026-11-29",
+      "project": "pyjama-party-trend"
+    }
+  ]
+}

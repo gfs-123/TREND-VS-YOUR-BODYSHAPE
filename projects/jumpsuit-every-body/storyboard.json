@@ -1,0 +1,774 @@
+{
+ "title": "One look, every body over 50",
+ "theme": "fashion",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "captions": "ink-bar",
+ "lead": 0,
+ "autoSounds": true,
+ "voice": {
+  "provider": "kokoro",
+  "voice": "af_maple",
+  "speed": 1.05
+ },
+ "sections": [
+  {
+   "id": "hook",
+   "title": "The look, on every body",
+   "shots": [
+    "hook",
+    "hook2"
+   ],
+   "job": "hook"
+  },
+  {
+   "id": "formula",
+   "title": "The formula, piece by piece",
+   "shots": [
+    "formula"
+   ],
+   "job": "proof"
+  },
+  {
+   "id": "shapes",
+   "title": "Five body shapes, one fix each",
+   "shots": [
+    "hourglass",
+    "pear",
+    "apple",
+    "rectangle",
+    "inverted"
+   ],
+   "job": "demo"
+  },
+  {
+   "id": "secret",
+   "title": "The over-50 secret: tailoring",
+   "shots": [
+    "secret",
+    "fit"
+   ],
+   "job": "payoff"
+  },
+  {
+   "id": "ask",
+   "title": "Comment JUMPSUIT",
+   "shots": [
+    "cta"
+   ],
+   "job": "ask"
+  }
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "narration": "This one look works on every body over fifty.",
+   "duration": 2.978,
+   "emphasis": {
+    "every": 3,
+    "body": 2,
+    "fifty": 2
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 1.368,
+      "amp": 0.6
+     },
+     {
+      "at": 1.711,
+      "amp": 0.4
+     },
+     {
+      "at": 2.297,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "impact",
+     "at": 1.368,
+     "gain": -15
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "frames": "projects/jumpsuit-every-body/assets/clip/{n}.jpg",
+       "count": 121,
+       "fps": 24,
+       "start": 0,
+       "speed": 1,
+       "words": [
+        {
+         "text": "One look",
+         "at": 0.293,
+         "face": "tall"
+        },
+        {
+         "text": "Every body",
+         "at": 1.368
+        },
+        {
+         "text": "Over 50",
+         "at": 2.297,
+         "face": "tall"
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    },
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "frames": "projects/jumpsuit-every-body/assets/clip/{n}.jpg",
+       "count": 121,
+       "fps": 24,
+       "layout": "full",
+       "words": [
+        {
+         "text": "Every body",
+         "at": 1.368
+        }
+       ]
+      }
+     },
+     "status": "rejected"
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "narration": "Here's how to make it hot on yours.",
+   "duration": 2.146,
+   "emphasis": {
+    "hot": 3,
+    "yours": 2
+   },
+   "transition": {
+    "name": "whip_pan",
+    "seconds": 0.25
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.904,
+      "amp": 0.6
+     },
+     {
+      "at": 1.304,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "frames": "projects/jumpsuit-every-body/assets/clip/{n}.jpg",
+       "count": 121,
+       "fps": 24,
+       "layout": "full",
+       "start": 2.2,
+       "speed": 0.8,
+       "push": 0.06,
+       "words": [
+        {
+         "text": "Hot",
+         "at": 0.904
+        },
+        {
+         "text": "On yours",
+         "at": 1.304,
+         "face": "tall"
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "narration": "The formula: an olive jumpsuit, a slouchy black bag, gold hoops, and a low mule.",
+   "duration": 5.045,
+   "emphasis": {
+    "formula": 2,
+    "olive": 1,
+    "bag": 1,
+    "hoops": 1,
+    "mule": 1
+   },
+   "transition": {
+    "name": "soft_zoom",
+    "seconds": 0.3
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.208,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "still": "projects/jumpsuit-every-body/assets/look.jpg",
+       "card": {
+        "x": 110,
+        "y": 290,
+        "w": 860
+       },
+       "kicker": "The formula",
+       "notes": [
+        {
+         "text": "Olive jumpsuit",
+         "sub": "Stand collar, wide leg",
+         "at": 1.123,
+         "px": 0.53,
+         "py": 0.55,
+         "onCard": true,
+         "side": "right",
+         "ly": 900
+        },
+        {
+         "text": "Slouchy black bag",
+         "at": 2.198,
+         "px": 0.4,
+         "py": 0.43,
+         "onCard": true,
+         "side": "left",
+         "ly": 700
+        },
+        {
+         "text": "Gold hoops",
+         "at": 3.298,
+         "px": 0.56,
+         "py": 0.165,
+         "onCard": true,
+         "side": "right",
+         "ly": 480
+        },
+        {
+         "text": "Low mule",
+         "at": 4.323,
+         "px": 0.51,
+         "py": 0.93,
+         "onCard": true,
+         "side": "left",
+         "ly": 1300
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "hourglass",
+   "narration": "Hourglass? Add a thin belt at your natural waist.",
+   "duration": 3.113,
+   "emphasis": {
+    "hourglass": 3,
+    "belt": 2,
+    "waist": 2
+   },
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.108,
+      "amp": 0.6
+     },
+     {
+      "at": 1.433,
+      "amp": 0.4
+     },
+     {
+      "at": 2.308,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/body-shape",
+      "props": {
+       "of": 5,
+       "guideAt": 0.3,
+       "shape": "hourglass",
+       "name": "Hourglass",
+       "index": 1,
+       "fix": "belt",
+       "fixAt": 1.433,
+       "tips": [
+        {
+         "text": "Thin black belt",
+         "at": 1.183
+        },
+        {
+         "text": "At the natural waist",
+         "at": 1.883
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "pear",
+   "narration": "Pear? Add a cropped jacket to build your shoulders, and keep the leg wide.",
+   "duration": 3.954,
+   "emphasis": {
+    "pear": 3,
+    "jacket": 2,
+    "wide": 2
+   },
+   "transition": {
+    "name": "whip_pan",
+    "seconds": 0.25
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.083,
+      "amp": 0.6
+     },
+     {
+      "at": 1.133,
+      "amp": 0.4
+     },
+     {
+      "at": 3.188,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/body-shape",
+      "props": {
+       "of": 5,
+       "guideAt": 0.3,
+       "shape": "pear",
+       "name": "Pear",
+       "index": 2,
+       "fix": "jacket",
+       "fixAt": 0.833,
+       "tips": [
+        {
+         "text": "Cropped black jacket",
+         "at": 0.833
+        },
+        {
+         "text": "Keep the wide leg",
+         "at": 2.638
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "apple",
+   "narration": "Apple? Skip the belt. Open the collar into a deep V, and let it skim, not cling.",
+   "duration": 4.83,
+   "emphasis": {
+    "apple": 3,
+    "skip": 2,
+    "deep": 2,
+    "skim": 2
+   },
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.087,
+      "amp": 0.6
+     },
+     {
+      "at": 0.487,
+      "amp": 0.4
+     },
+     {
+      "at": 2.572,
+      "amp": 0.4
+     },
+     {
+      "at": 3.472,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/body-shape",
+      "props": {
+       "of": 5,
+       "guideAt": 0.3,
+       "shape": "apple",
+       "name": "Apple",
+       "index": 3,
+       "fix": "deep-v",
+       "fixAt": 2.572,
+       "tips": [
+        {
+         "text": "Skip the belt",
+         "at": 0.487
+        },
+        {
+         "text": "Open it to a deep V",
+         "at": 2.572
+        },
+        {
+         "text": "Skim, don't cling",
+         "at": 3.472
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "rectangle",
+   "narration": "Rectangle? Create curves with a wide belt, and roll the hem to the ankle.",
+   "duration": 4.304,
+   "emphasis": {
+    "rectangle": 3,
+    "curves": 2,
+    "belt": 2
+   },
+   "transition": {
+    "name": "whip_pan",
+    "seconds": 0.25
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.108,
+      "amp": 0.6
+     },
+     {
+      "at": 1.213,
+      "amp": 0.4
+     },
+     {
+      "at": 2.113,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/body-shape",
+      "props": {
+       "of": 5,
+       "guideAt": 0.3,
+       "shape": "rectangle",
+       "name": "Rectangle",
+       "index": 4,
+       "fix": "wide-belt",
+       "fixAt": 1.788,
+       "tips": [
+        {
+         "text": "Wide belt for curves",
+         "at": 1.788
+        },
+        {
+         "text": "Hem at the ankle",
+         "at": 2.843
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "inverted",
+   "narration": "Inverted triangle? Soften your shoulders with a cap sleeve, and go fuller in the leg.",
+   "duration": 4.541,
+   "emphasis": {
+    "inverted": 3,
+    "soften": 2,
+    "fuller": 2
+   },
+   "transition": {
+    "name": "punch_zoom",
+    "seconds": 0.2
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0,
+      "amp": 0.6
+     },
+     {
+      "at": 0.884,
+      "amp": 0.4
+     },
+     {
+      "at": 3.283,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/body-shape",
+      "props": {
+       "of": 5,
+       "guideAt": 0.3,
+       "shape": "inverted",
+       "name": "Inverted Triangle",
+       "index": 5,
+       "fix": "cap-sleeve",
+       "fixAt": 2.315,
+       "tips": [
+        {
+         "text": "Soft cap sleeve",
+         "at": 2.315
+        },
+        {
+         "text": "Fuller wide leg",
+         "at": 3.283
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "secret",
+   "narration": "And the over-fifty secret?",
+   "duration": 1.989,
+   "emphasis": {
+    "secret": 3
+   },
+   "transition": {
+    "name": "colour_burst",
+    "seconds": 0.35
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 1.004,
+      "amp": 0.6
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "riser",
+     "at": -0.196,
+     "gain": -18
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "frames": "projects/jumpsuit-every-body/assets/clip/{n}.jpg",
+       "count": 121,
+       "fps": 24,
+       "start": 3.4,
+       "speed": 0.7,
+       "words": [
+        {
+         "text": "The secret",
+         "at": 1.004
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "fit",
+   "narration": "Tailoring. Hem it to show your ankle, and keep the gold near your face.",
+   "duration": 3.741,
+   "emphasis": {
+    "tailoring": 3,
+    "ankle": 2,
+    "face": 2
+   },
+   "transition": {
+    "name": "soft_zoom",
+    "seconds": 0.25
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.083,
+      "amp": 0.6
+     },
+     {
+      "at": 1.493,
+      "amp": 0.4
+     },
+     {
+      "at": 2.963,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "impact",
+     "at": 0.083,
+     "gain": -15
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "still": "projects/jumpsuit-every-body/assets/look.jpg",
+       "card": {
+        "x": 110,
+        "y": 290,
+        "w": 860
+       },
+       "kicker": "Tailoring",
+       "notes": [
+        {
+         "text": "Show the ankle",
+         "at": 1.493,
+         "px": 0.51,
+         "py": 0.9,
+         "onCard": true,
+         "side": "left",
+         "ly": 1260
+        },
+        {
+         "text": "Gold near the face",
+         "at": 2.388,
+         "px": 0.56,
+         "py": 0.165,
+         "onCard": true,
+         "side": "right",
+         "ly": 580
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "narration": "Comment JUMPSUIT, and I'll send you the exact pieces.",
+   "duration": 3.613,
+   "emphasis": {
+    "jumpsuit": 3,
+    "pieces": 2
+   },
+   "transition": {
+    "name": "whip_pan",
+    "seconds": 0.25
+   },
+   "camera": {
+    "push": 0.008,
+    "kicks": [
+     {
+      "at": 0.433,
+      "amp": 0.6
+     },
+     {
+      "at": 2.183,
+      "amp": 0.4
+     }
+    ]
+   },
+   "sounds": [
+    {
+     "name": "ding",
+     "at": 0.633,
+     "gain": -17
+    }
+   ],
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/clip-reel",
+      "props": {
+       "frames": "projects/jumpsuit-every-body/assets/clip/{n}.jpg",
+       "count": 121,
+       "fps": 24,
+       "start": 1,
+       "speed": 0.9,
+       "words": [
+        {
+         "text": "Comment",
+         "at": 0.108,
+         "face": "tall"
+        },
+        {
+         "text": "Jumpsuit",
+         "at": 0.433
+        }
+       ]
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  }
+ ]
+}

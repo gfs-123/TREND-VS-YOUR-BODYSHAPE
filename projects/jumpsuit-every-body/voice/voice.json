@@ -1,0 +1,735 @@
+{
+  "provider": "kokoro",
+  "voice": "af_maple",
+  "speed": 1.05,
+  "shots": {
+    "hook": {
+      "text": "This one look works on every body over fifty.",
+      "file": "hook.wav",
+      "duration": 2.688,
+      "timing": "spread",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.0,
+          "end": 0.293
+        },
+        {
+          "text": "one",
+          "start": 0.293,
+          "end": 0.538
+        },
+        {
+          "text": "look",
+          "start": 0.538,
+          "end": 0.831
+        },
+        {
+          "text": "works",
+          "start": 0.831,
+          "end": 1.173
+        },
+        {
+          "text": "on",
+          "start": 1.173,
+          "end": 1.368
+        },
+        {
+          "text": "every",
+          "start": 1.368,
+          "end": 1.711
+        },
+        {
+          "text": "body",
+          "start": 1.711,
+          "end": 2.004
+        },
+        {
+          "text": "over",
+          "start": 2.004,
+          "end": 2.297
+        },
+        {
+          "text": "fifty.",
+          "start": 2.297,
+          "end": 2.688
+        }
+      ]
+    },
+    "hook2": {
+      "text": "Here's how to make it hot on yours.",
+      "file": "hook2.wav",
+      "duration": 1.886,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.104,
+          "end": 0.354,
+          "text": "Here's"
+        },
+        {
+          "start": 0.404,
+          "end": 0.529,
+          "text": "how"
+        },
+        {
+          "start": 0.554,
+          "end": 0.604,
+          "text": "to"
+        },
+        {
+          "start": 0.629,
+          "end": 0.779,
+          "text": "make"
+        },
+        {
+          "start": 0.804,
+          "end": 0.854,
+          "text": "it"
+        },
+        {
+          "start": 0.904,
+          "end": 1.129,
+          "text": "hot"
+        },
+        {
+          "start": 1.154,
+          "end": 1.254,
+          "text": "on"
+        },
+        {
+          "start": 1.304,
+          "end": 1.856,
+          "text": "yours."
+        }
+      ]
+    },
+    "formula": {
+      "text": "The formula: an olive jumpsuit, a slouchy black bag, gold hoops, and a low mule.",
+      "file": "formula.wav",
+      "duration": 4.755,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.083,
+          "end": 0.158,
+          "text": "The"
+        },
+        {
+          "start": 0.208,
+          "end": 0.808,
+          "text": "formula:"
+        },
+        {
+          "start": 0.973,
+          "end": 1.048,
+          "text": "an"
+        },
+        {
+          "start": 1.123,
+          "end": 1.373,
+          "text": "olive"
+        },
+        {
+          "start": 1.423,
+          "end": 1.973,
+          "text": "jumpsuit,"
+        },
+        {
+          "start": 2.073,
+          "end": 2.123,
+          "text": "a"
+        },
+        {
+          "start": 2.198,
+          "end": 2.573,
+          "text": "slouchy"
+        },
+        {
+          "start": 2.623,
+          "end": 2.848,
+          "text": "black"
+        },
+        {
+          "start": 2.898,
+          "end": 3.198,
+          "text": "bag,"
+        },
+        {
+          "start": 3.298,
+          "end": 3.523,
+          "text": "gold"
+        },
+        {
+          "start": 3.548,
+          "end": 3.848,
+          "text": "hoops,"
+        },
+        {
+          "start": 3.898,
+          "end": 3.973,
+          "text": "and"
+        },
+        {
+          "start": 3.998,
+          "end": 4.048,
+          "text": "a"
+        },
+        {
+          "start": 4.098,
+          "end": 4.273,
+          "text": "low"
+        },
+        {
+          "start": 4.323,
+          "end": 4.755,
+          "text": "mule."
+        }
+      ]
+    },
+    "hourglass": {
+      "text": "Hourglass? Add a thin belt at your natural waist.",
+      "file": "hourglass.wav",
+      "duration": 2.863,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.108,
+          "end": 0.708,
+          "text": "Hourglass?"
+        },
+        {
+          "start": 0.858,
+          "end": 1.008,
+          "text": "Add"
+        },
+        {
+          "start": 1.033,
+          "end": 1.083,
+          "text": "a"
+        },
+        {
+          "start": 1.183,
+          "end": 1.383,
+          "text": "thin"
+        },
+        {
+          "start": 1.433,
+          "end": 1.658,
+          "text": "belt"
+        },
+        {
+          "start": 1.708,
+          "end": 1.758,
+          "text": "at"
+        },
+        {
+          "start": 1.783,
+          "end": 1.858,
+          "text": "your"
+        },
+        {
+          "start": 1.883,
+          "end": 2.258,
+          "text": "natural"
+        },
+        {
+          "start": 2.308,
+          "end": 2.823,
+          "text": "waist."
+        }
+      ]
+    },
+    "pear": {
+      "text": "Pear? Add a cropped jacket to build your shoulders, and keep the leg wide.",
+      "file": "pear.wav",
+      "duration": 3.694,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.083,
+          "end": 0.408,
+          "text": "Pear?"
+        },
+        {
+          "start": 0.583,
+          "end": 0.733,
+          "text": "Add"
+        },
+        {
+          "start": 0.758,
+          "end": 0.783,
+          "text": "a"
+        },
+        {
+          "start": 0.833,
+          "end": 1.108,
+          "text": "cropped"
+        },
+        {
+          "start": 1.133,
+          "end": 1.458,
+          "text": "jacket"
+        },
+        {
+          "start": 1.508,
+          "end": 1.558,
+          "text": "to"
+        },
+        {
+          "start": 1.608,
+          "end": 1.783,
+          "text": "build"
+        },
+        {
+          "start": 1.808,
+          "end": 1.883,
+          "text": "your"
+        },
+        {
+          "start": 1.933,
+          "end": 2.383,
+          "text": "shoulders,"
+        },
+        {
+          "start": 2.513,
+          "end": 2.588,
+          "text": "and"
+        },
+        {
+          "start": 2.638,
+          "end": 2.813,
+          "text": "keep"
+        },
+        {
+          "start": 2.838,
+          "end": 2.913,
+          "text": "the"
+        },
+        {
+          "start": 2.963,
+          "end": 3.138,
+          "text": "leg"
+        },
+        {
+          "start": 3.188,
+          "end": 3.664,
+          "text": "wide."
+        }
+      ]
+    },
+    "apple": {
+      "text": "Apple? Skip the belt. Open the collar into a deep V, and let it skim, not cling.",
+      "file": "apple.wav",
+      "duration": 4.54,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.087,
+          "end": 0.412,
+          "text": "Apple?"
+        },
+        {
+          "start": 0.487,
+          "end": 0.687,
+          "text": "Skip"
+        },
+        {
+          "start": 0.712,
+          "end": 0.762,
+          "text": "the"
+        },
+        {
+          "start": 0.812,
+          "end": 1.262,
+          "text": "belt."
+        },
+        {
+          "start": 1.472,
+          "end": 1.722,
+          "text": "Open"
+        },
+        {
+          "start": 1.747,
+          "end": 1.797,
+          "text": "the"
+        },
+        {
+          "start": 1.847,
+          "end": 2.222,
+          "text": "collar"
+        },
+        {
+          "start": 2.247,
+          "end": 2.422,
+          "text": "into"
+        },
+        {
+          "start": 2.447,
+          "end": 2.497,
+          "text": "a"
+        },
+        {
+          "start": 2.572,
+          "end": 2.772,
+          "text": "deep"
+        },
+        {
+          "start": 2.822,
+          "end": 3.022,
+          "text": "V,"
+        },
+        {
+          "start": 3.097,
+          "end": 3.172,
+          "text": "and"
+        },
+        {
+          "start": 3.197,
+          "end": 3.297,
+          "text": "let"
+        },
+        {
+          "start": 3.322,
+          "end": 3.397,
+          "text": "it"
+        },
+        {
+          "start": 3.472,
+          "end": 3.797,
+          "text": "skim,"
+        },
+        {
+          "start": 3.872,
+          "end": 4.022,
+          "text": "not"
+        },
+        {
+          "start": 4.072,
+          "end": 4.54,
+          "text": "cling."
+        }
+      ]
+    },
+    "rectangle": {
+      "text": "Rectangle? Create curves with a wide belt, and roll the hem to the ankle.",
+      "file": "rectangle.wav",
+      "duration": 4.014,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.108,
+          "end": 0.633,
+          "text": "Rectangle?"
+        },
+        {
+          "start": 0.813,
+          "end": 1.163,
+          "text": "Create"
+        },
+        {
+          "start": 1.213,
+          "end": 1.513,
+          "text": "curves"
+        },
+        {
+          "start": 1.538,
+          "end": 1.638,
+          "text": "with"
+        },
+        {
+          "start": 1.663,
+          "end": 1.713,
+          "text": "a"
+        },
+        {
+          "start": 1.788,
+          "end": 2.063,
+          "text": "wide"
+        },
+        {
+          "start": 2.113,
+          "end": 2.563,
+          "text": "belt,"
+        },
+        {
+          "start": 2.718,
+          "end": 2.793,
+          "text": "and"
+        },
+        {
+          "start": 2.843,
+          "end": 3.043,
+          "text": "roll"
+        },
+        {
+          "start": 3.068,
+          "end": 3.118,
+          "text": "the"
+        },
+        {
+          "start": 3.168,
+          "end": 3.343,
+          "text": "hem"
+        },
+        {
+          "start": 3.393,
+          "end": 3.443,
+          "text": "to"
+        },
+        {
+          "start": 3.468,
+          "end": 3.543,
+          "text": "the"
+        },
+        {
+          "start": 3.593,
+          "end": 4.014,
+          "text": "ankle."
+        }
+      ]
+    },
+    "inverted": {
+      "text": "Inverted triangle? Soften your shoulders with a cap sleeve, and go fuller in the leg.",
+      "file": "inverted.wav",
+      "duration": 4.251,
+      "timing": "spread",
+      "words": [
+        {
+          "text": "Inverted",
+          "start": 0.0,
+          "end": 0.421
+        },
+        {
+          "text": "triangle?",
+          "start": 0.421,
+          "end": 0.884
+        },
+        {
+          "text": "Soften",
+          "start": 0.884,
+          "end": 1.221
+        },
+        {
+          "text": "your",
+          "start": 1.221,
+          "end": 1.473
+        },
+        {
+          "text": "shoulders",
+          "start": 1.473,
+          "end": 1.936
+        },
+        {
+          "text": "with",
+          "start": 1.936,
+          "end": 2.189
+        },
+        {
+          "text": "a",
+          "start": 2.189,
+          "end": 2.315
+        },
+        {
+          "text": "cap",
+          "start": 2.315,
+          "end": 2.526
+        },
+        {
+          "text": "sleeve,",
+          "start": 2.526,
+          "end": 2.904
+        },
+        {
+          "text": "and",
+          "start": 2.904,
+          "end": 3.115
+        },
+        {
+          "text": "go",
+          "start": 3.115,
+          "end": 3.283
+        },
+        {
+          "text": "fuller",
+          "start": 3.283,
+          "end": 3.62
+        },
+        {
+          "text": "in",
+          "start": 3.62,
+          "end": 3.788
+        },
+        {
+          "text": "the",
+          "start": 3.788,
+          "end": 3.999
+        },
+        {
+          "text": "leg.",
+          "start": 3.999,
+          "end": 4.251
+        }
+      ]
+    },
+    "secret": {
+      "text": "And the over-fifty secret?",
+      "file": "secret.wav",
+      "duration": 1.639,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.129,
+          "end": 0.204,
+          "text": "And"
+        },
+        {
+          "start": 0.229,
+          "end": 0.304,
+          "text": "the"
+        },
+        {
+          "start": 0.354,
+          "end": 0.954,
+          "text": "over-fifty"
+        },
+        {
+          "start": 1.004,
+          "end": 1.579,
+          "text": "secret?"
+        }
+      ]
+    },
+    "fit": {
+      "text": "Tailoring. Hem it to show your ankle, and keep the gold near your face.",
+      "file": "fit.wav",
+      "duration": 3.461,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.083,
+          "end": 0.633,
+          "text": "Tailoring."
+        },
+        {
+          "start": 0.793,
+          "end": 0.943,
+          "text": "Hem"
+        },
+        {
+          "start": 0.968,
+          "end": 1.018,
+          "text": "it"
+        },
+        {
+          "start": 1.068,
+          "end": 1.143,
+          "text": "to"
+        },
+        {
+          "start": 1.193,
+          "end": 1.318,
+          "text": "show"
+        },
+        {
+          "start": 1.343,
+          "end": 1.443,
+          "text": "your"
+        },
+        {
+          "start": 1.493,
+          "end": 1.843,
+          "text": "ankle,"
+        },
+        {
+          "start": 1.938,
+          "end": 2.013,
+          "text": "and"
+        },
+        {
+          "start": 2.063,
+          "end": 2.238,
+          "text": "keep"
+        },
+        {
+          "start": 2.263,
+          "end": 2.338,
+          "text": "the"
+        },
+        {
+          "start": 2.388,
+          "end": 2.638,
+          "text": "gold"
+        },
+        {
+          "start": 2.663,
+          "end": 2.813,
+          "text": "near"
+        },
+        {
+          "start": 2.838,
+          "end": 2.913,
+          "text": "your"
+        },
+        {
+          "start": 2.963,
+          "end": 3.451,
+          "text": "face."
+        }
+      ]
+    },
+    "cta": {
+      "text": "Comment JUMPSUIT, and I'll send you the exact pieces.",
+      "file": "cta.wav",
+      "duration": 2.813,
+      "timing": "model",
+      "words": [
+        {
+          "start": 0.108,
+          "end": 0.408,
+          "text": "Comment"
+        },
+        {
+          "start": 0.433,
+          "end": 0.983,
+          "text": "JUMPSUIT,"
+        },
+        {
+          "start": 1.083,
+          "end": 1.158,
+          "text": "and"
+        },
+        {
+          "start": 1.183,
+          "end": 1.283,
+          "text": "I'll"
+        },
+        {
+          "start": 1.358,
+          "end": 1.533,
+          "text": "send"
+        },
+        {
+          "start": 1.558,
+          "end": 1.633,
+          "text": "you"
+        },
+        {
+          "start": 1.658,
+          "end": 1.733,
+          "text": "the"
+        },
+        {
+          "start": 1.783,
+          "end": 2.133,
+          "text": "exact"
+        },
+        {
+          "start": 2.183,
+          "end": 2.773,
+          "text": "pieces."
+        }
+      ]
+    }
+  }
+}
