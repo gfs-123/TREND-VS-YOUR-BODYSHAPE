@@ -4,7 +4,7 @@ One character per body shape. She looks identical in every beat of every episode
 
 | Name | Shape | Age | Height | Hair | Eyes / complexion | Key features | Image |
 |---|---|---|---|---|---|---|---|
-| Helen | Hourglass | ~52 | 5'7" | Long golden honey-blonde waves | Blue eyes | Balanced shoulders and hips, clearly defined waist | helen-hourglass.jpg |
+| Helen | Hourglass | ~52 | 5'7" | Golden honey-blonde shoulder-length waves with curtain bangs | Blue eyes, light tan, wide smile | Balanced shoulders and hips, clearly defined waist | helen-hourglass.jpg |
 | Jessie | Rectangle | | 5'9" | Black bob | | Shoulders, waist and hips almost the same width; straight silhouette | jessie-rectangle.jpg |
 | Cheryl | Inverted triangle | ~45–50 | 5'9" | Long, straight, brown | Green eyes, olive skin (Italian) | Broader shoulders, narrower hips, slim legs | cheryl-inverted-triangle.jpg |
 | Laura | Apple | 57 | Short | Curly orange bob | Blue eyes | Fuller bust and middle, slim legs; confident and full of life | laura-apple.jpg |
