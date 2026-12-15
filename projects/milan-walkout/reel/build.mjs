@@ -14,6 +14,8 @@ function size(p) {
 
 // ---------------------------------------------------------------- data
 // bg: the Milan backdrop behind the book (swap for a Duomo photo in assets/img/ when you have one)
+// the edition line under the masthead, e.g. EDITION="PARIS EDITION" node build.mjs
+const EDITION = process.env.EDITION || "MILAN EDITION";
 const LOOKS = [
   {
     n: "01", stock: "bg-duomo.jpg", wear: { piece: 2 }, title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
@@ -133,6 +135,11 @@ const bookShell = (p, bg, leftInner, rightInner) => `
       <div class="page l">${leftInner}</div>
       <div class="page r">${rightInner}</div>
       <div class="gutter"></div>
+    </div>
+    <!-- the magazine's masthead: Global Fashion Stylist news (her head may cross it, like a cover) -->
+    <div id="${p}-mast" class="abs" style="left:${BOOK.x}px;width:${BOOK.w}px;top:${BOOK.y - 104}px;z-index:8;text-align:center">
+      <div style="font-family:'Playfair Display';font-weight:700;font-size:54px;letter-spacing:6px;line-height:1;color:#111111">GLOBAL FASHION STYLIST</div>
+      <div style="margin:10px auto 0;width:760px;border-top:2px solid ${GOLD};padding-top:8px;font-family:'Montserrat';font-weight:600;font-size:17px;letter-spacing:9px;color:#111111">FASHION NEWS · ${EDITION}</div>
     </div>`;
 
 // a page that flips from the right page over to the left, used to open every look

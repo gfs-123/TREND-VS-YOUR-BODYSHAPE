@@ -20,7 +20,10 @@ Pick one when you build: `BG=galleria node build.mjs` (default: each look's own 
 `stock:` set in `build.mjs`, plus the intro and shop pages). Any other stock photo works the same way: save it in
 `assets/img/` and point `stock:` at it.
 
-## A new post every day
+## A new post every day (Global Fashion Stylist news)
+The book is the Global Fashion Stylist magazine: the masthead sits above every spread. Change the edition line with
+`EDITION="PARIS EDITION" node build.mjs`. Send each look as two photos, with and without the accessories.
+
 1. For each look, run `python3 prep_look.py <full-length photo> <look number>` in `reel/`. It crops the photo
    tall around you and writes the cut-out, the soft frame photo and the faded backdrop.
 2. Save the piece shots (product photos, or crops of your photo) in `reel/assets/img/`.
