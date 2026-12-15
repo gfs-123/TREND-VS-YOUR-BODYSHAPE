@@ -16,7 +16,7 @@ function size(p) {
 // bg: the Milan backdrop behind the book (swap for a Duomo photo in assets/img/ when you have one)
 const LOOKS = [
   {
-    n: "01", bg: "bg-duomo.jpg", title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
+    n: "01", stock: "bg-duomo.jpg", title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
     kicker: "THE WHITE SUIT", head: ["SHOP", "THE LOOK"], waist: 0.47,
     hero: { src: "l1-reiss-blazer.jpg", brand: "REISS", name: "The white tailored blazer", price: "" },
     small: [
@@ -38,7 +38,7 @@ const LOOKS = [
     hand: "small details, big impact",
   },
   {
-    n: "03", bg: "bg-duomo.jpg", fade: [93, 100], title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
+    n: "03", stock: "bg-duomo.jpg", fade: [93, 100], title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
     kicker: "THE DETAILS", head: ["SHOP", "THE LOOK"], waist: 0.42,
     hero: { src: "l3-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
     small: [
@@ -58,8 +58,12 @@ const LOOKS = [
     ],
     hand: "buttercup, just like my clutch",
   },
-].map((l, i) => ({ ...l, i: i + 1, bg: l.bg || `bg-look${i + 1}.jpg`, photo: size(`assets/img/look${i + 1}.png`) }));
+].map((l, i) => ({ ...l, i: i + 1, photo: size(`assets/img/look${i + 1}.png`) }));
 
+// BG=galleria (default): the faded Galleria from each look's own photo behind every page.
+// BG=stock: the Duomo behind the intro, looks with a `stock` backdrop and the shop page.
+const BG = process.env.BG || "galleria";
+const pickBg = (L) => (BG === "stock" && L.stock ? L.stock : `bg-look${L.i}.jpg`);
 const T = { intro: 3.2, look: 6.2, shop: 5.2, logo: 2.4 };
 
 // ---------------------------------------------------------------- book geometry
@@ -239,7 +243,7 @@ function lookScene(L) {
         <div class="rule abs" style="left:${PAGE / 2 - 80}px;width:160px;top:214px"></div>`;
 
   const handY = BOOK.y + BOOK.h - 150;
-  const body = `${bookShell(p, L.bg, left, right)}
+  const body = `${bookShell(p, pickBg(L), left, right)}
     <!-- the photo on the left page -->
     <div id="${p}-frame" class="polar" style="left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px;padding:${BORDER}px;z-index:10">
       <img id="${p}-photo" src="assets/img/look${L.i}.png" alt="Look ${L.n} in the Galleria"/>
@@ -317,7 +321,7 @@ function introScene() {
         <div class="abs" style="left:0;width:${PAGE}px;top:190px;text-align:center;font-family:'Playfair Display';font-size:92px;line-height:1.0">4 Milan<br/><i>looks</i></div>
         <div class="rule abs" style="left:${PAGE / 2 - 90}px;width:180px;top:408px"></div>
         <div class="abs" style="left:0;width:${PAGE}px;top:432px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:42px;color:${GOLD}">shop every piece</div>`;
-  const body = `${bookShell(p, "bg-duomo.jpg", left, right)}
+  const body = `${bookShell(p, BG === "stock" ? "bg-duomo.jpg" : "bg-look1.jpg", left, right)}
 ${thumbs}
     <div id="in-cut" class="abs" style="left:${RCX - 150}px;top:${BOOK.y + 560}px;width:300px;height:${Math.round(300 * 1884 / 852)}px;z-index:14">
       <img src="assets/img/look1-cut.png" alt="" style="width:100%;height:100%;filter: drop-shadow(0 18px 20px rgba(30,20,8,0.35));
@@ -377,7 +381,7 @@ function shopScene() {
   const right = `
         <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">EVERY PIECE</div>
         <div class="hand abs" style="left:0;width:${PAGE}px;top:${BOOK.h - 150}px;font-size:40px">tap the link in bio</div>`;
-  const body = `${bookShell(p, "bg-duomo.jpg", left, right)}
+  const body = `${bookShell(p, BG === "stock" ? "bg-duomo.jpg" : "bg-look3.jpg", left, right)}
 ${cuts}
 ${grid}
 ${flipSheet(p)}`;
