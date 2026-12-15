@@ -38,3 +38,12 @@ or edit `hero` in the first look.
 Look 03 uses your full-resolution photo (`src/originals/look3-camel-full.png`), so it is full length and sharp.
 Looks 01, 02 and 04 still come from frames of the earlier reel (about 430 px wide, with the notes cropped off).
 Their original photos would make those walk-outs as sharp as look 03.
+
+## Ideas for the next versions
+Give each look its own accessory moment, and vary them from post to post:
+- the hat flies off the accessory page and lands on your head;
+- a bag lifts out of the page and unzips (needs a clean shot of it open as well as closed);
+- shoes step down off the page, sunglasses fold open, a scarf unfurls.
+
+Every accessory and outfit image must be clean: product shots on white or clean crops, with no hands, notes or text.
+For a "put it on" moment (the hat), a photo of you without the item, or a clip of you putting it on, looks most real.
