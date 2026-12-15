@@ -32,7 +32,7 @@ const LOOKS = [
     n: "02", title: "Black tailoring & fedora", sub: "all black, with a gold chain", note: ["gold chain =", "instant waist"],
     kicker: "THE DETAILS", head: ["THE", "DETAILS"], waist: 0.44, step: 1.38, fade: [92, 100],
     video: { src: "look2-walk-cut.webm", last: "look2-cut-last.png", dur: 1.7, rate: 0.7 },
-    acc: { piece: 2, src: "l2-acc.png", fit: "cover", lift: 1.75 },
+    wear: { piece: 2 },  // flies onto the bag she carries in the last frame of the clip
     grid: [
       { src: "l2-fedora.png", label: "black fedora" },
       { src: "l2-chain-belt.png", label: "gold chain belt" },
