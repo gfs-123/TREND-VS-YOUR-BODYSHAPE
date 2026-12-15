@@ -318,7 +318,7 @@ function introScene() {
         <div class="hand abs" style="left:0;width:${PAGE}px;top:${BOOK.h - 150}px;font-size:38px">from the Duomo to the Galleria</div>`;
   const right = `
         <div class="kicker abs" style="left:0;width:${PAGE}px;top:120px">THE OUTFIT EDIT</div>
-        <div class="abs" style="left:0;width:${PAGE}px;top:190px;text-align:center;font-family:'Playfair Display';font-size:92px;line-height:1.0">4 Milan<br/><i>looks</i></div>
+        <div class="abs" style="left:0;width:${PAGE}px;top:190px;text-align:center;font-family:'Playfair Display';font-size:92px;line-height:1.0">${LOOKS.length} Milan<br/><i>looks</i></div>
         <div class="rule abs" style="left:${PAGE / 2 - 90}px;width:180px;top:408px"></div>
         <div class="abs" style="left:0;width:${PAGE}px;top:432px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:42px;color:${GOLD}">shop every piece</div>`;
   const body = `${bookShell(p, BG === "stock" ? "bg-duomo.jpg" : "bg-look1.jpg", left, right)}
@@ -373,7 +373,7 @@ function shopScene() {
     y += s + 30;
   });
   const left = `
-        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">WINTER IN MILAN · 4 LOOKS</div>
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">WINTER IN MILAN · ${LOOKS.length} LOOKS</div>
         <div class="head abs" style="left:0;width:${PAGE}px;top:76px">SHOP<br/>THE LOOK</div>
         <div class="rule abs" style="left:${PAGE / 2 - 80}px;width:160px;top:214px"></div>
         <div class="abs" style="left:0;width:${PAGE}px;top:${1020}px;text-align:center;font-family:'Playfair Display';font-size:30px">every piece, linked</div>

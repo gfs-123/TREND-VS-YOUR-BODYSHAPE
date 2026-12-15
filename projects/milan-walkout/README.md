@@ -4,7 +4,9 @@ Your four Milan looks in the cream magazine spread. In each look you step out of
 with a cream-and-gold silk scarf spiralling around you. Your outfit is on the left, the pieces to shop are on the
 right, and the reel ends on "Shop the look" (every piece, linked on LTK) and the GFS logo.
 
-- `GFS-milan-walkout-reel.mp4`: the rendered reel (1080×1920, 30 fps, 35.6 s, silent so you can add trending audio in Instagram).
+- `GFS-milan-walkout-reel-GALLERIA.mp4`: version A, the faded Galleria behind every look.
+- `GFS-milan-walkout-reel-STOCK-duomo.mp4`: version B, the Duomo photo behind the intro, looks 01 and 03, and the shop page.
+  Both are 1080×1920, 30 fps, 35.6 s, and silent so you can add trending audio in Instagram.
 - `reel/build.mjs`: all the copy and pieces live in the `LOOKS` list at the top. Edit it, then run `node build.mjs`
   in `reel/` and render (`npm run render`).
 - `reel/assets/img/`: your look photos (`lookN.png`), the cut-outs of you (`lookN-cut.png`), the piece shots,
@@ -12,8 +14,18 @@ right, and the reel ends on "Shop the look" (every piece, linked on LTK) and the
 - `src/` and `cut/`: the uncropped frames taken from the earlier GFS LTK magazine reel, and the full cut-outs.
 
 ## Backgrounds
-`bg-duomo.jpg` (built from your Duomo photo in `src/originals/`) sits behind the intro, looks 01 and 03 and the shop page;
-looks 02 and 04 use the blurred Galleria (`bg-look2.jpg`, `bg-look4.jpg`). Set `bg` on a look in `build.mjs` to change it.
+Pick one when you build: `BG=galleria node build.mjs` (default: each look's own photo, blurred and faded) or
+`BG=stock node build.mjs` (`bg-duomo.jpg`, made from your Duomo photo in `src/originals/`, for every look that has
+`stock:` set in `build.mjs`, plus the intro and shop pages). Any other stock photo works the same way: save it in
+`assets/img/` and point `stock:` at it.
+
+## A new post every day
+1. For each look, run `python3 prep_look.py <full-length photo> <look number>` in `reel/`. It crops the photo
+   tall around you and writes the cut-out, the soft frame photo and the faded backdrop.
+2. Save the piece shots (product photos, or crops of your photo) in `reel/assets/img/`.
+3. In `build.mjs`, edit `LOOKS`: title, sub-line, note, the hero piece (brand, name, price) and the small pieces.
+   Two to four looks all work; the shop page fills itself from the same list.
+4. Run `node build.mjs`, then render: `npx hyperframes render -o ../today.mp4` (from the HyperFrames plugin).
 
 ## The white suit (look 01)
 The Reiss white blazer is the hero piece. To change it, replace `l1-reiss-blazer.jpg`
