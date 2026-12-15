@@ -16,7 +16,7 @@ function size(p) {
 // bg: the Milan backdrop behind the book (swap for a Duomo photo in assets/img/ when you have one)
 const LOOKS = [
   {
-    n: "01", stock: "bg-duomo.jpg", title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
+    n: "01", stock: "bg-duomo.jpg", acc: { piece: 0, src: "l1-acc.png", fit: "contain", lift: 1.3 }, title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
     kicker: "THE WHITE SUIT", head: ["SHOP", "THE LOOK"], waist: 0.47,
     hero: { src: "l1-reiss-blazer.jpg", brand: "REISS", name: "The white tailored blazer", price: "" },
     small: [
@@ -28,7 +28,9 @@ const LOOKS = [
   },
   {
     n: "02", title: "Black tailoring & fedora", sub: "all black, with a gold chain", note: ["gold chain =", "instant waist"],
-    kicker: "THE DETAILS", head: ["THE", "DETAILS"], waist: 0.44, step: 1.45,
+    kicker: "THE DETAILS", head: ["THE", "DETAILS"], waist: 0.44, step: 1.38, fade: [92, 100],
+    video: { src: "look2-walk-cut.webm", last: "look2-cut-last.png", dur: 1.7, rate: 0.7 },
+    acc: { piece: 2, src: "l2-acc.png", fit: "cover", lift: 1.75 },
     grid: [
       { src: "l2-fedora.png", label: "black fedora" },
       { src: "l2-chain-belt.png", label: "gold chain belt" },
@@ -38,7 +40,7 @@ const LOOKS = [
     hand: "small details, big impact",
   },
   {
-    n: "03", stock: "bg-duomo.jpg", fade: [93, 100], title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
+    n: "03", stock: "bg-duomo.jpg", fade: [93, 100], acc: { piece: 2, src: "l3-acc.png", fit: "cover", lift: 2.4 }, title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
     kicker: "THE DETAILS", head: ["SHOP", "THE LOOK"], waist: 0.42,
     hero: { src: "l3-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
     small: [
@@ -49,7 +51,7 @@ const LOOKS = [
     hand: "or try it in buttercup",
   },
   {
-    n: "04", title: "Embroidered denim", sub: "denim, dressed up", note: ["match your bag", "to your boots"],
+    n: "04", acc: { piece: 0, src: "l4-acc.png", fit: "contain", lift: 1.35 }, title: "Embroidered denim", sub: "denim, dressed up", note: ["match your bag", "to your boots"],
     kicker: "THE ACCESSORY", head: ["SHOP", "THE LOOK"], waist: 0.45,
     hero: { src: "l4-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
     small: [
@@ -136,51 +138,6 @@ const flipScript = (p) => `
       { rotationY: -178, duration: 0.62, ease: "power2.inOut" }, 0);
     tl.fromTo("#${p}-sheet", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none" }, 0.6);`;
 
-// ---------------------------------------------------------------- scarf ribbon
-// Two halves of a tilted loop: the back half is painted behind her, the front half over her, so it wraps.
-function scarf(p, cx, cy, rx, ry) {
-  // A silk scarf spiralling up around her: front half-turns are painted over her, back half-turns behind her.
-  const yB = cy + 190, yT = cy - 60, turns = 3, step = (yB - yT) / turns, k = 1.33;
-  const halves = [];
-  for (let i = 0; i < turns; i++) {
-    const front = i % 2 === 0;
-    const x0 = front ? cx - rx : cx + rx, x1 = front ? cx + rx : cx - rx;
-    const y0 = yB - i * step, y1 = yB - (i + 1) * step, b = (front ? 1 : -1) * ry * k;
-    halves.push({ front, d: `M ${x0} ${y0.toFixed(0)} C ${x0} ${(y0 + b).toFixed(0)}, ${x1} ${(y1 + b).toFixed(0)}, ${x1} ${y1.toFixed(0)}` });
-  }
-  const tailB = `M ${cx - rx} ${yB} C ${cx - rx - 60} ${yB - 30}, ${cx - rx - 90} ${yB - 200}, ${cx - rx - 40} ${yB - 330}`;
-  const tailT = `M ${cx + rx} ${yT} C ${cx + rx + 50} ${yT - 40}, ${cx + rx + 30} ${yT + 120}, ${cx + rx + 40} ${yT + 240}`;
-  const grad = (id) => `
-      <defs>
-        <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0.4">
-          <stop offset="0" stop-color="#FBF6EA"/><stop offset="0.3" stop-color="#EAD9B2"/>
-          <stop offset="0.5" stop-color="${GOLD}"/><stop offset="0.7" stop-color="#F1E3C2"/><stop offset="1" stop-color="#FBF6EA"/>
-        </linearGradient>
-      </defs>`;
-  const rib = (id, d, w, g) => `
-      <path id="${id}-e" d="${d}" pathLength="1" fill="none" stroke="#9C7631" stroke-width="${w + 6}" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-      <path id="${id}" d="${d}" pathLength="1" fill="none" stroke="url(#${g})" stroke-width="${w}" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-      <path id="${id}-h" d="${d}" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/>`;
-  const seq = [["tb", tailB, false, 30], ...halves.map((h, i) => [`h${i}`, h.d, h.front, 42]), ["tt", tailT, true, 30]];
-  let back = "", front = "";
-  for (const [k2, d, f, w] of seq) {
-    if (f) front += rib(`${p}-s${k2}`, d, w, `${p}-silk2`); else back += rib(`${p}-s${k2}`, d, w, `${p}-silk`);
-  }
-  return {
-    back: `
-    <svg id="${p}-scarf-back" class="abs" style="left:0;top:0;z-index:20" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${grad(`${p}-silk`)}
-      <g id="${p}-loop-b">${back}</g>
-    </svg>`,
-    front: `
-    <svg id="${p}-scarf-front" class="abs" style="left:0;top:0;z-index:32" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${grad(`${p}-silk2`)}
-      <g id="${p}-loop-f">${front}</g>
-    </svg>`,
-    script: (t0) => seq.map(([k2], j) => `
-    tl.fromTo(["#${p}-s${k2}", "#${p}-s${k2}-e", "#${p}-s${k2}-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, ${(t0 + j * 0.27).toFixed(2)});`).join("") + `
-    tl.fromTo(["#${p}-loop-b", "#${p}-loop-f"], { y: 0 }, { keyframes: [{ y: -10, duration: 1.1 }, { y: 4, duration: 1.1 }, { y: -6, duration: 1.0 }], ease: "sine.inOut" }, ${(t0 + 1.2).toFixed(2)});`,
-  };
-}
-
 // ---------------------------------------------------------------- look scene
 function lookScene(L) {
   const p = `l${L.i}`;
@@ -193,8 +150,7 @@ function lookScene(L) {
   const bottom = fy + BORDER + ih;
   const topAfter = bottom - ih * S;
   const cx = Math.round(LCX + dx), cy = Math.round(topAfter + ih * S * L.waist);
-  const rx = Math.round(Math.min(iw * S * 0.4 + 10, 200)), ry = 40;
-  const sc = scarf(p, cx, cy, rx, ry);
+  const boxes = {};  // inner photo box of each piece on the right page, for the accessory that lifts off it
 
   const left = `
         <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">WINTER IN MILAN · LOOK ${L.n}</div>
@@ -208,8 +164,9 @@ function lookScene(L) {
     const s = 196, gap = 34, x0 = RCX - s - gap / 2;
     L.grid.forEach((g, k) => {
       const x = x0 + (k % 2) * (s + gap), y = top0 + 30 + Math.floor(k / 2) * (s + 92);
+      boxes[k] = { x: x + 9, y: y + 9, w: s - 18, h: s - 18 };
       pieces += `
-    <div id="${p}-pc${k}" class="polar" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;z-index:12"><img src="assets/img/${g.src}" alt="${g.label}"/></div>
+    <div id="${p}-pc${k}" class="polar" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;z-index:12"><img id="${p}-pi${k}" src="assets/img/${g.src}" alt="${g.label}"/></div>
     <div id="${p}-pl${k}" class="hand abs" style="left:${x - 20}px;top:${y + s + 14}px;width:${s + 40}px;font-size:31px;z-index:12">${g.label}</div>`;
       pieceIds.push(k);
     });
@@ -218,8 +175,9 @@ function lookScene(L) {
     let hw = 330, hh = Math.round(hw * hs.h / hs.w);
     if (hh > 360) { hh = 360; hw = Math.round(hh * hs.w / hs.h); }
     const hx = Math.round(RCX - hw / 2), hy = top0;
+    boxes[0] = { x: hx + 9, y: hy + 9, w: hw - 18, h: hh - 18 };
     pieces += `
-    <div id="${p}-pc0" class="polar" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px;z-index:12"><img src="assets/img/${L.hero.src}" alt="${L.hero.name}" style="object-fit:contain;background:#fff"/></div>
+    <div id="${p}-pc0" class="polar" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px;z-index:12"><img id="${p}-pi0" src="assets/img/${L.hero.src}" alt="${L.hero.name}" style="object-fit:contain;background:#fff"/></div>
     <div id="${p}-brand" class="abs" style="left:${BOOK.x + PAGE}px;width:${PAGE}px;top:${hy + hh + 34}px;text-align:center;z-index:12">
       <div class="kicker" style="font-size:18px">${L.hero.brand}</div>
       <div style="font-family:'Playfair Display';font-size:25px;margin-top:6px">${L.hero.name}</div>
@@ -231,8 +189,9 @@ function lookScene(L) {
     const y = hy + hh + (L.hero.price ? 150 : 124);
     L.small.forEach((g, k) => {
       const x = x0 + k * (s + gap);
+      boxes[k + 1] = { x: x + 9, y: y + 9, w: s - 18, h: Math.round(s * 1.18) - 18 };
       pieces += `
-    <div id="${p}-pc${k + 1}" class="polar" style="left:${x}px;top:${y}px;width:${s}px;height:${Math.round(s * 1.18)}px;z-index:12"><img src="assets/img/${g.src}" alt="${g.label}"/></div>
+    <div id="${p}-pc${k + 1}" class="polar" style="left:${x}px;top:${y}px;width:${s}px;height:${Math.round(s * 1.18)}px;z-index:12"><img id="${p}-pi${k + 1}" src="assets/img/${g.src}" alt="${g.label}"/></div>
     <div id="${p}-pl${k + 1}" class="hand abs" style="left:${x - 30}px;top:${y + Math.round(s * 1.18) + 22}px;width:${s + 60}px;font-size:${n === 3 ? 26 : 30}px;z-index:12;white-space:normal;line-height:0.95">${g.label}</div>`;
       pieceIds.push(k + 1);
     });
@@ -243,6 +202,36 @@ function lookScene(L) {
         <div class="rule abs" style="left:${PAGE / 2 - 80}px;width:160px;top:214px"></div>`;
 
   const handY = BOOK.y + BOOK.h - 150;
+  const tWalk = 1.0;
+  // the accessory that comes to life: it lifts off its photo on the right page and floats beside her
+  const A = L.acc, bx = A && boxes[A.piece];
+  const tAcc = tWalk + 1.95;
+  let accMarkup = "", accScript = "";
+  if (A) {
+    const lift = A.lift || 1.6;
+    const cy0 = bx.y + bx.h / 2, half = bx.h * lift / 2;
+    const cyT = Math.max(BOOK.y + 250 + half, Math.min(BOOK.y + BOOK.h - 170 - half, cy0 - 30));
+    const dx2 = Math.round(RCX - (bx.x + bx.w / 2)), dy2 = Math.round(cyT - cy0);
+    accMarkup = `
+    <div id="${p}-veil" class="abs" style="left:${BOOK.x + PAGE}px;top:${BOOK.y + 240}px;width:${PAGE}px;height:${BOOK.h - 240}px;z-index:20;background:rgba(243,237,225,0.82)"></div>
+    <div id="${p}-acc" class="abs" style="left:${bx.x}px;top:${bx.y}px;width:${bx.w}px;height:${bx.h}px;z-index:36">
+      <img src="assets/img/${A.src}" alt="" style="width:100%;height:100%;object-fit:${A.fit};display:block;filter: drop-shadow(0 26px 22px rgba(30,20,8,0.38));"/>
+    </div>`;
+    const tBack = T.look - 0.85;
+    accScript = `
+    // the accessory comes to life: it lifts out of its photo, turns in the air above the page, then settles back
+    tl.fromTo("#${p}-acc", { opacity: 0 }, { opacity: 1, duration: 0.01 }, ${tAcc.toFixed(2)});
+    tl.fromTo("#${p}-pi${A.piece}", { opacity: 1 }, { opacity: 0.12, duration: 0.3, immediateRender: false }, ${tAcc.toFixed(2)});
+    tl.fromTo("#${p}-veil", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, ${tAcc.toFixed(2)});
+    tl.fromTo("#${p}-veil", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in", immediateRender: false }, ${(T.look - 0.85).toFixed(2)});
+    tl.fromTo("#${p}-acc", { scale: 1, x: 0, y: 0, rotation: 0, transformOrigin: "50% 50%" },
+      { scale: ${lift}, x: ${dx2}, y: ${dy2}, rotation: -5, duration: 0.7, ease: "back.out(1.4)" }, ${tAcc.toFixed(2)});
+    tl.fromTo("#${p}-acc", { rotationY: 0, transformPerspective: 1100 }, { keyframes: [{ rotationY: -28, duration: 0.6 }, { rotationY: 22, duration: 0.7 }, { rotationY: 0, duration: 0.5 }], ease: "sine.inOut" }, ${(tAcc + 0.15).toFixed(2)});
+    tl.fromTo("#${p}-acc", { y: ${dy2} }, { keyframes: [{ y: ${dy2 - 14}, duration: 0.45 }, { y: ${dy2 + 2}, duration: 0.45 }, { y: ${dy2 - 8}, duration: 0.3 }], ease: "sine.inOut", immediateRender: false }, ${(tAcc + 0.7).toFixed(2)});
+    tl.fromTo("#${p}-acc", { scale: ${lift}, x: ${dx2}, y: ${dy2 - 8}, rotation: -5 }, { scale: 1, x: 0, y: 0, rotation: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, ${tBack.toFixed(2)});
+    tl.fromTo("#${p}-pi${A.piece}", { opacity: 0.12 }, { opacity: 1, duration: 0.05, immediateRender: false }, ${(tBack + 0.43).toFixed(2)});
+    tl.fromTo("#${p}-acc", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, ${(tBack + 0.45).toFixed(2)});`;
+  }
   const body = `${bookShell(p, pickBg(L), left, right)}
     <!-- the photo on the left page -->
     <div id="${p}-frame" class="polar" style="left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px;padding:${BORDER}px;z-index:10">
@@ -252,19 +241,17 @@ function lookScene(L) {
     </div>
     <div id="${p}-floor" class="abs" style="left:${cx - 210}px;top:${bottom - 46}px;width:420px;height:80px;z-index:19;
          background: radial-gradient(ellipse at center, rgba(30,20,8,0.45) 0%, rgba(30,20,8,0) 68%);"></div>
-${sc.back}
     <!-- she walks out of the photo -->
     <div id="${p}-walk" class="abs" style="left:${fx + BORDER}px;top:${fy + BORDER}px;width:${iw}px;height:${ih}px;z-index:30;
          -webkit-mask-image: linear-gradient(180deg, #000 ${(L.fade || [80, 96])[0]}%, transparent ${(L.fade || [80, 96])[1]}%); mask-image: linear-gradient(180deg, #000 ${(L.fade || [80, 96])[0]}%, transparent ${(L.fade || [80, 96])[1]}%);">
-      <img id="${p}-cut" src="assets/img/look${L.i}-cut.png" alt="" style="width:100%;height:100%;display:block;filter: drop-shadow(0 22px 26px rgba(30,20,8,0.38));"/>
+${walker(p, L, tWalk)}
     </div>
-${sc.front}
+${accMarkup}
     <div id="${p}-note" class="note" style="left:${fx - 24}px;top:${fy + fh - 112}px;z-index:34">${L.note[0]}<br/>${L.note[1]}</div>
 ${pieces}
     <div id="${p}-hand" class="hand abs" style="left:${BOOK.x + PAGE}px;width:${PAGE}px;top:${handY}px;font-size:36px;z-index:12">${L.hand}</div>
 ${flipSheet(p)}`;
 
-  const tWalk = 1.0;
   const rots = [-2.5, 2, -1.5, 2.5];
   const script = `${flipScript(p)}
     tl.fromTo("#${p}-bg", { scale: 1.0 }, { scale: 1.08, duration: ${T.look}, ease: "none" }, 0);
@@ -273,12 +260,12 @@ ${flipSheet(p)}`;
     // the walk: grow out of the frame from her feet, with two small steps
     tl.fromTo("#${p}-walk", { opacity: 0, scale: 1, x: 0, y: 0, transformOrigin: "50% 100%" }, { opacity: 1, duration: 0.01 }, 0.5);
     tl.fromTo("#${p}-walk", { scale: 1, x: 0 }, { scale: ${S}, x: ${dx}, duration: 1.5, ease: "power2.inOut" }, ${tWalk});
-    tl.fromTo("#${p}-walk", { y: 0 }, { keyframes: [{ y: -14, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -12, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -4, duration: 0.3 }], ease: "sine.inOut" }, ${tWalk});
+    ${L.video ? "" : `tl.fromTo("#${p}-walk", { y: 0 }, { keyframes: [{ y: -14, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -12, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -4, duration: 0.3 }], ease: "sine.inOut" }, ${tWalk});`}
     tl.fromTo("#${p}-walk", { rotationY: 0, transformPerspective: 1600 }, { rotationY: 6, duration: ${(T.look - tWalk - 0.3).toFixed(2)}, ease: "sine.inOut" }, ${tWalk});
     tl.fromTo("#${p}-soft", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, ${tWalk + 0.1});
     tl.fromTo("#${p}-dim", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, ${tWalk + 0.1});
     tl.fromTo("#${p}-floor", { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 1.2, ease: "power2.out" }, ${tWalk + 0.3});
-${sc.script(tWalk + 0.55)}
+${accScript}
     tl.fromTo("#${p}-note", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2)" }, ${tWalk + 1.6});
     // the pieces land on the right page, one by one
     ${pieceIds.map((k, j) => `
@@ -288,8 +275,17 @@ ${sc.script(tWalk + 0.55)}
     tl.fromTo("#${p}-hand", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power1.inOut" }, ${(tWalk + 2.6).toFixed(2)});
     // clear the spread for the next page turn
     tl.fromTo("#${p}-walk", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});
-    tl.fromTo(["#${p}-scarf-back", "#${p}-scarf-front", "#${p}-floor"], { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});`;
+    tl.fromTo(["#${p}-floor"], { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});`;
   return scene(p, T.look, body, script);
+}
+// her, cut out: a still photo, or a real walking clip with the first and last frames held either side of it
+function walker(p, L, tWalk) {
+  const st = "position:absolute;left:0;top:0;width:100%;height:100%;display:block;filter: drop-shadow(0 22px 26px rgba(30,20,8,0.38));";
+  if (!L.video) return `      <img id="${p}-cut" src="assets/img/look${L.i}-cut.png" alt="" style="${st}"/>`;
+  const v = L.video, len = +(v.dur / v.rate).toFixed(2);
+  return `      <img id="${p}-cut" class="clip" data-start="0" data-duration="${tWalk}" src="assets/img/look${L.i}-cut.png" alt="" style="${st}"/>
+      <video id="${p}-vid" class="clip" data-start="${tWalk}" data-duration="${len}" data-playback-rate="${v.rate}" muted playsinline src="assets/img/${v.src}" style="${st}"></video>
+      <img id="${p}-cut2" class="clip" data-start="${(tWalk + len).toFixed(2)}" data-duration="${(T.look - tWalk - len).toFixed(2)}" src="assets/img/${v.last}" alt="" style="${st}"/>`;
 }
 function document_label(p, k, L, j, tWalk) {
   if (L.hero && k === 0) return "";

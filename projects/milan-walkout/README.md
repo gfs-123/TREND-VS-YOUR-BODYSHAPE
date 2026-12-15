@@ -1,7 +1,8 @@
 # Milan walk-out reel (GFS "shop the look")
 
-Your four Milan looks in the cream magazine spread. In each look you step out of the photo and off the page,
-with a cream-and-gold silk scarf spiralling around you. Your outfit is on the left, the pieces to shop are on the
+Your four Milan looks in the cream magazine spread. In each look you step out of the photo and off the page
+(look 02 is a real walking clip, cut out), and one real accessory comes to life: it lifts out of its photo on
+the right page, turns in the air, then settles back. Your outfit is on the left, the pieces to shop are on the
 right, and the reel ends on "Shop the look" (every piece, linked on LTK) and the GFS logo.
 
 - `GFS-milan-walkout-reel-GALLERIA.mp4`: version A, the faded Galleria behind every look.
@@ -23,7 +24,9 @@ Pick one when you build: `BG=galleria node build.mjs` (default: each look's own 
 1. For each look, run `python3 prep_look.py <full-length photo> <look number>` in `reel/`. It crops the photo
    tall around you and writes the cut-out, the soft frame photo and the faded backdrop.
 2. Save the piece shots (product photos, or crops of your photo) in `reel/assets/img/`.
-3. In `build.mjs`, edit `LOOKS`: title, sub-line, note, the hero piece (brand, name, price) and the small pieces.
+3. In `build.mjs`, edit `LOOKS`. `acc` picks the piece that lifts off the page (cut it out with rembg to
+   `l<N>-acc.png`, same crop as the piece photo); `video` swaps the still for a walking clip
+   (cut out with `npx hyperframes remove-background clip.mp4 -o assets/img/clip.webm`). Also set: title, sub-line, note, the hero piece (brand, name, price) and the small pieces.
    Two to four looks all work; the shop page fills itself from the same list.
 4. Run `node build.mjs`, then render: `npx hyperframes render -o ../today.mp4` (from the HyperFrames plugin).
 
