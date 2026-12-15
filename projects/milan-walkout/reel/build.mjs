@@ -1,0 +1,435 @@
+// Builds index.html and compositions/*.html for the Milan walk-out reel from the data below.
+// Run: node build.mjs   (then: npx hyperframes check / preview / render)
+import { writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const W = 1080, H = 1920;
+const GOLD = "#B99042", INK = "#111111", CREAM = "#F6F1E7";
+
+// Image sizes, read once so the layout keeps every photo's own proportions.
+function size(p) {
+  const out = execFileSync("python3", ["-c", `from PIL import Image;i=Image.open(${JSON.stringify(p)});print(i.width,i.height)`]).toString().trim().split(" ");
+  return { w: +out[0], h: +out[1] };
+}
+
+// ---------------------------------------------------------------- data
+// bg: the Milan backdrop behind the book (swap for a Duomo photo in assets/img/ when you have one)
+const LOOKS = [
+  {
+    n: "01", title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
+    kicker: "THE WHITE SUIT", head: ["SHOP", "THE LOOK"], waist: 0.47,
+    hero: { src: "l1-reiss-blazer.jpg", brand: "REISS", name: "The white tailored blazer", price: "" },
+    small: [
+      { src: "l1-head-scarf.png", label: "silk head scarf" },
+      { src: "l1-burgundy-bag.png", label: "burgundy bag" },
+      { src: "l1-capponi-suit.png", label: "evening: Chiara Capponi" },
+    ],
+    hand: "wear it white, then make it evening",
+  },
+  {
+    n: "02", title: "Black tailoring & fedora", sub: "all black, with a gold chain", note: ["gold chain =", "instant waist"],
+    kicker: "THE DETAILS", head: ["THE", "DETAILS"], waist: 0.44, step: 1.45,
+    grid: [
+      { src: "l2-fedora.png", label: "black fedora" },
+      { src: "l2-chain-belt.png", label: "gold chain belt" },
+      { src: "l2-scarf-bag.png", label: "scarf-handle bag" },
+      { src: "l2-lace-hem.png", label: "lace-trim hem" },
+    ],
+    hand: "small details, big impact",
+  },
+  {
+    n: "03", title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
+    kicker: "THE DETAILS", head: ["SHOP", "THE LOOK"], waist: 0.42,
+    hero: { src: "l3-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
+    small: [
+      { src: "l3-silk-scarf.png", label: "silk scarf" },
+      { src: "l3-yellow-bag.png", label: "top-handle bag" },
+      { src: "l3-yellow-boots.png", label: "tall boots" },
+    ],
+    hand: "or try it in buttercup",
+  },
+  {
+    n: "04", title: "Embroidered denim", sub: "denim, dressed up", note: ["match your bag", "to your boots"],
+    kicker: "THE ACCESSORY", head: ["SHOP", "THE LOOK"], waist: 0.45,
+    hero: { src: "l4-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
+    small: [
+      { src: "l4-paisley-scarf.png", label: "paisley scarf" },
+      { src: "l4-yellow-boots.png", label: "buttercup boots" },
+    ],
+    hand: "buttercup, just like my clutch",
+  },
+].map((l, i) => ({ ...l, i: i + 1, bg: `bg-look${i + 1}.jpg`, photo: size(`assets/img/look${i + 1}.png`) }));
+
+const T = { intro: 3.2, look: 6.2, shop: 5.2, logo: 2.4 };
+
+// ---------------------------------------------------------------- book geometry
+const BOOK = { x: 40, y: 300, w: 1000, h: 1260 };
+const PAGE = BOOK.w / 2;
+const LCX = BOOK.x + PAGE / 2, RCX = BOOK.x + PAGE + PAGE / 2;
+const FRAME_TOP = 392, FRAME_H = 880, BORDER = 10;
+
+const css = `
+  @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-600.woff2") format("woff2"); font-weight: 600; }
+  #root { position: absolute; inset: 0; overflow: hidden; background: ${CREAM}; font-family: "Montserrat", sans-serif; color: ${INK}; }
+  .abs { position: absolute; }
+  .bg { position: absolute; inset: -40px; width: ${W + 80}px; height: ${H + 80}px; object-fit: cover; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246,241,231,0.55) 0%, rgba(246,241,231,0.08) 18%, rgba(246,241,231,0.0) 70%, rgba(246,241,231,0.6) 100%); }
+  .book { position: absolute; left: ${BOOK.x}px; top: ${BOOK.y}px; width: ${BOOK.w}px; height: ${BOOK.h}px;
+          box-shadow: 0 40px 80px rgba(40,28,10,0.35), 0 8px 18px rgba(40,28,10,0.25); }
+  .page { position: absolute; top: 0; width: ${PAGE}px; height: ${BOOK.h}px; background: url("assets/img/paper.jpg") center/cover; overflow: hidden; }
+  .page.l { left: 0; } .page.r { left: ${PAGE}px; }
+  .gutter { position: absolute; left: ${PAGE - 60}px; top: 0; width: 120px; height: ${BOOK.h}px;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(60,40,15,0.16) 45%, rgba(40,25,10,0.32) 50%, rgba(60,40,15,0.14) 55%, rgba(0,0,0,0) 100%); }
+  .edges { position: absolute; left: 6px; top: ${BOOK.h}px; width: ${BOOK.w - 12}px; height: 14px;
+           background: repeating-linear-gradient(180deg, #e9e1d0 0 3px, #d8ccb4 3px 4px); border-radius: 0 0 6px 6px; }
+  .kicker { font-family: "Montserrat"; font-weight: 600; font-size: 19px; letter-spacing: 0.3em; color: ${GOLD}; text-align: center; white-space: nowrap; }
+  .head { font-family: "Playfair Display"; font-weight: 400; font-size: 60px; line-height: 1.02; text-align: center; color: ${INK}; letter-spacing: 0.01em; }
+  .rule { height: 2px; background: ${GOLD}; }
+  .title { font-family: "Playfair Display"; font-size: 34px; text-align: center; white-space: nowrap; }
+  .sub { font-family: "Playfair Display"; font-style: italic; font-size: 24px; color: ${GOLD}; text-align: center; white-space: nowrap; }
+  .hand { font-family: "Caveat"; font-weight: 600; color: ${INK}; text-align: center; white-space: nowrap; }
+  .polar { position: absolute; background: #fff; padding: 9px; box-shadow: 0 10px 22px rgba(40,28,10,0.22), 0 2px 4px rgba(40,28,10,0.15); }
+  .polar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .note { position: absolute; background: #FBF8F1; padding: 12px 20px; box-shadow: 0 6px 14px rgba(40,28,10,0.25);
+          font-family: "Caveat"; font-weight: 600; font-size: 33px; line-height: 1.05; text-align: center; white-space: nowrap; }
+  .sheet { position: absolute; top: ${BOOK.y}px; height: ${BOOK.h}px; width: ${PAGE}px; background: url("assets/img/paper.jpg") center/cover; }
+  .sheet-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.25), rgba(40,25,10,0) 40%); }
+`;
+
+const scene = (id, dur, body, script, vars = "") => `<!doctype html>
+<html${vars}>
+<body>
+<template>
+  <style>${css}</style>
+  <div id="root" data-composition-id="${id}" data-width="${W}" data-height="${H}" data-start="0" data-duration="${dur}">
+${body}
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+${script}
+    window.__timelines["${id}"] = tl;
+  </script>
+</template>
+</body>
+</html>
+`;
+
+const bookShell = (p, bg, leftInner, rightInner) => `
+    <img id="${p}-bg" class="bg" src="assets/img/${bg}" alt="Milan backdrop" />
+    <div class="wash"></div>
+    <div id="${p}-book" class="book">
+      <div class="edges"></div>
+      <div class="page l">${leftInner}</div>
+      <div class="page r">${rightInner}</div>
+      <div class="gutter"></div>
+    </div>`;
+
+// a page that flips from the right page over to the left, used to open every look
+const flipSheet = (p) => `
+    <div id="${p}-sheet" class="sheet" style="left:${BOOK.x + PAGE}px; z-index: 40;"><div class="sheet-shade"></div></div>`;
+const flipScript = (p) => `
+    tl.fromTo("#${p}-sheet", { rotationY: 0, transformOrigin: "0% 50%", transformPerspective: 2200, opacity: 1 },
+      { rotationY: -178, duration: 0.62, ease: "power2.inOut" }, 0);
+    tl.fromTo("#${p}-sheet", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none" }, 0.6);`;
+
+// ---------------------------------------------------------------- scarf ribbon
+// Two halves of a tilted loop: the back half is painted behind her, the front half over her, so it wraps.
+function scarf(p, cx, cy, rx, ry) {
+  // A silk scarf spiralling up around her: front half-turns are painted over her, back half-turns behind her.
+  const yB = cy + 190, yT = cy - 60, turns = 3, step = (yB - yT) / turns, k = 1.33;
+  const halves = [];
+  for (let i = 0; i < turns; i++) {
+    const front = i % 2 === 0;
+    const x0 = front ? cx - rx : cx + rx, x1 = front ? cx + rx : cx - rx;
+    const y0 = yB - i * step, y1 = yB - (i + 1) * step, b = (front ? 1 : -1) * ry * k;
+    halves.push({ front, d: `M ${x0} ${y0.toFixed(0)} C ${x0} ${(y0 + b).toFixed(0)}, ${x1} ${(y1 + b).toFixed(0)}, ${x1} ${y1.toFixed(0)}` });
+  }
+  const tailB = `M ${cx - rx} ${yB} C ${cx - rx - 60} ${yB - 30}, ${cx - rx - 90} ${yB - 200}, ${cx - rx - 40} ${yB - 330}`;
+  const tailT = `M ${cx + rx} ${yT} C ${cx + rx + 50} ${yT - 40}, ${cx + rx + 30} ${yT + 120}, ${cx + rx + 40} ${yT + 240}`;
+  const grad = (id) => `
+      <defs>
+        <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0" stop-color="#FBF6EA"/><stop offset="0.3" stop-color="#EAD9B2"/>
+          <stop offset="0.5" stop-color="${GOLD}"/><stop offset="0.7" stop-color="#F1E3C2"/><stop offset="1" stop-color="#FBF6EA"/>
+        </linearGradient>
+      </defs>`;
+  const rib = (id, d, w, g) => `
+      <path id="${id}-e" d="${d}" pathLength="1" fill="none" stroke="#9C7631" stroke-width="${w + 6}" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="${id}" d="${d}" pathLength="1" fill="none" stroke="url(#${g})" stroke-width="${w}" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="${id}-h" d="${d}" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/>`;
+  const seq = [["tb", tailB, false, 30], ...halves.map((h, i) => [`h${i}`, h.d, h.front, 42]), ["tt", tailT, true, 30]];
+  let back = "", front = "";
+  for (const [k2, d, f, w] of seq) {
+    if (f) front += rib(`${p}-s${k2}`, d, w, `${p}-silk2`); else back += rib(`${p}-s${k2}`, d, w, `${p}-silk`);
+  }
+  return {
+    back: `
+    <svg id="${p}-scarf-back" class="abs" style="left:0;top:0;z-index:20" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${grad(`${p}-silk`)}
+      <g id="${p}-loop-b">${back}</g>
+    </svg>`,
+    front: `
+    <svg id="${p}-scarf-front" class="abs" style="left:0;top:0;z-index:32" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${grad(`${p}-silk2`)}
+      <g id="${p}-loop-f">${front}</g>
+    </svg>`,
+    script: (t0) => seq.map(([k2], j) => `
+    tl.fromTo(["#${p}-s${k2}", "#${p}-s${k2}-e", "#${p}-s${k2}-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, ${(t0 + j * 0.27).toFixed(2)});`).join("") + `
+    tl.fromTo(["#${p}-loop-b", "#${p}-loop-f"], { y: 0 }, { keyframes: [{ y: -10, duration: 1.1 }, { y: 4, duration: 1.1 }, { y: -6, duration: 1.0 }], ease: "sine.inOut" }, ${(t0 + 1.2).toFixed(2)});`,
+  };
+}
+
+// ---------------------------------------------------------------- look scene
+function lookScene(L) {
+  const p = `l${L.i}`;
+  const ratio = L.photo.w / L.photo.h;
+  const FH = Math.round(Math.min(FRAME_H, 420 / ratio));
+  const fw = Math.round(FH * ratio) + BORDER * 2, fh = FH + BORDER * 2;
+  const fx = Math.round(LCX - fw / 2), fy = FRAME_TOP;
+  const iw = fw - BORDER * 2, ih = FH;
+  const S = L.step || 1.72, dx = 52;               // how far she steps out
+  const bottom = fy + BORDER + ih;
+  const topAfter = bottom - ih * S;
+  const cx = Math.round(LCX + dx), cy = Math.round(topAfter + ih * S * L.waist);
+  const rx = Math.round(Math.min(iw * S * 0.4 + 10, 200)), ry = 40;
+  const sc = scarf(p, cx, cy, rx, ry);
+
+  const left = `
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">WINTER IN MILAN · LOOK ${L.n}</div>
+        <div class="title abs" id="${p}-title" style="left:0;width:${PAGE}px;top:${fy + fh + 26 - BOOK.y}px">${L.title}</div>
+        <div class="sub abs" id="${p}-sub" style="left:0;width:${PAGE}px;top:${fy + fh + 74 - BOOK.y}px">${L.sub}</div>`;
+
+  // right page
+  let pieces = "", pieceIds = [];
+  const top0 = BOOK.y + 250;
+  if (L.grid) {
+    const s = 196, gap = 34, x0 = RCX - s - gap / 2;
+    L.grid.forEach((g, k) => {
+      const x = x0 + (k % 2) * (s + gap), y = top0 + 30 + Math.floor(k / 2) * (s + 92);
+      pieces += `
+    <div id="${p}-pc${k}" class="polar" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;z-index:12"><img src="assets/img/${g.src}" alt="${g.label}"/></div>
+    <div id="${p}-pl${k}" class="hand abs" style="left:${x - 20}px;top:${y + s + 14}px;width:${s + 40}px;font-size:31px;z-index:12">${g.label}</div>`;
+      pieceIds.push(k);
+    });
+  } else {
+    const hs = size(`assets/img/${L.hero.src}`);
+    let hw = 330, hh = Math.round(hw * hs.h / hs.w);
+    if (hh > 360) { hh = 360; hw = Math.round(hh * hs.w / hs.h); }
+    const hx = Math.round(RCX - hw / 2), hy = top0;
+    pieces += `
+    <div id="${p}-pc0" class="polar" style="left:${hx}px;top:${hy}px;width:${hw}px;height:${hh}px;z-index:12"><img src="assets/img/${L.hero.src}" alt="${L.hero.name}" style="object-fit:contain;background:#fff"/></div>
+    <div id="${p}-brand" class="abs" style="left:${BOOK.x + PAGE}px;width:${PAGE}px;top:${hy + hh + 34}px;text-align:center;z-index:12">
+      <div class="kicker" style="font-size:18px">${L.hero.brand}</div>
+      <div style="font-family:'Playfair Display';font-size:25px;margin-top:6px">${L.hero.name}</div>
+      ${L.hero.price ? `<div style="font-family:'Playfair Display';font-size:22px;margin-top:2px">${L.hero.price}</div>` : ""}
+    </div>`;
+    pieceIds.push(0);
+    const n = L.small.length, s = n === 3 ? 136 : 186, gap = n === 3 ? 22 : 40;
+    const rowW = n * s + (n - 1) * gap, x0 = Math.round(RCX - rowW / 2);
+    const y = hy + hh + (L.hero.price ? 150 : 124);
+    L.small.forEach((g, k) => {
+      const x = x0 + k * (s + gap);
+      pieces += `
+    <div id="${p}-pc${k + 1}" class="polar" style="left:${x}px;top:${y}px;width:${s}px;height:${Math.round(s * 1.18)}px;z-index:12"><img src="assets/img/${g.src}" alt="${g.label}"/></div>
+    <div id="${p}-pl${k + 1}" class="hand abs" style="left:${x - 30}px;top:${y + Math.round(s * 1.18) + 22}px;width:${s + 60}px;font-size:${n === 3 ? 26 : 30}px;z-index:12;white-space:normal;line-height:0.95">${g.label}</div>`;
+      pieceIds.push(k + 1);
+    });
+  }
+  const right = `
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">${L.kicker}</div>
+        <div class="head abs" style="left:0;width:${PAGE}px;top:76px">${L.head[0]}<br/>${L.head[1]}</div>
+        <div class="rule abs" style="left:${PAGE / 2 - 80}px;width:160px;top:214px"></div>`;
+
+  const handY = BOOK.y + BOOK.h - 150;
+  const body = `${bookShell(p, L.bg, left, right)}
+    <!-- the photo on the left page -->
+    <div id="${p}-frame" class="polar" style="left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px;padding:${BORDER}px;z-index:10">
+      <img id="${p}-photo" src="assets/img/look${L.i}.png" alt="Look ${L.n} in the Galleria"/>
+      <img id="${p}-soft" class="abs" style="left:${BORDER}px;top:${BORDER}px;width:${iw}px;height:${ih}px" src="assets/img/look${L.i}-soft.jpg" alt=""/>
+      <div id="${p}-dim" class="abs" style="left:${BORDER}px;top:${BORDER}px;width:${iw}px;height:${ih}px;background:rgba(246,241,231,0.35)"></div>
+    </div>
+    <div id="${p}-floor" class="abs" style="left:${cx - 210}px;top:${bottom - 46}px;width:420px;height:80px;z-index:19;
+         background: radial-gradient(ellipse at center, rgba(30,20,8,0.45) 0%, rgba(30,20,8,0) 68%);"></div>
+${sc.back}
+    <!-- she walks out of the photo -->
+    <div id="${p}-walk" class="abs" style="left:${fx + BORDER}px;top:${fy + BORDER}px;width:${iw}px;height:${ih}px;z-index:30;
+         -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 96%); mask-image: linear-gradient(180deg, #000 80%, transparent 96%);">
+      <img id="${p}-cut" src="assets/img/look${L.i}-cut.png" alt="" style="width:100%;height:100%;display:block;filter: drop-shadow(0 22px 26px rgba(30,20,8,0.38));"/>
+    </div>
+${sc.front}
+    <div id="${p}-note" class="note" style="left:${fx - 24}px;top:${fy + fh - 112}px;z-index:34">${L.note[0]}<br/>${L.note[1]}</div>
+${pieces}
+    <div id="${p}-hand" class="hand abs" style="left:${BOOK.x + PAGE}px;width:${PAGE}px;top:${handY}px;font-size:36px;z-index:12">${L.hand}</div>
+${flipSheet(p)}`;
+
+  const tWalk = 1.0;
+  const rots = [-2.5, 2, -1.5, 2.5];
+  const script = `${flipScript(p)}
+    tl.fromTo("#${p}-bg", { scale: 1.0 }, { scale: 1.08, duration: ${T.look}, ease: "none" }, 0);
+    tl.fromTo("#${p}-frame", { opacity: 0, y: 18, rotation: -1.2 }, { opacity: 1, y: 0, rotation: -1.2, duration: 0.4, ease: "power2.out" }, 0.5);
+    tl.fromTo(["#${p}-title", "#${p}-sub"], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 0.7);
+    // the walk: grow out of the frame from her feet, with two small steps
+    tl.fromTo("#${p}-walk", { opacity: 0, scale: 1, x: 0, y: 0, transformOrigin: "50% 100%" }, { opacity: 1, duration: 0.01 }, 0.5);
+    tl.fromTo("#${p}-walk", { scale: 1, x: 0 }, { scale: ${S}, x: ${dx}, duration: 1.5, ease: "power2.inOut" }, ${tWalk});
+    tl.fromTo("#${p}-walk", { y: 0 }, { keyframes: [{ y: -14, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -12, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -4, duration: 0.3 }], ease: "sine.inOut" }, ${tWalk});
+    tl.fromTo("#${p}-walk", { rotationY: 0, transformPerspective: 1600 }, { rotationY: 6, duration: ${(T.look - tWalk - 0.3).toFixed(2)}, ease: "sine.inOut" }, ${tWalk});
+    tl.fromTo("#${p}-soft", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, ${tWalk + 0.1});
+    tl.fromTo("#${p}-dim", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, ${tWalk + 0.1});
+    tl.fromTo("#${p}-floor", { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 1.2, ease: "power2.out" }, ${tWalk + 0.3});
+${sc.script(tWalk + 0.55)}
+    tl.fromTo("#${p}-note", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2)" }, ${tWalk + 1.6});
+    // the pieces land on the right page, one by one
+    ${pieceIds.map((k, j) => `
+    tl.fromTo("#${p}-pc${k}", { opacity: 0, y: -60, scale: 1.12, rotation: ${rots[j % 4] * 3} }, { opacity: 1, y: 0, scale: 1, rotation: ${rots[j % 4]}, duration: 0.5, ease: "power3.out" }, ${(tWalk + 0.9 + j * 0.22).toFixed(2)});
+    ${document_label(p, k, L, j, tWalk)}`).join("")}
+    ${L.hero ? `tl.fromTo("#${p}-brand", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, ${(tWalk + 1.2).toFixed(2)});` : ""}
+    tl.fromTo("#${p}-hand", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power1.inOut" }, ${(tWalk + 2.6).toFixed(2)});
+    // clear the spread for the next page turn
+    tl.fromTo("#${p}-walk", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});
+    tl.fromTo(["#${p}-scarf-back", "#${p}-scarf-front", "#${p}-floor"], { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});`;
+  return scene(p, T.look, body, script);
+}
+function document_label(p, k, L, j, tWalk) {
+  if (L.hero && k === 0) return "";
+  return `tl.fromTo("#${p}-pl${k}", { opacity: 0 }, { opacity: 1, duration: 0.3 }, ${(tWalk + 1.25 + j * 0.22).toFixed(2)});`;
+}
+
+// ---------------------------------------------------------------- intro
+function introScene() {
+  const p = "in";
+  const tw = 188, th = 300, gx = 24, gy = 70;
+  const x0 = Math.round(LCX - tw - gx / 2), y0 = BOOK.y + 150;
+  let thumbs = "", script = "";
+  LOOKS.forEach((L, k) => {
+    const x = x0 + (k % 2) * (tw + gx), y = y0 + Math.floor(k / 2) * (th + gy);
+    thumbs += `
+    <div id="in-t${k}" class="polar" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;padding:7px;z-index:10;overflow:hidden">
+      <img src="assets/img/look${L.i}.png" alt="Look ${L.n}" style="object-position:50% 30%"/>
+    </div>
+    <div class="hand abs" style="left:${x}px;top:${y + th + 8}px;width:${tw}px;font-size:30px;z-index:10">look ${L.n}</div>`;
+    script += `
+    tl.fromTo("#in-t${k}", { scale: 1, rotation: ${k % 2 ? 1.5 : -1.5} }, { scale: 1.07, rotation: ${k % 2 ? 2.5 : -2.5}, duration: 0.5, ease: "back.out(2)" }, ${(0.5 + k * 0.32).toFixed(2)});
+    tl.fromTo("#in-t${k}", { scale: 1.07 }, { scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, ${(1.0 + k * 0.32).toFixed(2)});`;
+  });
+  const left = `
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">MILAN · THE WINTER EDIT</div>
+        <div class="hand abs" style="left:0;width:${PAGE}px;top:${BOOK.h - 150}px;font-size:38px">winter in the Galleria</div>`;
+  const right = `
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:120px">THE OUTFIT EDIT</div>
+        <div class="abs" style="left:0;width:${PAGE}px;top:190px;text-align:center;font-family:'Playfair Display';font-size:92px;line-height:1.0">4 Milan<br/><i>looks</i></div>
+        <div class="rule abs" style="left:${PAGE / 2 - 90}px;width:180px;top:408px"></div>
+        <div class="abs" style="left:0;width:${PAGE}px;top:432px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:42px;color:${GOLD}">shop every piece</div>`;
+  const body = `${bookShell(p, "bg-look1.jpg", left, right)}
+${thumbs}
+    <div id="in-cut" class="abs" style="left:${RCX - 150}px;top:${BOOK.y + 560}px;width:300px;height:${Math.round(300 * 1884 / 852)}px;z-index:14">
+      <img src="assets/img/look1-cut.png" alt="" style="width:100%;height:100%;filter: drop-shadow(0 18px 20px rgba(30,20,8,0.35));
+        -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 92%); mask-image: linear-gradient(180deg, #000 78%, transparent 92%);"/>
+    </div>
+    <div id="in-hand" class="hand abs" style="left:${BOOK.x + PAGE}px;width:${PAGE}px;top:${BOOK.y + BOOK.h - 175}px;font-size:36px;z-index:16;line-height:1.05">my outfit on the left,<br/>the pieces on the right</div>`;
+  script = `
+    tl.fromTo("#in-bg", { scale: 1.1 }, { scale: 1.02, duration: ${T.intro}, ease: "none" }, 0);
+    tl.fromTo("#in-cut", { y: 0, scale: 1, transformOrigin: "50% 100%" }, { y: -10, scale: 1.06, duration: ${T.intro}, ease: "sine.inOut" }, 0);${script}
+    tl.fromTo("#in-hand", { clipPath: "inset(0 0% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.1 }, 0);`;
+  return scene("in", T.intro, body, script);
+}
+
+// ---------------------------------------------------------------- shop the look (end)
+function shopScene() {
+  const p = "sh";
+  // left page: her four looks standing together
+  const cw = 150;
+  let cuts = "", script = "";
+  const order = [1, 0, 3, 2];
+  const xs = [LCX - 190, LCX - 70, LCX + 50, LCX + 160];
+  LOOKS.forEach((L, k) => {
+    const sz = size(`assets/img/look${L.i}-cut.png`);
+    const w = cw * (sz.w / 626), h = Math.round(w * sz.h / sz.w);
+    const x = Math.round(xs[k] - w / 2), y = BOOK.y + 1000 - h;
+    cuts += `
+    <div id="sh-c${k}" class="abs" style="left:${x}px;top:${y}px;width:${Math.round(w)}px;height:${h}px;z-index:${14 + order[k]}">
+      <img src="assets/img/look${L.i}-cut.png" alt="Look ${L.n}" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
+       -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 95%); mask-image: linear-gradient(180deg, #000 82%, transparent 95%);"/>
+    </div>`;
+    script += `
+    tl.fromTo("#sh-c${k}", { opacity: 0, y: 40, scale: 0.92, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, ${(0.55 + k * 0.15).toFixed(2)});`;
+  });
+  // right page: every piece, grouped by look
+  let grid = "";
+  const all = LOOKS.map((L) => [L.hero, ...(L.small || []), ...(L.grid || [])].filter(Boolean).map((x) => ({ src: x.src, label: x.label || x.brand })));
+  const s = 104, gap = 12;
+  let y = BOOK.y + 290, n = 0;
+  all.forEach((row, r) => {
+    const rowW = row.length * s + (row.length - 1) * gap, x0 = Math.round(RCX - rowW / 2 + 22);
+    grid += `<div class="hand abs" style="left:${BOOK.x + PAGE + 10}px;top:${y + 30}px;font-size:28px;width:40px;text-align:left;z-index:12">${LOOKS[r].n}</div>`;
+    row.forEach((pc, k) => {
+      grid += `
+    <div id="sh-p${n}" class="polar" style="left:${x0 + k * (s + gap)}px;top:${y}px;width:${s}px;height:${s}px;padding:5px;z-index:12"><img src="assets/img/${pc.src}" alt="${pc.label}"/></div>`;
+      script += `
+    tl.fromTo("#sh-p${n}", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, ${(0.9 + n * 0.07).toFixed(2)});`;
+      n++;
+    });
+    y += s + 30;
+  });
+  const left = `
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">WINTER IN MILAN · 4 LOOKS</div>
+        <div class="head abs" style="left:0;width:${PAGE}px;top:76px">SHOP<br/>THE LOOK</div>
+        <div class="rule abs" style="left:${PAGE / 2 - 80}px;width:160px;top:214px"></div>
+        <div class="abs" style="left:0;width:${PAGE}px;top:${1020}px;text-align:center;font-family:'Playfair Display';font-size:30px">every piece, linked</div>
+        <div class="abs" style="left:0;width:${PAGE}px;top:${1064}px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:26px;color:${GOLD}">on my LTK</div>`;
+  const right = `
+        <div class="kicker abs" style="left:0;width:${PAGE}px;top:34px">EVERY PIECE</div>
+        <div class="hand abs" style="left:0;width:${PAGE}px;top:${BOOK.h - 150}px;font-size:40px">tap the link in bio</div>`;
+  const body = `${bookShell(p, "bg-look4.jpg", left, right)}
+${cuts}
+${grid}
+${flipSheet(p)}`;
+  script = `${flipScript(p)}
+    tl.fromTo("#sh-bg", { scale: 1.02 }, { scale: 1.08, duration: ${T.shop}, ease: "none" }, 0);${script}`;
+  return scene("sh", T.shop, body, script);
+}
+
+// ---------------------------------------------------------------- logo card
+function logoScene() {
+  const body = `
+    <img class="bg" src="assets/img/paper.jpg" alt="" style="inset:0;width:${W}px;height:${H}px"/>
+    <img id="lg-logo" class="abs" src="assets/img/gfs-logo.png" alt="Global Fashion Stylist" style="left:${W / 2 - 230}px;top:560px;width:460px;height:444px"/>
+    <div id="lg-name" class="kicker abs" style="left:0;width:${W}px;top:1080px;font-size:24px;letter-spacing:0.42em;color:${INK}">GLOBAL FASHION STYLIST</div>
+    <div id="lg-tag" class="abs" style="left:0;width:${W}px;top:1130px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:44px;color:${GOLD}">Refind Her. Restyle her.</div>`;
+  const script = `
+    tl.fromTo("#lg-logo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo(["#lg-name", "#lg-tag"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.15, ease: "power2.out" }, 0.5);`;
+  return scene("lg", T.logo, body, script);
+}
+
+// ---------------------------------------------------------------- write
+mkdirSync("compositions", { recursive: true });
+const scenes = [["in", T.intro, introScene()], ...LOOKS.map((L) => [`l${L.i}`, T.look, lookScene(L)]), ["sh", T.shop, shopScene()], ["lg", T.logo, logoScene()]];
+let t = 0, hosts = "";
+for (const [id, d, html] of scenes) {
+  writeFileSync(`compositions/${id}.html`, html);
+  hosts += `
+      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${t.toFixed(2)}" data-duration="${d}" data-track-index="1" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>`;
+  t += d;
+}
+const total = +t.toFixed(2);
+writeFileSync("index.html", `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=${W}, height=${H}" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: ${CREAM}; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="${W}" data-height="${H}">${hosts}
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
+`);
+console.log("built", scenes.length, "scenes,", total, "s");

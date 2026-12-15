@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<body>
+<template>
+  <style>
+  @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-600.woff2") format("woff2"); font-weight: 600; }
+  #root { position: absolute; inset: 0; overflow: hidden; background: #F6F1E7; font-family: "Montserrat", sans-serif; color: #111111; }
+  .abs { position: absolute; }
+  .bg { position: absolute; inset: -40px; width: 1160px; height: 2000px; object-fit: cover; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246,241,231,0.55) 0%, rgba(246,241,231,0.08) 18%, rgba(246,241,231,0.0) 70%, rgba(246,241,231,0.6) 100%); }
+  .book { position: absolute; left: 40px; top: 300px; width: 1000px; height: 1260px;
+          box-shadow: 0 40px 80px rgba(40,28,10,0.35), 0 8px 18px rgba(40,28,10,0.25); }
+  .page { position: absolute; top: 0; width: 500px; height: 1260px; background: url("assets/img/paper.jpg") center/cover; overflow: hidden; }
+  .page.l { left: 0; } .page.r { left: 500px; }
+  .gutter { position: absolute; left: 440px; top: 0; width: 120px; height: 1260px;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(60,40,15,0.16) 45%, rgba(40,25,10,0.32) 50%, rgba(60,40,15,0.14) 55%, rgba(0,0,0,0) 100%); }
+  .edges { position: absolute; left: 6px; top: 1260px; width: 988px; height: 14px;
+           background: repeating-linear-gradient(180deg, #e9e1d0 0 3px, #d8ccb4 3px 4px); border-radius: 0 0 6px 6px; }
+  .kicker { font-family: "Montserrat"; font-weight: 600; font-size: 19px; letter-spacing: 0.3em; color: #B99042; text-align: center; white-space: nowrap; }
+  .head { font-family: "Playfair Display"; font-weight: 400; font-size: 60px; line-height: 1.02; text-align: center; color: #111111; letter-spacing: 0.01em; }
+  .rule { height: 2px; background: #B99042; }
+  .title { font-family: "Playfair Display"; font-size: 34px; text-align: center; white-space: nowrap; }
+  .sub { font-family: "Playfair Display"; font-style: italic; font-size: 24px; color: #B99042; text-align: center; white-space: nowrap; }
+  .hand { font-family: "Caveat"; font-weight: 600; color: #111111; text-align: center; white-space: nowrap; }
+  .polar { position: absolute; background: #fff; padding: 9px; box-shadow: 0 10px 22px rgba(40,28,10,0.22), 0 2px 4px rgba(40,28,10,0.15); }
+  .polar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .note { position: absolute; background: #FBF8F1; padding: 12px 20px; box-shadow: 0 6px 14px rgba(40,28,10,0.25);
+          font-family: "Caveat"; font-weight: 600; font-size: 33px; line-height: 1.05; text-align: center; white-space: nowrap; }
+  .sheet { position: absolute; top: 300px; height: 1260px; width: 500px; background: url("assets/img/paper.jpg") center/cover; }
+  .sheet-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.25), rgba(40,25,10,0) 40%); }
+</style>
+  <div id="root" data-composition-id="in" data-width="1080" data-height="1920" data-start="0" data-duration="3.2">
+
+    <img id="in-bg" class="bg" src="assets/img/bg-look1.jpg" alt="Milan backdrop" />
+    <div class="wash"></div>
+    <div id="in-book" class="book">
+      <div class="edges"></div>
+      <div class="page l">
+        <div class="kicker abs" style="left:0;width:500px;top:34px">MILAN · THE WINTER EDIT</div>
+        <div class="hand abs" style="left:0;width:500px;top:1110px;font-size:38px">winter in the Galleria</div></div>
+      <div class="page r">
+        <div class="kicker abs" style="left:0;width:500px;top:120px">THE OUTFIT EDIT</div>
+        <div class="abs" style="left:0;width:500px;top:190px;text-align:center;font-family:'Playfair Display';font-size:92px;line-height:1.0">4 Milan<br/><i>looks</i></div>
+        <div class="rule abs" style="left:160px;width:180px;top:408px"></div>
+        <div class="abs" style="left:0;width:500px;top:432px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:42px;color:#B99042">shop every piece</div></div>
+      <div class="gutter"></div>
+    </div>
+
+    <div id="in-t0" class="polar" style="left:90px;top:450px;width:188px;height:300px;padding:7px;z-index:10;overflow:hidden">
+      <img src="assets/img/look1.png" alt="Look 01" style="object-position:50% 30%"/>
+    </div>
+    <div class="hand abs" style="left:90px;top:758px;width:188px;font-size:30px;z-index:10">look 01</div>
+    <div id="in-t1" class="polar" style="left:302px;top:450px;width:188px;height:300px;padding:7px;z-index:10;overflow:hidden">
+      <img src="assets/img/look2.png" alt="Look 02" style="object-position:50% 30%"/>
+    </div>
+    <div class="hand abs" style="left:302px;top:758px;width:188px;font-size:30px;z-index:10">look 02</div>
+    <div id="in-t2" class="polar" style="left:90px;top:820px;width:188px;height:300px;padding:7px;z-index:10;overflow:hidden">
+      <img src="assets/img/look3.png" alt="Look 03" style="object-position:50% 30%"/>
+    </div>
+    <div class="hand abs" style="left:90px;top:1128px;width:188px;font-size:30px;z-index:10">look 03</div>
+    <div id="in-t3" class="polar" style="left:302px;top:820px;width:188px;height:300px;padding:7px;z-index:10;overflow:hidden">
+      <img src="assets/img/look4.png" alt="Look 04" style="object-position:50% 30%"/>
+    </div>
+    <div class="hand abs" style="left:302px;top:1128px;width:188px;font-size:30px;z-index:10">look 04</div>
+    <div id="in-cut" class="abs" style="left:640px;top:860px;width:300px;height:663px;z-index:14">
+      <img src="assets/img/look1-cut.png" alt="" style="width:100%;height:100%;filter: drop-shadow(0 18px 20px rgba(30,20,8,0.35));
+        -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 92%); mask-image: linear-gradient(180deg, #000 78%, transparent 92%);"/>
+    </div>
+    <div id="in-hand" class="hand abs" style="left:540px;width:500px;top:1385px;font-size:36px;z-index:16;line-height:1.05">my outfit on the left,<br/>the pieces on the right</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#in-bg", { scale: 1.1 }, { scale: 1.02, duration: 3.2, ease: "none" }, 0);
+    tl.fromTo("#in-cut", { y: 0, scale: 1, transformOrigin: "50% 100%" }, { y: -10, scale: 1.06, duration: 3.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#in-t0", { scale: 1, rotation: -1.5 }, { scale: 1.07, rotation: -2.5, duration: 0.5, ease: "back.out(2)" }, 0.50);
+    tl.fromTo("#in-t0", { scale: 1.07 }, { scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.00);
+    tl.fromTo("#in-t1", { scale: 1, rotation: 1.5 }, { scale: 1.07, rotation: 2.5, duration: 0.5, ease: "back.out(2)" }, 0.82);
+    tl.fromTo("#in-t1", { scale: 1.07 }, { scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.32);
+    tl.fromTo("#in-t2", { scale: 1, rotation: -1.5 }, { scale: 1.07, rotation: -2.5, duration: 0.5, ease: "back.out(2)" }, 1.14);
+    tl.fromTo("#in-t2", { scale: 1.07 }, { scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.64);
+    tl.fromTo("#in-t3", { scale: 1, rotation: 1.5 }, { scale: 1.07, rotation: 2.5, duration: 0.5, ease: "back.out(2)" }, 1.46);
+    tl.fromTo("#in-t3", { scale: 1.07 }, { scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.96);
+    tl.fromTo("#in-hand", { clipPath: "inset(0 0% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.1 }, 0);
+    window.__timelines["in"] = tl;
+  </script>
+</template>
+</body>
+</html>

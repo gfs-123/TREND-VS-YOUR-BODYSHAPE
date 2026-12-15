@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<body>
+<template>
+  <style>
+  @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-600.woff2") format("woff2"); font-weight: 600; }
+  #root { position: absolute; inset: 0; overflow: hidden; background: #F6F1E7; font-family: "Montserrat", sans-serif; color: #111111; }
+  .abs { position: absolute; }
+  .bg { position: absolute; inset: -40px; width: 1160px; height: 2000px; object-fit: cover; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246,241,231,0.55) 0%, rgba(246,241,231,0.08) 18%, rgba(246,241,231,0.0) 70%, rgba(246,241,231,0.6) 100%); }
+  .book { position: absolute; left: 40px; top: 300px; width: 1000px; height: 1260px;
+          box-shadow: 0 40px 80px rgba(40,28,10,0.35), 0 8px 18px rgba(40,28,10,0.25); }
+  .page { position: absolute; top: 0; width: 500px; height: 1260px; background: url("assets/img/paper.jpg") center/cover; overflow: hidden; }
+  .page.l { left: 0; } .page.r { left: 500px; }
+  .gutter { position: absolute; left: 440px; top: 0; width: 120px; height: 1260px;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(60,40,15,0.16) 45%, rgba(40,25,10,0.32) 50%, rgba(60,40,15,0.14) 55%, rgba(0,0,0,0) 100%); }
+  .edges { position: absolute; left: 6px; top: 1260px; width: 988px; height: 14px;
+           background: repeating-linear-gradient(180deg, #e9e1d0 0 3px, #d8ccb4 3px 4px); border-radius: 0 0 6px 6px; }
+  .kicker { font-family: "Montserrat"; font-weight: 600; font-size: 19px; letter-spacing: 0.3em; color: #B99042; text-align: center; white-space: nowrap; }
+  .head { font-family: "Playfair Display"; font-weight: 400; font-size: 60px; line-height: 1.02; text-align: center; color: #111111; letter-spacing: 0.01em; }
+  .rule { height: 2px; background: #B99042; }
+  .title { font-family: "Playfair Display"; font-size: 34px; text-align: center; white-space: nowrap; }
+  .sub { font-family: "Playfair Display"; font-style: italic; font-size: 24px; color: #B99042; text-align: center; white-space: nowrap; }
+  .hand { font-family: "Caveat"; font-weight: 600; color: #111111; text-align: center; white-space: nowrap; }
+  .polar { position: absolute; background: #fff; padding: 9px; box-shadow: 0 10px 22px rgba(40,28,10,0.22), 0 2px 4px rgba(40,28,10,0.15); }
+  .polar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .note { position: absolute; background: #FBF8F1; padding: 12px 20px; box-shadow: 0 6px 14px rgba(40,28,10,0.25);
+          font-family: "Caveat"; font-weight: 600; font-size: 33px; line-height: 1.05; text-align: center; white-space: nowrap; }
+  .sheet { position: absolute; top: 300px; height: 1260px; width: 500px; background: url("assets/img/paper.jpg") center/cover; }
+  .sheet-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.25), rgba(40,25,10,0) 40%); }
+</style>
+  <div id="root" data-composition-id="sh" data-width="1080" data-height="1920" data-start="0" data-duration="5.2">
+
+    <img id="sh-bg" class="bg" src="assets/img/bg-look4.jpg" alt="Milan backdrop" />
+    <div class="wash"></div>
+    <div id="sh-book" class="book">
+      <div class="edges"></div>
+      <div class="page l">
+        <div class="kicker abs" style="left:0;width:500px;top:34px">WINTER IN MILAN · 4 LOOKS</div>
+        <div class="head abs" style="left:0;width:500px;top:76px">SHOP<br/>THE LOOK</div>
+        <div class="rule abs" style="left:170px;width:160px;top:214px"></div>
+        <div class="abs" style="left:0;width:500px;top:1020px;text-align:center;font-family:'Playfair Display';font-size:30px">every piece, linked</div>
+        <div class="abs" style="left:0;width:500px;top:1064px;text-align:center;font-family:'Playfair Display';font-style:italic;font-size:26px;color:#B99042">on my LTK</div></div>
+      <div class="page r">
+        <div class="kicker abs" style="left:0;width:500px;top:34px">EVERY PIECE</div>
+        <div class="hand abs" style="left:0;width:500px;top:1110px;font-size:40px">tap the link in bio</div></div>
+      <div class="gutter"></div>
+    </div>
+
+    <div id="sh-c0" class="abs" style="left:-2px;top:921px;width:204px;height:379px;z-index:15">
+      <img src="assets/img/look1-cut.png" alt="Look 01" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
+       -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 95%); mask-image: linear-gradient(180deg, #000 82%, transparent 95%);"/>
+    </div>
+    <div id="sh-c1" class="abs" style="left:124px;top:904px;width:193px;height:396px;z-index:14">
+      <img src="assets/img/look2-cut.png" alt="Look 02" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
+       -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 95%); mask-image: linear-gradient(180deg, #000 82%, transparent 95%);"/>
+    </div>
+    <div id="sh-c2" class="abs" style="left:265px;top:904px;width:150px;height:396px;z-index:17">
+      <img src="assets/img/look3-cut.png" alt="Look 03" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
+       -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 95%); mask-image: linear-gradient(180deg, #000 82%, transparent 95%);"/>
+    </div>
+    <div id="sh-c3" class="abs" style="left:375px;top:904px;width:150px;height:396px;z-index:16">
+      <img src="assets/img/look4-cut.png" alt="Look 04" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
+       -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 95%); mask-image: linear-gradient(180deg, #000 82%, transparent 95%);"/>
+    </div>
+<div class="hand abs" style="left:550px;top:620px;font-size:28px;width:40px;text-align:left;z-index:12">01</div>
+    <div id="sh-p0" class="polar" style="left:586px;top:590px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l1-reiss-blazer.jpg" alt="REISS"/></div>
+    <div id="sh-p1" class="polar" style="left:702px;top:590px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l1-head-scarf.png" alt="silk head scarf"/></div>
+    <div id="sh-p2" class="polar" style="left:818px;top:590px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l1-burgundy-bag.png" alt="burgundy bag"/></div>
+    <div id="sh-p3" class="polar" style="left:934px;top:590px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l1-capponi-suit.png" alt="evening: Chiara Capponi"/></div><div class="hand abs" style="left:550px;top:754px;font-size:28px;width:40px;text-align:left;z-index:12">02</div>
+    <div id="sh-p4" class="polar" style="left:586px;top:724px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l2-fedora.png" alt="black fedora"/></div>
+    <div id="sh-p5" class="polar" style="left:702px;top:724px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l2-chain-belt.png" alt="gold chain belt"/></div>
+    <div id="sh-p6" class="polar" style="left:818px;top:724px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l2-scarf-bag.png" alt="scarf-handle bag"/></div>
+    <div id="sh-p7" class="polar" style="left:934px;top:724px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l2-lace-hem.png" alt="lace-trim hem"/></div><div class="hand abs" style="left:550px;top:888px;font-size:28px;width:40px;text-align:left;z-index:12">03</div>
+    <div id="sh-p8" class="polar" style="left:586px;top:858px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l3-dior-bow.png" alt="DIOR"/></div>
+    <div id="sh-p9" class="polar" style="left:702px;top:858px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l3-silk-scarf.png" alt="silk scarf"/></div>
+    <div id="sh-p10" class="polar" style="left:818px;top:858px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l3-yellow-bag.png" alt="top-handle bag"/></div>
+    <div id="sh-p11" class="polar" style="left:934px;top:858px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l3-yellow-boots.png" alt="tall boots"/></div><div class="hand abs" style="left:550px;top:1022px;font-size:28px;width:40px;text-align:left;z-index:12">04</div>
+    <div id="sh-p12" class="polar" style="left:644px;top:992px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l4-dior-bow.png" alt="DIOR"/></div>
+    <div id="sh-p13" class="polar" style="left:760px;top:992px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l4-paisley-scarf.png" alt="paisley scarf"/></div>
+    <div id="sh-p14" class="polar" style="left:876px;top:992px;width:104px;height:104px;padding:5px;z-index:12"><img src="assets/img/l4-yellow-boots.png" alt="buttercup boots"/></div>
+
+    <div id="sh-sheet" class="sheet" style="left:540px; z-index: 40;"><div class="sheet-shade"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#sh-sheet", { rotationY: 0, transformOrigin: "0% 50%", transformPerspective: 2200, opacity: 1 },
+      { rotationY: -178, duration: 0.62, ease: "power2.inOut" }, 0);
+    tl.fromTo("#sh-sheet", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none" }, 0.6);
+    tl.fromTo("#sh-bg", { scale: 1.02 }, { scale: 1.08, duration: 5.2, ease: "none" }, 0);
+    tl.fromTo("#sh-c0", { opacity: 0, y: 40, scale: 0.92, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.55);
+    tl.fromTo("#sh-c1", { opacity: 0, y: 40, scale: 0.92, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.70);
+    tl.fromTo("#sh-c2", { opacity: 0, y: 40, scale: 0.92, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.85);
+    tl.fromTo("#sh-c3", { opacity: 0, y: 40, scale: 0.92, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 1.00);
+    tl.fromTo("#sh-p0", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.90);
+    tl.fromTo("#sh-p1", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.97);
+    tl.fromTo("#sh-p2", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.04);
+    tl.fromTo("#sh-p3", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.11);
+    tl.fromTo("#sh-p4", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.18);
+    tl.fromTo("#sh-p5", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.25);
+    tl.fromTo("#sh-p6", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.32);
+    tl.fromTo("#sh-p7", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.39);
+    tl.fromTo("#sh-p8", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.46);
+    tl.fromTo("#sh-p9", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.53);
+    tl.fromTo("#sh-p10", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.60);
+    tl.fromTo("#sh-p11", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.67);
+    tl.fromTo("#sh-p12", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.74);
+    tl.fromTo("#sh-p13", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.81);
+    tl.fromTo("#sh-p14", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.88);
+    window.__timelines["sh"] = tl;
+  </script>
+</template>
+</body>
+</html>

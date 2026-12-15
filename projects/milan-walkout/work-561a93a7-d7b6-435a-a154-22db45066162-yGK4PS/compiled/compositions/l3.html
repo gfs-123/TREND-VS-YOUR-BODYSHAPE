@@ -1,0 +1,158 @@
+<!doctype html>
+<html>
+<body>
+<template>
+  <style>
+  @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-600.woff2") format("woff2"); font-weight: 600; }
+  #root { position: absolute; inset: 0; overflow: hidden; background: #F6F1E7; font-family: "Montserrat", sans-serif; color: #111111; }
+  .abs { position: absolute; }
+  .bg { position: absolute; inset: -40px; width: 1160px; height: 2000px; object-fit: cover; }
+  .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246,241,231,0.55) 0%, rgba(246,241,231,0.08) 18%, rgba(246,241,231,0.0) 70%, rgba(246,241,231,0.6) 100%); }
+  .book { position: absolute; left: 40px; top: 300px; width: 1000px; height: 1260px;
+          box-shadow: 0 40px 80px rgba(40,28,10,0.35), 0 8px 18px rgba(40,28,10,0.25); }
+  .page { position: absolute; top: 0; width: 500px; height: 1260px; background: url("assets/img/paper.jpg") center/cover; overflow: hidden; }
+  .page.l { left: 0; } .page.r { left: 500px; }
+  .gutter { position: absolute; left: 440px; top: 0; width: 120px; height: 1260px;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(60,40,15,0.16) 45%, rgba(40,25,10,0.32) 50%, rgba(60,40,15,0.14) 55%, rgba(0,0,0,0) 100%); }
+  .edges { position: absolute; left: 6px; top: 1260px; width: 988px; height: 14px;
+           background: repeating-linear-gradient(180deg, #e9e1d0 0 3px, #d8ccb4 3px 4px); border-radius: 0 0 6px 6px; }
+  .kicker { font-family: "Montserrat"; font-weight: 600; font-size: 19px; letter-spacing: 0.3em; color: #B99042; text-align: center; white-space: nowrap; }
+  .head { font-family: "Playfair Display"; font-weight: 400; font-size: 60px; line-height: 1.02; text-align: center; color: #111111; letter-spacing: 0.01em; }
+  .rule { height: 2px; background: #B99042; }
+  .title { font-family: "Playfair Display"; font-size: 34px; text-align: center; white-space: nowrap; }
+  .sub { font-family: "Playfair Display"; font-style: italic; font-size: 24px; color: #B99042; text-align: center; white-space: nowrap; }
+  .hand { font-family: "Caveat"; font-weight: 600; color: #111111; text-align: center; white-space: nowrap; }
+  .polar { position: absolute; background: #fff; padding: 9px; box-shadow: 0 10px 22px rgba(40,28,10,0.22), 0 2px 4px rgba(40,28,10,0.15); }
+  .polar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .note { position: absolute; background: #FBF8F1; padding: 12px 20px; box-shadow: 0 6px 14px rgba(40,28,10,0.25);
+          font-family: "Caveat"; font-weight: 600; font-size: 33px; line-height: 1.05; text-align: center; white-space: nowrap; }
+  .sheet { position: absolute; top: 300px; height: 1260px; width: 500px; background: url("assets/img/paper.jpg") center/cover; }
+  .sheet-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,25,10,0.25), rgba(40,25,10,0) 40%); }
+</style>
+  <div id="root" data-composition-id="l3" data-width="1080" data-height="1920" data-start="0" data-duration="6.2">
+
+    <img id="l3-bg" class="bg" src="assets/img/bg-look3.jpg" alt="Milan backdrop" />
+    <div class="wash"></div>
+    <div id="l3-book" class="book">
+      <div class="edges"></div>
+      <div class="page l">
+        <div class="kicker abs" style="left:0;width:500px;top:34px">WINTER IN MILAN · LOOK 03</div>
+        <div class="title abs" id="l3-title" style="left:0;width:500px;top:1018px">Camel coat & lace skirt</div>
+        <div class="sub abs" id="l3-sub" style="left:0;width:500px;top:1066px">warm neutrals, a pop of colour</div></div>
+      <div class="page r">
+        <div class="kicker abs" style="left:0;width:500px;top:34px">THE DETAILS</div>
+        <div class="head abs" style="left:0;width:500px;top:76px">SHOP<br/>THE LOOK</div>
+        <div class="rule abs" style="left:170px;width:160px;top:214px"></div></div>
+      <div class="gutter"></div>
+    </div>
+    <!-- the photo on the left page -->
+    <div id="l3-frame" class="polar" style="left:114px;top:392px;width:353px;height:900px;padding:10px;z-index:10">
+      <img id="l3-photo" src="assets/img/look3.png" alt="Look 03 in the Galleria"/>
+      <img id="l3-soft" class="abs" style="left:10px;top:10px;width:333px;height:880px" src="assets/img/look3-soft.jpg" alt=""/>
+      <div id="l3-dim" class="abs" style="left:10px;top:10px;width:333px;height:880px;background:rgba(246,241,231,0.35)"></div>
+    </div>
+    <div id="l3-floor" class="abs" style="left:132px;top:1236px;width:420px;height:80px;z-index:19;
+         background: radial-gradient(ellipse at center, rgba(30,20,8,0.45) 0%, rgba(30,20,8,0) 68%);"></div>
+
+    <svg id="l3-scarf-back" class="abs" style="left:0;top:0;z-index:20" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <linearGradient id="l3-silk" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0" stop-color="#FBF6EA"/><stop offset="0.3" stop-color="#EAD9B2"/>
+          <stop offset="0.5" stop-color="#B99042"/><stop offset="0.7" stop-color="#F1E3C2"/><stop offset="1" stop-color="#FBF6EA"/>
+        </linearGradient>
+      </defs>
+      <g id="l3-loop-b">
+      <path id="l3-stb-e" d="M 142 594 C 82 564, 52 394, 102 264" pathLength="1" fill="none" stroke="#9C7631" stroke-width="36" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-stb" d="M 142 594 C 82 564, 52 394, 102 264" pathLength="1" fill="none" stroke="url(#l3-silk)" stroke-width="30" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-stb-h" d="M 142 594 C 82 564, 52 394, 102 264" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/>
+      <path id="l3-sh1-e" d="M 542 511 C 542 457, 142 374, 142 427" pathLength="1" fill="none" stroke="#9C7631" stroke-width="48" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-sh1" d="M 542 511 C 542 457, 142 374, 142 427" pathLength="1" fill="none" stroke="url(#l3-silk)" stroke-width="42" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-sh1-h" d="M 542 511 C 542 457, 142 374, 142 427" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/></g>
+    </svg>
+    <!-- she walks out of the photo -->
+    <div id="l3-walk" class="abs" style="left:124px;top:402px;width:333px;height:880px;z-index:30;
+         -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 96%); mask-image: linear-gradient(180deg, #000 80%, transparent 96%);">
+      <img id="l3-cut" src="assets/img/look3-cut.png" alt="" style="width:100%;height:100%;display:block;filter: drop-shadow(0 22px 26px rgba(30,20,8,0.38));"/>
+    </div>
+
+    <svg id="l3-scarf-front" class="abs" style="left:0;top:0;z-index:32" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <linearGradient id="l3-silk2" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0" stop-color="#FBF6EA"/><stop offset="0.3" stop-color="#EAD9B2"/>
+          <stop offset="0.5" stop-color="#B99042"/><stop offset="0.7" stop-color="#F1E3C2"/><stop offset="1" stop-color="#FBF6EA"/>
+        </linearGradient>
+      </defs>
+      <g id="l3-loop-f">
+      <path id="l3-sh0-e" d="M 142 594 C 142 647, 542 564, 542 511" pathLength="1" fill="none" stroke="#9C7631" stroke-width="48" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-sh0" d="M 142 594 C 142 647, 542 564, 542 511" pathLength="1" fill="none" stroke="url(#l3-silk2)" stroke-width="42" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-sh0-h" d="M 142 594 C 142 647, 542 564, 542 511" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/>
+      <path id="l3-sh2-e" d="M 142 427 C 142 481, 542 397, 542 344" pathLength="1" fill="none" stroke="#9C7631" stroke-width="48" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-sh2" d="M 142 427 C 142 481, 542 397, 542 344" pathLength="1" fill="none" stroke="url(#l3-silk2)" stroke-width="42" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-sh2-h" d="M 142 427 C 142 481, 542 397, 542 344" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/>
+      <path id="l3-stt-e" d="M 542 344 C 592 304, 572 464, 582 584" pathLength="1" fill="none" stroke="#9C7631" stroke-width="36" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-stt" d="M 542 344 C 592 304, 572 464, 582 584" pathLength="1" fill="none" stroke="url(#l3-silk2)" stroke-width="30" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+      <path id="l3-stt-h" d="M 542 344 C 592 304, 572 464, 582 584" pathLength="1" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1" transform="translate(0 -9)"/></g>
+    </svg>
+    <div id="l3-note" class="note" style="left:90px;top:1180px;z-index:34">lace hem<br/>+ tall boots</div>
+
+    <div id="l3-pc0" class="polar" style="left:625px;top:550px;width:330px;height:239px;z-index:12"><img src="assets/img/l3-dior-bow.png" alt="Pochette Dior Bow · Buttercup" style="object-fit:contain;background:#fff"/></div>
+    <div id="l3-brand" class="abs" style="left:540px;width:500px;top:823px;text-align:center;z-index:12">
+      <div class="kicker" style="font-size:18px">DIOR</div>
+      <div style="font-family:'Playfair Display';font-size:25px;margin-top:6px">Pochette Dior Bow · Buttercup</div>
+      <div style="font-family:'Playfair Display';font-size:22px;margin-top:2px">€1,900</div>
+    </div>
+    <div id="l3-pc1" class="polar" style="left:564px;top:939px;width:136px;height:160px;z-index:12"><img src="assets/img/l3-silk-scarf.png" alt="silk scarf"/></div>
+    <div id="l3-pl1" class="hand abs" style="left:534px;top:1121px;width:196px;font-size:26px;z-index:12;white-space:normal;line-height:0.95">silk scarf</div>
+    <div id="l3-pc2" class="polar" style="left:722px;top:939px;width:136px;height:160px;z-index:12"><img src="assets/img/l3-yellow-bag.png" alt="top-handle bag"/></div>
+    <div id="l3-pl2" class="hand abs" style="left:692px;top:1121px;width:196px;font-size:26px;z-index:12;white-space:normal;line-height:0.95">top-handle bag</div>
+    <div id="l3-pc3" class="polar" style="left:880px;top:939px;width:136px;height:160px;z-index:12"><img src="assets/img/l3-yellow-boots.png" alt="tall boots"/></div>
+    <div id="l3-pl3" class="hand abs" style="left:850px;top:1121px;width:196px;font-size:26px;z-index:12;white-space:normal;line-height:0.95">tall boots</div>
+    <div id="l3-hand" class="hand abs" style="left:540px;width:500px;top:1410px;font-size:36px;z-index:12">or try it in buttercup</div>
+
+    <div id="l3-sheet" class="sheet" style="left:540px; z-index: 40;"><div class="sheet-shade"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#l3-sheet", { rotationY: 0, transformOrigin: "0% 50%", transformPerspective: 2200, opacity: 1 },
+      { rotationY: -178, duration: 0.62, ease: "power2.inOut" }, 0);
+    tl.fromTo("#l3-sheet", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none" }, 0.6);
+    tl.fromTo("#l3-bg", { scale: 1.0 }, { scale: 1.08, duration: 6.2, ease: "none" }, 0);
+    tl.fromTo("#l3-frame", { opacity: 0, y: 18, rotation: -1.2 }, { opacity: 1, y: 0, rotation: -1.2, duration: 0.4, ease: "power2.out" }, 0.5);
+    tl.fromTo(["#l3-title", "#l3-sub"], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 0.7);
+    // the walk: grow out of the frame from her feet, with two small steps
+    tl.fromTo("#l3-walk", { opacity: 0, scale: 1, x: 0, y: 0, transformOrigin: "50% 100%" }, { opacity: 1, duration: 0.01 }, 0.5);
+    tl.fromTo("#l3-walk", { scale: 1, x: 0 }, { scale: 1.72, x: 52, duration: 1.5, ease: "power2.inOut" }, 1);
+    tl.fromTo("#l3-walk", { y: 0 }, { keyframes: [{ y: -14, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -12, duration: 0.3 }, { y: 0, duration: 0.3 }, { y: -4, duration: 0.3 }], ease: "sine.inOut" }, 1);
+    tl.fromTo("#l3-walk", { rotationY: 0, transformPerspective: 1600 }, { rotationY: 6, duration: 4.90, ease: "sine.inOut" }, 1);
+    tl.fromTo("#l3-soft", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, 1.1);
+    tl.fromTo("#l3-dim", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.inOut" }, 1.1);
+    tl.fromTo("#l3-floor", { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 1.2, ease: "power2.out" }, 1.3);
+
+    tl.fromTo(["#l3-stb", "#l3-stb-e", "#l3-stb-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, 1.55);
+    tl.fromTo(["#l3-sh0", "#l3-sh0-e", "#l3-sh0-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, 1.82);
+    tl.fromTo(["#l3-sh1", "#l3-sh1-e", "#l3-sh1-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, 2.09);
+    tl.fromTo(["#l3-sh2", "#l3-sh2-e", "#l3-sh2-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, 2.36);
+    tl.fromTo(["#l3-stt", "#l3-stt-e", "#l3-stt-h"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "none" }, 2.63);
+    tl.fromTo(["#l3-loop-b", "#l3-loop-f"], { y: 0 }, { keyframes: [{ y: -10, duration: 1.1 }, { y: 4, duration: 1.1 }, { y: -6, duration: 1.0 }], ease: "sine.inOut" }, 2.75);
+    tl.fromTo("#l3-note", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 2.6);
+    // the pieces land on the right page, one by one
+    
+    tl.fromTo("#l3-pc0", { opacity: 0, y: -60, scale: 1.12, rotation: -7.5 }, { opacity: 1, y: 0, scale: 1, rotation: -2.5, duration: 0.5, ease: "power3.out" }, 1.90);
+    
+    tl.fromTo("#l3-pc1", { opacity: 0, y: -60, scale: 1.12, rotation: 6 }, { opacity: 1, y: 0, scale: 1, rotation: 2, duration: 0.5, ease: "power3.out" }, 2.12);
+    tl.fromTo("#l3-pl1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.47);
+    tl.fromTo("#l3-pc2", { opacity: 0, y: -60, scale: 1.12, rotation: -4.5 }, { opacity: 1, y: 0, scale: 1, rotation: -1.5, duration: 0.5, ease: "power3.out" }, 2.34);
+    tl.fromTo("#l3-pl2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.69);
+    tl.fromTo("#l3-pc3", { opacity: 0, y: -60, scale: 1.12, rotation: 7.5 }, { opacity: 1, y: 0, scale: 1, rotation: 2.5, duration: 0.5, ease: "power3.out" }, 2.56);
+    tl.fromTo("#l3-pl3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.91);
+    tl.fromTo("#l3-brand", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.20);
+    tl.fromTo("#l3-hand", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power1.inOut" }, 3.60);
+    // clear the spread for the next page turn
+    tl.fromTo("#l3-walk", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5.90);
+    tl.fromTo(["#l3-scarf-back", "#l3-scarf-front", "#l3-floor"], { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5.90);
+    window.__timelines["l3"] = tl;
+  </script>
+</template>
+</body>
+</html>
