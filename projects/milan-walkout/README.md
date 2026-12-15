@@ -28,6 +28,11 @@ Pick one when you build: `BG=galleria node build.mjs` (default: each look's own 
    `l<N>-acc.png`, same crop as the piece photo); `video` swaps the still for a walking clip
    (cut out with `npx hyperframes remove-background clip.mp4 -o assets/img/clip.webm`). Also set: title, sub-line, note, the hero piece (brand, name, price) and the small pieces.
    Two to four looks all work; the shop page fills itself from the same list.
+   **Dress her (v4):** to have an accessory fly off the page and onto her, make a white-on-black mask of it
+   the size of `assets/img/look<N>.png`, run `python3 unwear.py <N> mask.png`, and set `wear: { piece: k }`
+   on that look (k = the piece it flies from; 0 is the hero). unwear.py paints the item out of the photo
+   (LaMa, model at `~/models/lama_fp32.onnx`), keeps the dressed photo for the intro and shop pages, and
+   saves the item alone in place (`look<N>-wear.png` + `.json`).
 4. Run `node build.mjs`, then render: `npx hyperframes render -o ../today.mp4` (from the HyperFrames plugin).
 
 ## The white suit (look 01)

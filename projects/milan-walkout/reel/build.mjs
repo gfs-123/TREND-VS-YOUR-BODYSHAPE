@@ -1,6 +1,6 @@
 // Builds index.html and compositions/*.html for the Milan walk-out reel from the data below.
 // Run: node build.mjs   (then: npx hyperframes check / preview / render)
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const W = 1080, H = 1920;
@@ -16,7 +16,7 @@ function size(p) {
 // bg: the Milan backdrop behind the book (swap for a Duomo photo in assets/img/ when you have one)
 const LOOKS = [
   {
-    n: "01", stock: "bg-duomo.jpg", acc: { piece: 0, src: "l1-acc.png", fit: "contain", lift: 1.3 }, title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
+    n: "01", stock: "bg-duomo.jpg", wear: { piece: 2 }, title: "Cream suit & silk scarf", sub: "the power suit, softened", note: ["cream on cream,", "a touch of gold"],
     kicker: "THE WHITE SUIT", head: ["SHOP", "THE LOOK"], waist: 0.47,
     hero: { src: "l1-reiss-blazer.jpg", brand: "REISS", name: "The white tailored blazer", price: "" },
     small: [
@@ -40,7 +40,7 @@ const LOOKS = [
     hand: "small details, big impact",
   },
   {
-    n: "03", stock: "bg-duomo.jpg", fade: [93, 100], acc: { piece: 2, src: "l3-acc.png", fit: "cover", lift: 2.4 }, title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
+    n: "03", stock: "bg-duomo.jpg", fade: [93, 100], wear: { piece: 2 }, title: "Camel coat & lace skirt", sub: "warm neutrals, a pop of colour", note: ["lace hem", "+ tall boots"],
     kicker: "THE DETAILS", head: ["SHOP", "THE LOOK"], waist: 0.42,
     hero: { src: "l3-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
     small: [
@@ -51,7 +51,7 @@ const LOOKS = [
     hand: "or try it in buttercup",
   },
   {
-    n: "04", acc: { piece: 0, src: "l4-acc.png", fit: "contain", lift: 1.35 }, title: "Embroidered denim", sub: "denim, dressed up", note: ["match your bag", "to your boots"],
+    n: "04", wear: { piece: 0 }, title: "Embroidered denim", sub: "denim, dressed up", note: ["match your bag", "to your boots"],
     kicker: "THE ACCESSORY", head: ["SHOP", "THE LOOK"], waist: 0.45,
     hero: { src: "l4-dior-bow.png", brand: "DIOR", name: "Pochette Dior Bow · Buttercup", price: "€1,900" },
     small: [
@@ -61,6 +61,11 @@ const LOOKS = [
     hand: "buttercup, just like my clutch",
   },
 ].map((l, i) => ({ ...l, i: i + 1, photo: size(`assets/img/look${i + 1}.png`) }));
+// the photo of her fully dressed (intro and shop pages); the walk-out photo has the worn accessory painted out by unwear.py
+const dressed = (L, cut = false) => {
+  const f = `look${L.i}${cut ? "-cut" : ""}-dressed.png`;
+  return existsSync(`assets/img/${f}`) ? f : `look${L.i}${cut ? "-cut" : ""}.png`;
+};
 
 // BG=galleria (default): the faded Galleria from each look's own photo behind every page.
 // BG=stock: the Duomo behind the intro, looks with a `stock` backdrop and the shop page.
@@ -232,6 +237,37 @@ function lookScene(L) {
     tl.fromTo("#${p}-pi${A.piece}", { opacity: 0.12 }, { opacity: 1, duration: 0.05, immediateRender: false }, ${(tBack + 0.43).toFixed(2)});
     tl.fromTo("#${p}-acc", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, ${(tBack + 0.45).toFixed(2)});`;
   }
+  // the accessory she wears flies off its photo on the right page and onto her (made by unwear.py)
+  const Wr = L.wear, wb = Wr && boxes[Wr.piece];
+  if (Wr) {
+    const J = JSON.parse(readFileSync(`assets/img/look${L.i}-wear.json`, "utf8"));
+    const k = iw / J.w;                                   // photo px -> page px, before the step out
+    const [b0, b1, b2, b3] = J.box.map((v) => v * k);
+    const ox = fx + BORDER, oy = fy + BORDER;
+    // where the accessory sits once she has stepped out (walk: scale S from her feet, then dx)
+    const X0 = ox + iw / 2 + (b0 - iw / 2) * S + dx, Y0 = oy + ih + (b1 - ih) * S;
+    const W = (b2 - b0) * S, H = (b3 - b1) * S;
+    const sc0 = Math.min(wb.w / W, wb.h / H) * 0.9;
+    const fx0 = Math.round(wb.x + wb.w / 2 - (X0 + W / 2)), fy0 = Math.round(wb.y + wb.h / 2 - (Y0 + H / 2));
+    const tFly = tWalk + 2.05, fly = 1.15;
+    accMarkup = `
+    <div id="${p}-wear" class="abs" style="left:${X0.toFixed(1)}px;top:${Y0.toFixed(1)}px;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px;z-index:36;overflow:visible">
+      <img id="${p}-wimg" src="assets/img/look${L.i}-wear.png" alt="" style="position:absolute;max-width:none;left:${(-b0 * S).toFixed(1)}px;top:${(-b1 * S).toFixed(1)}px;width:${(iw * S).toFixed(1)}px;height:${(ih * S).toFixed(1)}px"/>
+    </div>`;
+    accScript = `
+    // dress her: the accessory lifts off its photo, arcs across the spread and lands where she wears it
+    tl.fromTo("#${p}-wear", { opacity: 0 }, { opacity: 1, duration: 0.01 }, ${tFly.toFixed(2)});
+    tl.fromTo("#${p}-pi${Wr.piece}", { opacity: 1 }, { opacity: 0.15, duration: 0.25, immediateRender: false }, ${tFly.toFixed(2)});
+    tl.fromTo("#${p}-wear", { x: ${fx0}, scale: ${sc0.toFixed(3)}, transformOrigin: "50% 50%" }, { x: ${fx0}, scale: ${(sc0 * 1.18).toFixed(3)}, duration: 0.3, ease: "back.out(2)" }, ${tFly.toFixed(2)});
+    tl.fromTo("#${p}-wear", { x: ${fx0}, scale: ${(sc0 * 1.18).toFixed(3)} }, { x: 0, scale: 1, duration: ${fly}, ease: "power2.inOut", immediateRender: false }, ${(tFly + 0.3).toFixed(2)});
+    tl.fromTo("#${p}-wear", { y: ${fy0} }, { keyframes: [{ y: ${fy0 - 26}, duration: 0.3, ease: "power2.out" }, { y: ${Math.round(Math.min(fy0, 0) - 120)}, duration: ${(fly * 0.45).toFixed(2)}, ease: "sine.out" }, { y: 0, duration: ${(fly * 0.55).toFixed(2)}, ease: "power2.in" }] }, ${tFly.toFixed(2)});
+    tl.fromTo("#${p}-wear", { rotation: 0, rotationY: 0, transformPerspective: 900 }, { keyframes: [{ rotation: -14, rotationY: 30, duration: 0.5 }, { rotation: 8, rotationY: -20, duration: 0.5 }, { rotation: 0, rotationY: 0, duration: 0.45 }], ease: "sine.inOut" }, ${tFly.toFixed(2)});
+    tl.fromTo("#${p}-wimg", { filter: "drop-shadow(0px 30px 22px rgba(30,20,8,0.45))" }, { filter: "drop-shadow(0px 0px 0px rgba(30,20,8,0))", duration: 0.35, ease: "power1.in", immediateRender: false }, ${(tFly + 0.3 + fly - 0.3).toFixed(2)});
+    // it settles on her with a little bounce
+    tl.fromTo("#${p}-wear", { scaleY: 1 }, { keyframes: [{ scaleY: 0.94, duration: 0.1 }, { scaleY: 1, duration: 0.18 }], ease: "sine.out", immediateRender: false }, ${(tFly + 0.3 + fly).toFixed(2)});
+    tl.fromTo("#${p}-pi${Wr.piece}", { opacity: 0.15 }, { opacity: 1, duration: 0.5, immediateRender: false }, ${(tFly + 0.3 + fly + 0.3).toFixed(2)});
+    tl.fromTo("#${p}-wear", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});`;
+  }
   const body = `${bookShell(p, pickBg(L), left, right)}
     <!-- the photo on the left page -->
     <div id="${p}-frame" class="polar" style="left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px;padding:${BORDER}px;z-index:10">
@@ -302,7 +338,7 @@ function introScene() {
     const x = x0 + (k % 2) * (tw + gx), y = y0 + Math.floor(k / 2) * (th + gy);
     thumbs += `
     <div id="in-t${k}" class="polar" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;padding:7px;z-index:10;overflow:hidden">
-      <img src="assets/img/look${L.i}.png" alt="Look ${L.n}" style="object-position:50% 30%"/>
+      <img src="assets/img/${dressed(L)}" alt="Look ${L.n}" style="object-position:50% 30%"/>
     </div>
     <div class="hand abs" style="left:${x}px;top:${y + th + 8}px;width:${tw}px;font-size:30px;z-index:10">look ${L.n}</div>`;
     script += `
@@ -340,12 +376,12 @@ function shopScene() {
   const order = [1, 0, 3, 2];
   const xs = [LCX - 190, LCX - 70, LCX + 50, LCX + 160];
   LOOKS.forEach((L, k) => {
-    const sz = size(`assets/img/look${L.i}-cut.png`);
+    const sz = size(`assets/img/${dressed(L, true)}`);
     const w = cw * (sz.w / 626), h = Math.round(w * sz.h / sz.w);
     const x = Math.round(xs[k] - w / 2), y = BOOK.y + 1000 - h;
     cuts += `
     <div id="sh-c${k}" class="abs" style="left:${x}px;top:${y}px;width:${Math.round(w)}px;height:${h}px;z-index:${14 + order[k]}">
-      <img src="assets/img/look${L.i}-cut.png" alt="Look ${L.n}" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
+      <img src="assets/img/${dressed(L, true)}" alt="Look ${L.n}" style="width:100%;height:100%;filter: drop-shadow(0 12px 14px rgba(30,20,8,0.3));
        -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 95%); mask-image: linear-gradient(180deg, #000 82%, transparent 95%);"/>
     </div>`;
     script += `
