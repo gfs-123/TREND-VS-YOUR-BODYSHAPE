@@ -1,0 +1,47 @@
+{
+  "id": "day-02-statement-belt",
+  "assets": "projects/talkback-pip/assets/day-02",
+  "talk": { "src": null, "transcript": null },
+  "cover": {
+    "title": "don't buy a new outfit",
+    "sub": "grab your biggest belt · day 2 of 30",
+    "tiles": [
+      { "src": "characters/beige/laura/full-length-v2-master.jpg" },
+      { "src": "characters/beige/jessie/full-length-master.jpg" },
+      { "src": "characters/beige/penelope/full-length-master.jpg" },
+      { "need": "Close-up: your belt buckle on jeans" },
+      { "talk": true },
+      { "need": "Close-up: chunky knit, sleeve detail" }
+    ]
+  },
+  "beats": [
+    { "ch": "a", "line": "Day 2 of 30 Trends Over 50.", "cover": true },
+    { "ch": "a", "line": "Your sweater and jeans, the outfit you wear every single week,", "need": "You in your everyday sweater and jeans, no belt" },
+    { "ch": "a", "line": "are missing one thing.", "need": "Same outfit, close on the empty waistband", "word": "one thing" },
+    { "ch": "a", "line": "Who What Wear says it's the belt:", "ref": "ref-leopard.jpg", "credit": "Ref: Who What Wear" },
+    { "ch": "a", "line": "a big, bold buckle on your jeans, with the knit tucked or cropped so the buckle shows.", "ref": "ref-suede.jpg", "credit": "Ref: Who What Wear", "word": "buckle" },
+    { "ch": "a", "line": "On the street it's gold ovals and silver rings", "ref": "ref-cardigan.jpg", "credit": "Ref: Who What Wear" },
+    { "ch": "a", "line": "with leopard knits, black cardigans and grey turtlenecks.", "need": "Illustrated flat-lay: leopard knit, black cardigan, grey turtleneck" },
+    { "ch": "b", "line": "Runway way: tucked in tight and belted at the waist.", "need": "Laura (apple): knit tucked, belt tight at the waist", "word": "runway way" },
+    { "ch": "b", "line": "Your way: if you're an apple or a rectangle,", "src": "characters/beige/laura/full-length-v2-master.jpg", "word": "your way" },
+    { "ch": "b", "line": "leave the knit long and wear the belt loosely at the hip, over the sweater.", "need": "Laura HER STYLE: long knit, wide belt loose at the hip" },
+    { "ch": "b", "line": "You get a soft break, not a squeeze.", "need": "Jessie (rectangle) HER STYLE: same idea" },
+    { "ch": "b", "line": "If you're a pear,", "src": "characters/beige/penelope/full-length-master.jpg" },
+    { "ch": "b", "line": "belt over the knit just above the widest part of the hip, so the eye goes up.", "need": "Penelope (pear) HER STYLE: belt just above the widest part of the hip" },
+    { "ch": "c", "line": "Now open your wardrobe.", "need": "Your wardrobe, doors open" },
+    { "ch": "c", "line": "The chunkiest belt you own, the one from the 2000s, that western belt from years ago.", "need": "Flat-lay: your old belts laid out" },
+    { "ch": "c", "line": "Put it on with the sweater and the jeans you already love.", "need": "Flat-lay: chunky knit, everyday jeans, old wide belt" },
+    { "ch": "c", "line": "That's the look. Nothing new.", "need": "You wearing it", "word": "nothing new" },
+    { "ch": "d", "line": "If you want to add one piece, choose a wide leather belt with a sculptural gold buckle.", "need": "Product shot: wide leather belt, sculptural gold buckle" },
+    { "ch": "d", "line": "You'll wear it for years, on coats and dresses too.", "need": "The belt over a camel coat, then a knit dress" },
+    { "ch": "d", "line": "You're not too old for a statement. You ARE the statement.", "need": "You, full length, belted", "word": "you are the statement" },
+    { "ch": "end", "line": "Refind Her. Restyle her." }
+  ],
+  "end": {
+    "title": "Refind Her. Restyle her.",
+    "sub": "Day 2 of 30 · Trends Over 50",
+    "cta": "follow for day 3",
+    "handle": "@yourhandle",
+    "hold": 2.5
+  }
+}

@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  .pic { position: absolute; inset: 0; overflow: hidden; background: #111111; }
+  .pic .push { position: absolute; inset: 0; }
+  .pic img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .pic.ref, .pic.need { background: #F6F1E7; }
+  .pic.ref img { left: 250px; top: 340px; width: 580px; height: 760px; box-shadow: 0 18px 50px rgba(17,17,17,.18); }
+  .pic.ref .credit { position: absolute; left: 264px; top: 354px; margin: 0; padding: 6px 12px; background: rgba(17,17,17,.6);
+                     font: 500 28px Montserrat; color: #fff; letter-spacing: .02em; }
+  .pic.need .push { border: 3px solid #B99042; inset: 320px 192px 780px 120px; }
+  .pic.need .tag { margin: 70px 0 0; text-align: center; font: 600 28px Montserrat; letter-spacing: .25em; text-transform: uppercase; color: #111111; opacity: .75; }
+  .pic.need .desc { margin: 36px 48px 0; text-align: center; font: 500 46px/1.25 Montserrat; color: #111111; }
+  .word { position: absolute; left: 120px; width: 768px; top: 470px; margin: 0; text-align: center; font: 600 128px/1.05 Montserrat;
+          color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); text-transform: lowercase; }
+  .ref .word { top: 560px; font-size: 96px; }
+  .need .word { color: #111111; text-shadow: none; top: 600px; left: 150px; width: 708px; font-size: 64px; font-weight: 700; }
+    #root { background: #111111; }
+    #end-title { position: absolute; left: 160px; top: 500px; width: 760px; margin: 0; text-align: center; font: 600 84px/1.12 Montserrat; color: #F6F1E7; }
+    #end-sub { position: absolute; left: 0; top: 790px; width: 1080px; margin: 0; text-align: center; font: 500 38px Montserrat; color: #B99042; letter-spacing: .04em; }
+    #end-cta { position: absolute; left: 0; top: 960px; width: 1080px; margin: 0; text-align: center; font: 500 46px Montserrat; color: #fff; text-transform: lowercase; }
+    #end-handle { position: absolute; left: 0; top: 1060px; width: 1080px; margin: 0; text-align: center; font: 600 32px Montserrat; color: #F6F1E7; letter-spacing: .12em; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <h2 id="end-title" class="clip" data-start="0" data-duration="4.32">Refind Her. Restyle her.</h2>
+    <p id="end-sub" class="clip" data-start="0" data-duration="4.32">Day 2 of 30 · Trends Over 50</p>
+    <p id="end-cta" class="clip" data-start="0" data-duration="4.32">follow for day 3</p>
+    <p id="end-handle" class="clip" data-start="0" data-duration="4.32">@yourhandle</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#end-title", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 0.1);
+    tl.fromTo("#end-sub", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 0.45);
+    tl.fromTo("#end-cta", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 0.8);
+    tl.fromTo("#end-handle", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out"}, 1.15);
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

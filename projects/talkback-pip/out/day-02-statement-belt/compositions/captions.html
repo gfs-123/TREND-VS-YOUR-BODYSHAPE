@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  .pic { position: absolute; inset: 0; overflow: hidden; background: #111111; }
+  .pic .push { position: absolute; inset: 0; }
+  .pic img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .pic.ref, .pic.need { background: #F6F1E7; }
+  .pic.ref img { left: 250px; top: 340px; width: 580px; height: 760px; box-shadow: 0 18px 50px rgba(17,17,17,.18); }
+  .pic.ref .credit { position: absolute; left: 264px; top: 354px; margin: 0; padding: 6px 12px; background: rgba(17,17,17,.6);
+                     font: 500 28px Montserrat; color: #fff; letter-spacing: .02em; }
+  .pic.need .push { border: 3px solid #B99042; inset: 320px 192px 780px 120px; }
+  .pic.need .tag { margin: 70px 0 0; text-align: center; font: 600 28px Montserrat; letter-spacing: .25em; text-transform: uppercase; color: #111111; opacity: .75; }
+  .pic.need .desc { margin: 36px 48px 0; text-align: center; font: 500 46px/1.25 Montserrat; color: #111111; }
+  .word { position: absolute; left: 120px; width: 768px; top: 470px; margin: 0; text-align: center; font: 600 128px/1.05 Montserrat;
+          color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); text-transform: lowercase; }
+  .ref .word { top: 560px; font-size: 96px; }
+  .need .word { color: #111111; text-shadow: none; top: 600px; left: 150px; width: 708px; font-size: 64px; font-weight: 700; }
+    .cap { position: absolute; left: 120px; width: 660px; top: 1150px; text-align: center; overflow: visible; }
+    .cap span { display: inline-block; padding: 4px 16px 6px; background: rgba(17,17,17,.5); font: 600 46px/1.15 Montserrat; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+    .cap.dark span { background: none; color: #111111; text-shadow: none; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="clip cap dark" data-start="3.14" data-duration="1.46"><span>your sweater and jeans</span></div>
+    <div id="cap1" class="clip cap dark" data-start="4.62" data-duration="1.46"><span>the outfit you wear</span></div>
+    <div id="cap2" class="clip cap dark" data-start="6.1" data-duration="1.09"><span>every single week</span></div>
+    <div id="cap3" class="clip cap dark" data-start="7.21" data-duration="1.76"><span>are missing one thing</span></div>
+    <div id="cap4" class="clip cap dark" data-start="8.99" data-duration="1.46"><span>who what wear says</span></div>
+    <div id="cap5" class="clip cap dark" data-start="10.47" data-duration="1.39"><span>it's the belt</span></div>
+    <div id="cap6" class="clip cap dark" data-start="11.88" data-duration="0.72"><span>a big</span></div>
+    <div id="cap7" class="clip cap dark" data-start="12.62" data-duration="1.46"><span>bold buckle on your</span></div>
+    <div id="cap8" class="clip cap dark" data-start="14.1" data-duration="0.35"><span>jeans</span></div>
+    <div id="cap9" class="clip cap dark" data-start="14.47" data-duration="1.46"><span>with the knit tucked</span></div>
+    <div id="cap10" class="clip cap dark" data-start="15.95" data-duration="1.46"><span>or cropped so the</span></div>
+    <div id="cap11" class="clip cap dark" data-start="17.43" data-duration="1.02"><span>buckle shows</span></div>
+    <div id="cap12" class="clip cap dark" data-start="18.47" data-duration="1.46"><span>on the street it's</span></div>
+    <div id="cap13" class="clip cap dark" data-start="19.95" data-duration="1.46"><span>gold ovals and silver</span></div>
+    <div id="cap14" class="clip cap dark" data-start="21.43" data-duration="0.35"><span>rings</span></div>
+    <div id="cap15" class="clip cap dark" data-start="21.8" data-duration="1.09"><span>with leopard knits</span></div>
+    <div id="cap16" class="clip cap dark" data-start="22.91" data-duration="1.46"><span>black cardigans and grey</span></div>
+    <div id="cap17" class="clip cap dark" data-start="24.39" data-duration="0.65"><span>turtlenecks</span></div>
+    <div id="cap18" class="clip cap dark" data-start="25.06" data-duration="1.02"><span>runway way</span></div>
+    <div id="cap19" class="clip cap dark" data-start="26.1" data-duration="1.46"><span>tucked in tight and</span></div>
+    <div id="cap20" class="clip cap dark" data-start="27.58" data-duration="1.76"><span>belted at the waist</span></div>
+    <div id="cap21" class="clip cap" data-start="29.36" data-duration="1.02"><span>your way</span></div>
+    <div id="cap22" class="clip cap" data-start="30.4" data-duration="1.46"><span>if you're an apple</span></div>
+    <div id="cap23" class="clip cap" data-start="31.88" data-duration="1.09"><span>or a rectangle</span></div>
+    <div id="cap24" class="clip cap dark" data-start="32.99" data-duration="1.46"><span>leave the knit long</span></div>
+    <div id="cap25" class="clip cap dark" data-start="34.47" data-duration="1.46"><span>and wear the belt</span></div>
+    <div id="cap26" class="clip cap dark" data-start="35.95" data-duration="1.46"><span>loosely at the hip</span></div>
+    <div id="cap27" class="clip cap dark" data-start="37.43" data-duration="1.39"><span>over the sweater</span></div>
+    <div id="cap28" class="clip cap dark" data-start="38.84" data-duration="1.46"><span>you get a soft</span></div>
+    <div id="cap29" class="clip cap dark" data-start="40.32" data-duration="0.35"><span>break</span></div>
+    <div id="cap30" class="clip cap dark" data-start="40.69" data-duration="1.39"><span>not a squeeze</span></div>
+    <div id="cap31" class="clip cap" data-start="42.1" data-duration="1.46"><span>if you're a pear</span></div>
+    <div id="cap32" class="clip cap dark" data-start="43.58" data-duration="1.46"><span>belt over the knit</span></div>
+    <div id="cap33" class="clip cap dark" data-start="45.06" data-duration="1.46"><span>just above the widest</span></div>
+    <div id="cap34" class="clip cap dark" data-start="46.54" data-duration="1.46"><span>part of the hip</span></div>
+    <div id="cap35" class="clip cap dark" data-start="48.02" data-duration="1.46"><span>so the eye goes</span></div>
+    <div id="cap36" class="clip cap dark" data-start="49.5" data-duration="0.65"><span>up</span></div>
+    <div id="cap37" class="clip cap dark" data-start="50.17" data-duration="1.76"><span>now open your wardrobe</span></div>
+    <div id="cap38" class="clip cap dark" data-start="51.95" data-duration="1.46"><span>the chunkiest belt you</span></div>
+    <div id="cap39" class="clip cap dark" data-start="53.43" data-duration="0.35"><span>own</span></div>
+    <div id="cap40" class="clip cap dark" data-start="53.8" data-duration="1.46"><span>the one from the</span></div>
+    <div id="cap41" class="clip cap dark" data-start="55.28" data-duration="0.35"><span>2000s</span></div>
+    <div id="cap42" class="clip cap dark" data-start="55.65" data-duration="1.46"><span>that western belt from</span></div>
+    <div id="cap43" class="clip cap dark" data-start="57.13" data-duration="1.02"><span>years ago</span></div>
+    <div id="cap44" class="clip cap dark" data-start="58.17" data-duration="1.46"><span>put it on with</span></div>
+    <div id="cap45" class="clip cap dark" data-start="59.65" data-duration="1.46"><span>the sweater and the</span></div>
+    <div id="cap46" class="clip cap dark" data-start="61.13" data-duration="1.76"><span>jeans you already love</span></div>
+    <div id="cap47" class="clip cap dark" data-start="62.91" data-duration="1.39"><span>that's the look</span></div>
+    <div id="cap48" class="clip cap dark" data-start="64.32" data-duration="1.02"><span>nothing new</span></div>
+    <div id="cap49" class="clip cap dark" data-start="65.36" data-duration="1.46"><span>if you want to</span></div>
+    <div id="cap50" class="clip cap dark" data-start="66.84" data-duration="1.09"><span>add one piece</span></div>
+    <div id="cap51" class="clip cap dark" data-start="67.95" data-duration="1.46"><span>choose a wide leather</span></div>
+    <div id="cap52" class="clip cap dark" data-start="69.43" data-duration="1.46"><span>belt with a sculptural</span></div>
+    <div id="cap53" class="clip cap dark" data-start="70.91" data-duration="1.02"><span>gold buckle</span></div>
+    <div id="cap54" class="clip cap dark" data-start="71.95" data-duration="1.46"><span>you'll wear it for</span></div>
+    <div id="cap55" class="clip cap dark" data-start="73.43" data-duration="0.35"><span>years</span></div>
+    <div id="cap56" class="clip cap dark" data-start="73.8" data-duration="1.46"><span>on coats and dresses</span></div>
+    <div id="cap57" class="clip cap dark" data-start="75.28" data-duration="0.65"><span>too</span></div>
+    <div id="cap58" class="clip cap dark" data-start="75.95" data-duration="1.46"><span>you're not too old</span></div>
+    <div id="cap59" class="clip cap dark" data-start="77.43" data-duration="1.39"><span>for a statement</span></div>
+    <div id="cap60" class="clip cap dark" data-start="78.84" data-duration="1.89"><span>you are the statement</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
