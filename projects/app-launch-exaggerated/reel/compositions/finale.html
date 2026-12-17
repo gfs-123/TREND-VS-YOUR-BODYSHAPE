@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #efe4d6; }
+    #f-her { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; }
+    #f-hat { position: absolute; left: 372px; top: 118px; width: 380px; height: 267px; }
+    #f-hat img, #f-bag img { width: 100%; height: 100%; object-fit: contain; }
+    #f-bag { position: absolute; left: 290px; top: 960px; width: 200px; height: 148px; }
+    .f-tag { position: absolute; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.16em; color: #111; background: #F6F1E7; padding: 14px 22px; border-radius: 40px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    #f-tag-hat { left: 690px; top: 300px; }
+    #f-tag-bag { left: 520px; top: 1000px; }
+    #f-line { position: absolute; left: 120px; right: 120px; top: 1140px; text-align: center; font-family: "Playfair Display", serif; font-weight: 700; font-size: 78px; color: #fffaf2; text-shadow: 0 4px 22px rgba(0,0,0,0.55); }
+  </style>
+  <div id="root" data-composition-id="finale" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <img id="f-her" src="assets/her-duomo.png" alt="" />
+    <div id="f-bag"><img src="assets/bag-cut.png" alt="" /></div>
+    <div id="f-hat"><img src="assets/hat-cut.png" alt="" /></div>
+    <div id="f-tag-hat" class="f-tag">THE HAT</div>
+    <div id="f-tag-bag" class="f-tag">THE BAG</div>
+    <div id="f-line">Dressed by 7:15.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f-her", { scale: 1.08 }, { scale: 1.0, duration: 4.2, ease: "none" }, 0);
+    // hat spins down from the sky and lands on her head
+    tl.fromTo("#f-hat", { x: 500, y: -700, rotation: 400, scale: 2.4 }, { x: 0, y: 0, rotation: 9, scale: 1, duration: 1.0, ease: "power3.out" }, 0.2);
+    tl.to("#f-hat", { y: 10, duration: 0.1, yoyo: true, repeat: 1 }, 1.2);
+    tl.fromTo("#f-tag-hat", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.2);
+    // bag zooms in from the right, giant, and shrinks into her hand
+    tl.fromTo("#f-bag", { x: 700, y: -300, rotation: -30, scale: 4 }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 1.4);
+    tl.fromTo("#f-tag-bag", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.3);
+    tl.fromTo("#f-line", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.6);
+    window.__timelines["finale"] = tl;
+  </script>
+</template>

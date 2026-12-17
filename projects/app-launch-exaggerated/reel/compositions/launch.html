@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9d9c4; }
+    #l-bg { position: absolute; left: -60px; top: 0; width: 1200px; height: 1920px; object-fit: cover; }
+    #l-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 30%, rgba(255,240,220,0.55), rgba(255,240,220,0) 60%); }
+    #l-phone { position: absolute; left: 290px; top: 230px; width: 500px; height: 1020px; }
+    .l-device { position: absolute; inset: 0; border-radius: 74px; background: #111; box-shadow: 0 60px 120px rgba(40,20,10,0.45), inset 0 0 0 4px #3a3a3a; }
+    .l-screen { position: absolute; left: 18px; top: 18px; right: 18px; bottom: 18px; border-radius: 58px; overflow: hidden; background: #f3e6d6; }
+    .l-screen img { width: 100%; height: 100%; object-fit: cover; }
+    .l-notch { position: absolute; left: 50%; top: 30px; width: 150px; height: 36px; margin-left: -75px; border-radius: 20px; background: #111; }
+    .l-band { position: absolute; background: linear-gradient(90deg, #9c6a4c, #e6b896 30%, #f6d8bf 50%, #c88d67 75%, #8f5d42); box-shadow: 0 6px 14px rgba(0,0,0,0.25); }
+    #l-band-v { left: 205px; top: -14px; width: 90px; height: 1048px; }
+    #l-band-hl, #l-band-hr { top: 470px; height: 90px; background: linear-gradient(180deg, #9c6a4c, #e6b896 30%, #f6d8bf 50%, #c88d67 75%, #8f5d42); }
+    #l-band-hl { left: -14px; width: 264px; }
+    #l-band-hr { left: 250px; width: 264px; }
+    #l-bow { position: absolute; left: 50px; top: 270px; width: 400px; height: 400px; }
+    #l-scissors { position: absolute; left: 610px; top: 330px; width: 520px; height: 520px; }
+    .l-blade { transform-origin: 140px 260px; }
+    #l-title { position: absolute; left: 120px; right: 120px; top: 1040px; text-align: center; font-family: "Playfair Display", serif; color: #fffaf2; text-shadow: 0 4px 24px rgba(60,30,10,0.6); }
+    #l-title .l-big { font-size: 118px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
+    #l-title .l-small { font-family: "Montserrat", sans-serif; font-size: 34px; letter-spacing: 0.32em; margin-top: 22px; font-weight: 600; }
+    #l-hook { position: absolute; left: 300px; width: 480px; top: 300px; text-align: center; background: rgba(17,17,17,0.82); padding: 16px 0; border-radius: 50px; z-index: 5; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.26em; color: #fffaf2; font-size: 30px; }
+    .l-spark { position: absolute; width: 26px; height: 26px; left: 540px; top: 740px; background: radial-gradient(circle, #fff 0, #ffe2b8 35%, rgba(255,210,160,0) 70%); border-radius: 50%; }
+    #l-flash { position: absolute; inset: 0; background: #fff6ea; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="launch" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <img id="l-bg" src="assets/duomo.jpg" alt="" />
+    <div id="l-glow"></div>
+    <div id="l-hook">MILANO · TODAY</div>
+
+    <div id="l-phone">
+      <div class="l-device"><div class="l-screen"><img src="assets/app-splash.jpg" alt="" /></div><div class="l-notch"></div></div>
+      <div id="l-band-v" class="l-band"></div>
+      <div id="l-band-hl" class="l-band"></div>
+      <div id="l-band-hr" class="l-band"></div>
+      <svg id="l-bow" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="l-satin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6d8bf" /><stop offset="0.45" stop-color="#d9a07c" /><stop offset="1" stop-color="#8f5d42" />
+          </linearGradient>
+          <linearGradient id="l-satin2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6d8bf" /><stop offset="0.5" stop-color="#cf9470" /><stop offset="1" stop-color="#7f4f37" />
+          </linearGradient>
+        </defs>
+        <path d="M190 215 L120 360 L150 352 L165 385 L205 230 Z" fill="url(#l-satin2)" />
+        <path d="M210 215 L285 355 L252 350 L240 384 L196 232 Z" fill="url(#l-satin)" />
+        <path d="M200 200 C150 120 40 70 20 140 C5 200 90 250 200 215 Z" fill="url(#l-satin)" stroke="#8f5d42" stroke-width="3" />
+        <path d="M200 200 C250 120 360 70 380 140 C395 200 310 250 200 215 Z" fill="url(#l-satin2)" stroke="#8f5d42" stroke-width="3" />
+        <path d="M70 140 C110 150 150 175 190 205" stroke="#fff1e2" stroke-width="6" fill="none" opacity="0.6" />
+        <path d="M330 140 C290 150 250 175 210 205" stroke="#fff1e2" stroke-width="6" fill="none" opacity="0.5" />
+        <ellipse cx="200" cy="208" rx="40" ry="36" fill="url(#l-satin2)" stroke="#8f5d42" stroke-width="3" />
+      </svg>
+    </div>
+
+    <svg id="l-scissors" data-layout-ignore viewBox="0 0 520 520">
+      <defs>
+        <linearGradient id="l-steel" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#9aa0a6" /><stop offset="0.5" stop-color="#ffffff" /><stop offset="1" stop-color="#7d8389" />
+        </linearGradient>
+      </defs>
+      <g id="l-blade-a" class="l-blade">
+        <path d="M140 260 L-200 228 L-200 246 Z" fill="url(#l-steel)" stroke="#5c6166" stroke-width="2" />
+        <path d="M140 260 L330 200" stroke="#B99042" stroke-width="22" stroke-linecap="round" />
+        <circle cx="380" cy="180" r="64" fill="none" stroke="#B99042" stroke-width="26" />
+      </g>
+      <g id="l-blade-b" class="l-blade">
+        <path d="M140 260 L-200 292 L-200 274 Z" fill="url(#l-steel)" stroke="#5c6166" stroke-width="2" />
+        <path d="M140 260 L330 320" stroke="#B99042" stroke-width="22" stroke-linecap="round" />
+        <circle cx="380" cy="340" r="64" fill="none" stroke="#B99042" stroke-width="26" />
+      </g>
+      <circle cx="140" cy="260" r="14" fill="#7a5a22" />
+    </svg>
+
+    <div id="l-sparks">
+      <div class="l-spark" id="l-s1"></div><div class="l-spark" id="l-s2"></div><div class="l-spark" id="l-s3"></div>
+      <div class="l-spark" id="l-s4"></div><div class="l-spark" id="l-s5"></div><div class="l-spark" id="l-s6"></div>
+    </div>
+
+    <div id="l-title"><div class="l-big">IT'S OPEN</div><div class="l-small">THE GFS APP</div></div>
+    <div id="l-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // background drift
+    tl.fromTo("#l-bg", { scale: 1.12, y: 40 }, { scale: 1.0, y: 0, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#l-hook", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.1);
+    tl.to("#l-hook", { opacity: 0, duration: 0.3 }, 2.0);
+    // phone spins in over the spires
+    tl.fromTo("#l-phone",
+      { x: -900, y: -700, rotation: -540, scale: 0.35 },
+      { x: 0, y: 0, rotation: 0, scale: 1, duration: 2.2, ease: "power3.out" }, 0);
+    tl.to("#l-phone", { y: -18, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.2);
+    // scissors enter and cut
+    tl.fromTo("#l-scissors", { x: 600, rotation: 20 }, { x: 0, rotation: 0, duration: 0.6, ease: "back.out(1.4)" }, 2.6);
+    tl.fromTo("#l-blade-a", { rotation: -16 }, { rotation: 0, duration: 0.18, ease: "power4.in" }, 3.3);
+    tl.fromTo("#l-blade-b", { rotation: 16 }, { rotation: 0, duration: 0.18, ease: "power4.in" }, 3.3);
+    tl.to("#l-blade-a", { rotation: -16, duration: 0.25 }, 3.6);
+    tl.to("#l-blade-b", { rotation: 16, duration: 0.25 }, 3.6);
+    tl.to("#l-scissors", { x: 700, rotation: 30, duration: 0.5, ease: "power2.in" }, 3.8);
+    // ribbon falls away
+    tl.to("#l-band-hl", { x: -260, y: 900, rotation: -70, duration: 1.1, ease: "power2.in" }, 3.48);
+    tl.to("#l-band-hr", { x: 300, y: 900, rotation: 80, duration: 1.1, ease: "power2.in" }, 3.48);
+    tl.to("#l-band-v", { y: 1300, rotation: 12, duration: 1.2, ease: "power2.in" }, 3.6);
+    tl.to("#l-bow", { y: 1400, x: -120, rotation: -220, duration: 1.3, ease: "power2.in" }, 3.55);
+    // sparkle burst
+    const sp = [[-260,-200],[240,-240],[-320,60],[300,80],[-120,-340],[140,260]];
+    sp.forEach((p, i) => {
+      tl.fromTo("#l-s" + (i + 1), { x: 0, y: 0, scale: 0.4, opacity: 0 }, { x: p[0], y: p[1], scale: 2.4, opacity: 1, duration: 0.5, ease: "power2.out" }, 3.45);
+      tl.to("#l-s" + (i + 1), { opacity: 0, duration: 0.35 }, 3.95);
+    });
+    // title
+    tl.fromTo("#l-title", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 3.7);
+    // phone dives at the camera
+    tl.to("#l-title", { opacity: 0, duration: 0.3 }, 5.6);
+    tl.to("#l-phone", { scale: 3.2, y: 260, duration: 0.9, ease: "power3.in" }, 5.6);
+    tl.to("#l-flash", { opacity: 1, duration: 0.25 }, 6.25);
+    window.__timelines["launch"] = tl;
+  </script>
+</template>

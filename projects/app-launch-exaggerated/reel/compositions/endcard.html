@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fbf3e8, #ecd8c2 75%); }
+    #e-logo { position: absolute; left: 290px; top: 360px; width: 500px; height: 500px; }
+    #e-line { position: absolute; left: 120px; right: 120px; top: 930px; text-align: center; font-family: "Playfair Display", serif; font-weight: 700; font-size: 76px; color: #8a6a4a; }
+    #e-name { position: absolute; left: 120px; right: 120px; top: 1060px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.28em; color: #111; }
+    #e-cta { position: absolute; left: 290px; width: 500px; top: 1150px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.14em; color: #F6F1E7; background: #111; padding: 22px 0; border-radius: 60px; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <img id="e-logo" src="assets/logo.png" alt="Global Fashion Stylist" />
+    <div id="e-line">Your body is a map.</div>
+    <div id="e-name">GLOBAL FASHION STYLIST</div>
+    <div id="e-cta">LINK IN BIO</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-logo", { scale: 0.4, rotation: -200, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.8, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#e-line", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4 }, 0.6);
+    tl.fromTo("#e-name", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9);
+    tl.fromTo("#e-cta", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.2);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
