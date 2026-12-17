@@ -1,2 +1,5 @@
 .hyperframes/
 node_modules/
+# third-party drone footage (@_leo_ph) - not committed until permission is confirmed
+assets/aerial-duomo.mp4
+renders/app-launch-v3.mp4
