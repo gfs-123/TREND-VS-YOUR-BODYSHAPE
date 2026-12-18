@@ -10,13 +10,15 @@
     .l-loc { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; color: #fffaf2; text-shadow: 0 2px 14px rgba(0,0,0,0.75); opacity: 0; }
     .l-loc .l-loc-line { width: 90px; height: 3px; margin: 0 auto 16px; background: #e8c36a; }
     .l-loc .l-loc-t { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.3em; }
-    #l-cgi { position: absolute; left: 70px; top: 300px; padding: 6px 16px; border-radius: 20px; background: rgba(20,12,8,0.6); color: #fffaf2; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.2em; }
+    #l-cgi { position: absolute; left: 70px; top: 300px; padding: 6px 16px; border-radius: 20px; background: rgba(20,12,8,0.6); color: #fffaf2; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.2em; }
     #l-dropflash { position: absolute; inset: 0; background: #fff3e6; opacity: 0; }
     #l-shadow { position: absolute; left: 340px; top: 1660px; width: 400px; height: 70px; border-radius: 50%; background: radial-gradient(ellipse, rgba(40,25,15,0.45), rgba(40,25,15,0) 70%); }
     #l-phone { position: absolute; left: 300px; top: 470px; width: 480px; height: 980px; }
     .l-device { position: absolute; inset: 0; border-radius: 70px; background: #111; box-shadow: 0 50px 100px rgba(40,20,10,0.45), inset 0 0 0 4px #3a3a3a; }
     .l-screen { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px; border-radius: 56px; overflow: hidden; background: #f3e6d6; }
     .l-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #l-inside { position: absolute; inset: 0; opacity: 0; }
+    #l-inside video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
     #l-glow { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px; border-radius: 56px; background: radial-gradient(circle at 50% 50%, #fffdf8, rgba(255,246,230,0.6) 55%, rgba(255,246,230,0)); opacity: 0; }
     .l-notch { position: absolute; left: 50%; top: 28px; width: 140px; height: 34px; margin-left: -70px; border-radius: 20px; background: #111; }
     /* red satin ribbon with gold piping */
@@ -69,6 +71,7 @@
         <div class="l-screen">
           <img id="l-splash" src="assets/app-splash.jpg" alt="" />
           <img id="l-app" src="assets/app-screen.jpg" alt="" />
+          <div id="l-inside"><video id="l-inside-v" class="clip" src="assets/app-inside.mov" data-start="5.0" data-duration="4.6" data-media-start="0" muted playsinline></video></div>
         </div>
         <div id="l-glow"></div>
         <div class="l-notch"></div>
@@ -225,8 +228,8 @@
     tl.to("#l-cutline", { opacity: 0, scaleY: 0.2, duration: 0.3 }, 4.58);
     tl.to("#l-blade-a", { rotation: -10, duration: 0.18 }, 4.6);
     tl.to("#l-blade-b", { rotation: 10, duration: 0.18 }, 4.6);
-    tl.fromTo("#l-cap", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 3.95);
-    tl.to("#l-cap", { opacity: 0, duration: 0.3 }, 5.85);
+    tl.fromTo("#l-cap", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 3.6);
+    tl.to("#l-cap", { opacity: 0, duration: 0.25 }, 5.35);
     tl.to("#l-scissors", { x: 1500, y: 120, rotation: 10, duration: 0.45, ease: "power2.in" }, 4.75);
     tl.to("#l-band-hl", { x: -260, y: 1700, rotation: -70, duration: 1.0, ease: "power2.in" }, 4.48);
     tl.to("#l-band-hr", { x: 300, y: 1700, rotation: 80, duration: 1.0, ease: "power2.in" }, 4.48);
@@ -238,38 +241,39 @@
       tl.to("#l-s" + (i + 1), { opacity: 0, duration: 0.3 }, 4.9);
     });
 
-    // 4. it opens up into the app
-    tl.fromTo("#l-app", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.0);
-    tl.fromTo("#l-glow", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.in" }, 5.3);
-    tl.to("#l-phone", { scale: 1.08, duration: 0.3, ease: "power2.out" }, 5.3);
+    // 4. it opens up into the app - the camera dives into the screen
+    tl.fromTo("#l-inside", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.0);
+    tl.fromTo("#l-phone", { scale: 1 }, { scale: 1.95, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 5.45);
+    tl.to("#l-phone", { scale: 1.08, duration: 0.45, ease: "power2.inOut" }, 7.3);
+    tl.fromTo("#l-glow", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.in" }, 7.7);
 
     // 5. the women jump out of the app
-    const out = [["#l-w-silk", 5.6, 360], ["#l-w-cord", 6.0, -380], ["#l-w-her", 6.4, 0]];
+    const out = [["#l-w-silk", 8, 360], ["#l-w-cord", 8.4, -380], ["#l-w-her", 8.8, 0]];
     out.forEach(([id, t, dx]) => {
       tl.fromTo(id, { x: -dx, y: 0, scale: 0.18, opacity: 0, transformOrigin: "50% 100%" }, { x: -dx * 0.4, y: -320, scale: 0.75, opacity: 1, duration: 0.3, ease: "power2.out" }, t);
       tl.to(id, { x: 0, y: 0, scale: 1, duration: 0.32, ease: "power2.in" }, t + 0.3);
       tl.to(id, { scaleY: 0.94, duration: 0.07 }, t + 0.62);
       tl.to(id, { scaleY: 1, duration: 0.1 }, t + 0.69);
     });
-    tl.to("#l-phone", { scale: 0.8, y: -160, opacity: 0, duration: 0.5, ease: "power2.in" }, 6.6);
-    tl.to("#l-shadow", { opacity: 0, duration: 0.4 }, 6.6);
+    tl.to("#l-phone", { scale: 0.8, y: -160, opacity: 0, duration: 0.5, ease: "power2.in" }, 9);
+    tl.to("#l-shadow", { opacity: 0, duration: 0.4 }, 9);
 
     // 6. they walk out into the streets of Milan
-    tl.fromTo("#l-flash", { opacity: 0 }, { opacity: 0.85, duration: 0.12 }, 7.05);
-    tl.fromTo("#l-street", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.17);
-    tl.to("#l-flash", { opacity: 0, duration: 0.3 }, 7.18);
-    tl.fromTo("#l-street-bg", { scale: 1.02 }, { scale: 1.14, duration: 2.5, ease: "none" }, 7.17);
+    tl.fromTo("#l-flash", { opacity: 0 }, { opacity: 0.85, duration: 0.12 }, 9.45);
+    tl.fromTo("#l-street", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 9.57);
+    tl.to("#l-flash", { opacity: 0, duration: 0.3 }, 9.58);
+    tl.fromTo("#l-street-bg", { scale: 1.02 }, { scale: 1.14, duration: 2.5, ease: "none" }, 9.57);
     const walk = [["#l-k-cord", 0.78, 0.95, -40, 0], ["#l-k-silk", 0.78, 0.95, 40, 0.13], ["#l-k-her", 0.8, 1.0, 0, 0.06]];
     walk.forEach(([id, s0, s1, dx, ph]) => {
-      tl.fromTo(id, { scale: s0, x: 0 }, { scale: s1, x: dx, duration: 2.45, ease: "none" }, 7.17);
+      tl.fromTo(id, { scale: s0, x: 0 }, { scale: s1, x: dx, duration: 2.45, ease: "none" }, 9.57);
       for (let i = 0; i < 9; i++) {
-        const t = 7.17 + ph + i * 0.26;
+        const t = 9.57 + ph + i * 0.26;
         tl.fromTo(id + " img", { y: 0, rotation: i % 2 ? -1.2 : 1.2 }, { y: -14, rotation: 0, duration: 0.13, ease: "sine.out", immediateRender: i === 0 }, t);
         tl.to(id + " img", { y: 0, rotation: i % 2 ? 1.2 : -1.2, duration: 0.13, ease: "sine.in" }, t + 0.13);
       }
     });
-    tl.fromTo("#l-title", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 7.6);
-    tl.to("#l-flash", { opacity: 1, duration: 0.3 }, 9.6);
+    tl.fromTo("#l-title", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 10);
+    tl.to("#l-flash", { opacity: 1, duration: 0.3 }, 12);
     window.__timelines["launch"] = tl;
   </script>
 </template>
