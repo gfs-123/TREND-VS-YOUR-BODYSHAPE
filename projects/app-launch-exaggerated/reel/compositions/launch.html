@@ -4,16 +4,14 @@
     #l-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #6d9bd8 0%, #93b4df 40%, #c4cde0 100%); }
     #l-city { position: absolute; left: -164px; top: 0; width: 1408px; height: 1920px; transform-origin: 50% 85%; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, #000 520px); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, #000 520px); }
     #l-city img { width: 100%; height: 100%; object-fit: cover; }
-    #l-aerial-wrap { position: absolute; inset: 0; overflow: hidden; }
-    #l-aerial { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-    #l-credit { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 0.12em; color: #fffaf2; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+    /* aerial fly-around: three CGI views of Milan */
+    .l-aer { position: absolute; inset: 0; overflow: hidden; }
+    .l-aer img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
+    .l-loc { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; color: #fffaf2; text-shadow: 0 2px 14px rgba(0,0,0,0.75); opacity: 0; }
+    .l-loc .l-loc-line { width: 90px; height: 3px; margin: 0 auto 16px; background: #e8c36a; }
+    .l-loc .l-loc-t { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.3em; }
+    #l-cgi { position: absolute; left: 70px; top: 300px; padding: 6px 16px; border-radius: 20px; background: rgba(20,12,8,0.6); color: #fffaf2; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.2em; }
     #l-dropflash { position: absolute; inset: 0; background: #fff3e6; opacity: 0; }
-    .l-cloud { position: absolute; width: 1100px; height: 520px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.85) 35%, rgba(255,255,255,0) 70%); }
-    #l-c1 { left: -420px; top: 120px; }
-    #l-c2 { left: 420px; top: 520px; }
-    #l-c3 { left: -300px; top: 1050px; }
-    #l-c4 { left: 380px; top: 1450px; }
-    #l-c5 { left: -100px; top: 1900px; }
     #l-shadow { position: absolute; left: 340px; top: 1660px; width: 400px; height: 70px; border-radius: 50%; background: radial-gradient(ellipse, rgba(40,25,15,0.45), rgba(40,25,15,0) 70%); }
     #l-phone { position: absolute; left: 300px; top: 470px; width: 480px; height: 980px; }
     .l-device { position: absolute; inset: 0; border-radius: 70px; background: #111; box-shadow: 0 50px 100px rgba(40,20,10,0.45), inset 0 0 0 4px #3a3a3a; }
@@ -21,13 +19,16 @@
     .l-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     #l-glow { position: absolute; left: 16px; top: 16px; right: 16px; bottom: 16px; border-radius: 56px; background: radial-gradient(circle at 50% 50%, #fffdf8, rgba(255,246,230,0.6) 55%, rgba(255,246,230,0)); opacity: 0; }
     .l-notch { position: absolute; left: 50%; top: 28px; width: 140px; height: 34px; margin-left: -70px; border-radius: 20px; background: #111; }
-    .l-band { position: absolute; background: linear-gradient(90deg, #6e0a12, #c41e2b 28%, #ff5a5f 50%, #c41e2b 72%, #6e0a12); box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
+    /* red satin ribbon with gold piping */
+    .l-band { position: absolute; background: linear-gradient(90deg, #5a0710, #b3121f 22%, #ff5257 46%, #ffd0d0 50%, #ff5257 54%, #b3121f 78%, #5a0710); box-shadow: 0 6px 14px rgba(0,0,0,0.3), inset 5px 0 0 #e8c36a, inset -5px 0 0 #e8c36a; }
     #l-band-v { left: 198px; top: -14px; width: 84px; height: 1008px; }
-    #l-band-hl, #l-band-hr { top: 450px; height: 84px; background: linear-gradient(180deg, #6e0a12, #c41e2b 28%, #ff5a5f 50%, #c41e2b 72%, #6e0a12); }
+    #l-band-hl, #l-band-hr { top: 450px; height: 84px; background: linear-gradient(180deg, #5a0710, #b3121f 22%, #ff5257 46%, #ffd0d0 50%, #ff5257 54%, #b3121f 78%, #5a0710); box-shadow: 0 6px 14px rgba(0,0,0,0.3), inset 0 5px 0 #e8c36a, inset 0 -5px 0 #e8c36a; }
     #l-band-hl { left: -14px; width: 254px; }
     #l-band-hr { left: 240px; width: 254px; }
-    #l-bow { position: absolute; left: 40px; top: 250px; width: 400px; height: 400px; }
-    #l-scissors { position: absolute; left: -505px; top: 525px; width: 1875px; height: 875px; }
+    #l-bow { position: absolute; left: -10px; top: 200px; width: 500px; height: 500px; overflow: visible; }
+    #l-glint { position: absolute; left: 330px; top: 700px; width: 160px; height: 160px; opacity: 0; }
+    #l-scissors { position: absolute; left: -505px; top: 525px; width: 1875px; height: 875px; overflow: visible; }
+    #l-cutline { position: absolute; left: 0; top: 956px; width: 1080px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 30%, #fff 70%, rgba(255,255,255,0)); box-shadow: 0 0 30px 10px rgba(255,220,180,0.8); transform-origin: 60% 50%; opacity: 0; }
     #l-cap { position: absolute; left: 120px; right: 120px; top: 300px; text-align: center; color: #fffaf2; text-shadow: 0 4px 20px rgba(0,0,0,0.55); }
     #l-cap .l-cap-big { font-family: "Playfair Display", serif; font-weight: 700; font-size: 92px; letter-spacing: 0.08em; line-height: 1; }
     #l-cap .l-cap-small { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.22em; margin-top: 14px; }
@@ -36,17 +37,30 @@
     #l-w-silk { left: 770px; top: 860px; width: 279px; height: 900px; }
     #l-w-cord { left: 10px; top: 770px; width: 384px; height: 1000px; }
     #l-w-her { left: 262px; top: 560px; width: 557px; height: 1250px; }
-    #l-title { position: absolute; left: 120px; right: 120px; top: 300px; text-align: center; font-family: "Playfair Display", serif; color: #fffaf2; text-shadow: 0 4px 24px rgba(60,10,10,0.55); }
+    /* the women walking down Via Montenapoleone */
+    #l-street { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+    #l-street-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 48%; }
+    #l-street-scrim { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(180deg, rgba(20,10,6,0.6), rgba(20,10,6,0)); }
+    .l-walker { position: absolute; transform-origin: 50% 100%; }
+    .l-walker img { position: relative; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; }
+    .l-walker::before { content: ""; position: absolute; left: 10%; right: 10%; bottom: -14px; height: 34px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.45), rgba(0,0,0,0) 70%); }
+    #l-k-cord { left: 40px; top: 700px; width: 384px; height: 1000px; }
+    #l-k-silk { left: 740px; top: 760px; width: 279px; height: 900px; }
+    #l-k-her { left: 262px; top: 590px; width: 557px; height: 1250px; }
+    #l-title { position: absolute; left: 120px; right: 120px; top: 300px; text-align: center; font-family: "Playfair Display", serif; color: #fffaf2; text-shadow: 0 4px 24px rgba(30,6,6,0.7); }
     #l-title .l-big { font-size: 116px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
     #l-title .l-small { font-family: "Montserrat", sans-serif; font-size: 32px; letter-spacing: 0.32em; margin-top: 18px; font-weight: 700; }
-    .l-spark { position: absolute; width: 26px; height: 26px; left: 527px; top: 947px; background: radial-gradient(circle, #fff 0, #ffd6d6 35%, rgba(255,120,120,0) 70%); border-radius: 50%; }
+    .l-spark { position: absolute; width: 26px; height: 26px; left: 527px; top: 947px; background: radial-gradient(circle, #fff 0, #ffe7b0 35%, rgba(255,200,120,0) 70%); border-radius: 50%; }
     #l-flash { position: absolute; inset: 0; background: #fff6ea; opacity: 0; }
   </style>
   <div id="root" data-composition-id="launch" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
     <div id="l-sky"></div>
     <div id="l-city"><img src="assets/duomo.jpg" alt="" /></div>
-    <div id="l-aerial-wrap"><video id="l-aerial" class="clip" src="assets/aerial-duomo.mp4" data-start="0" data-duration="2.6" data-media-start="0.3" muted playsinline></video></div>
-    <div id="l-credit" class="clip" data-start="0" data-duration="2.5">Aerial · @_leo_ph</div>
+
+    <div class="l-aer" id="l-a3"><img src="assets/aerial-duomo-cgi.jpg" alt="" /></div>
+    <div class="l-aer" id="l-a2"><img src="assets/street-montenapo-cgi.jpg" alt="" /></div>
+    <div class="l-aer" id="l-a1"><img src="assets/aerial-galleria-cgi.jpg" alt="" /></div>
+
     <div id="l-dropflash"></div>
     <div id="l-shadow"></div>
 
@@ -62,49 +76,78 @@
       <div id="l-band-v" class="l-band"></div>
       <div id="l-band-hl" class="l-band"></div>
       <div id="l-band-hr" class="l-band"></div>
-      <svg id="l-bow" viewBox="0 0 400 400">
+      <svg id="l-bow" data-layout-ignore viewBox="0 0 400 400">
         <defs>
-          <linearGradient id="l-satin" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ff6b70" /><stop offset="0.45" stop-color="#c41e2b" /><stop offset="1" stop-color="#5e0810" />
+          <linearGradient id="l-sat-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff8085" /><stop offset="0.35" stop-color="#d8202e" /><stop offset="0.7" stop-color="#9c0f1b" /><stop offset="1" stop-color="#4e050c" />
           </linearGradient>
-          <linearGradient id="l-satin2" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ff7a7e" /><stop offset="0.5" stop-color="#b71b27" /><stop offset="1" stop-color="#55070e" />
+          <linearGradient id="l-sat-b" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#4e050c" /><stop offset="0.5" stop-color="#8f0d18" /><stop offset="1" stop-color="#d42230" />
+          </linearGradient>
+          <radialGradient id="l-knot" cx="0.4" cy="0.35" r="0.7">
+            <stop offset="0" stop-color="#ff8a8e" /><stop offset="0.5" stop-color="#c41e2b" /><stop offset="1" stop-color="#5a0710" />
+          </radialGradient>
+          <linearGradient id="l-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff1c2" /><stop offset="0.4" stop-color="#e8c36a" /><stop offset="1" stop-color="#8a6420" />
           </linearGradient>
         </defs>
-        <path d="M190 215 L120 360 L150 352 L165 385 L205 230 Z" fill="url(#l-satin2)" />
-        <path d="M210 215 L285 355 L252 350 L240 384 L196 232 Z" fill="url(#l-satin)" />
-        <path d="M200 200 C150 120 40 70 20 140 C5 200 90 250 200 215 Z" fill="url(#l-satin)" stroke="#5e0810" stroke-width="3" />
-        <path d="M200 200 C250 120 360 70 380 140 C395 200 310 250 200 215 Z" fill="url(#l-satin2)" stroke="#5e0810" stroke-width="3" />
-        <path d="M70 140 C110 150 150 175 190 205" stroke="#ffd1d1" stroke-width="6" fill="none" opacity="0.6" />
-        <path d="M330 140 C290 150 250 175 210 205" stroke="#ffd1d1" stroke-width="6" fill="none" opacity="0.5" />
-        <ellipse cx="200" cy="208" rx="40" ry="36" fill="url(#l-satin2)" stroke="#5e0810" stroke-width="3" />
+        <!-- tails with V-cut ends -->
+        <path d="M186 222 L96 386 L128 372 L140 402 L214 236 Z" fill="url(#l-sat-b)" stroke="url(#l-gold)" stroke-width="3" />
+        <path d="M214 222 L304 386 L272 372 L260 402 L186 236 Z" fill="url(#l-sat-a)" stroke="url(#l-gold)" stroke-width="3" />
+        <g>
+          <path d="M200 198 C176 92 96 30 64 78 C40 116 120 172 200 204 Z" fill="url(#l-sat-b)" stroke="url(#l-gold)" stroke-width="3" />
+          <path d="M200 200 C140 108 20 66 10 152 C4 226 112 246 200 214 Z" fill="url(#l-sat-a)" stroke="url(#l-gold)" stroke-width="3.5" />
+          <path d="M200 206 C150 176 74 158 50 178 C86 204 150 214 200 212 Z" fill="#4e050c" opacity="0.75" />
+          <path d="M40 126 C80 112 140 140 188 192" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.55" />
+          <path d="M30 160 C60 150 100 160 140 178" stroke="#ffd6d6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5" />
+        </g>
+        <g transform="translate(400 0) scale(-1 1)">
+          <path d="M200 198 C176 92 96 30 64 78 C40 116 120 172 200 204 Z" fill="url(#l-sat-b)" stroke="url(#l-gold)" stroke-width="3" />
+          <path d="M200 200 C140 108 20 66 10 152 C4 226 112 246 200 214 Z" fill="url(#l-sat-b)" stroke="url(#l-gold)" stroke-width="3.5" />
+          <path d="M200 206 C150 176 74 158 50 178 C86 204 150 214 200 212 Z" fill="#3e040a" opacity="0.75" />
+          <path d="M40 126 C80 112 140 140 188 192" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.35" />
+        </g>
+        <!-- knot with gold monogram -->
+        <rect x="166" y="174" width="68" height="70" rx="22" fill="url(#l-knot)" stroke="url(#l-gold)" stroke-width="4" />
+        <circle cx="200" cy="209" r="22" fill="none" stroke="url(#l-gold)" stroke-width="3" />
+        <text x="200" y="215" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="17" fill="#fff1c2" letter-spacing="1">GFS</text>
       </svg>
     </div>
-
+    <svg id="l-glint" viewBox="0 0 100 100"><path d="M50 0 L57 43 L100 50 L57 57 L50 100 L43 57 L0 50 L43 43 Z" fill="#fff" /><circle cx="50" cy="50" r="10" fill="#fff" /></svg>
 
     <svg id="l-scissors" data-layout-ignore viewBox="0 0 1500 700">
       <defs>
         <linearGradient id="l-steel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f4f6f8" /><stop offset="0.45" stop-color="#b9c0c7" /><stop offset="0.55" stop-color="#e9edf0" /><stop offset="1" stop-color="#6f777f" />
+          <stop offset="0" stop-color="#ffffff" /><stop offset="0.35" stop-color="#c9d1d8" /><stop offset="0.5" stop-color="#6f7a85" /><stop offset="0.56" stop-color="#f2f5f7" /><stop offset="1" stop-color="#55606a" />
         </linearGradient>
-        <linearGradient id="l-enamel" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3a3a3a" /><stop offset="0.5" stop-color="#0d0d0d" /><stop offset="1" stop-color="#262626" />
+        <linearGradient id="l-hgold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff4c8" /><stop offset="0.3" stop-color="#e8c36a" /><stop offset="0.6" stop-color="#b48a34" /><stop offset="0.8" stop-color="#f3d98c" /><stop offset="1" stop-color="#7a5418" />
         </linearGradient>
+        <linearGradient id="l-shine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="0.5" stop-color="#fff" stop-opacity="0.95" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <clipPath id="l-clip-a"><path d="M 930 300 C 650 268 300 290 30 344 L 30 351 C 320 344 650 348 930 362 Z" /></clipPath>
+        <clipPath id="l-clip-b"><path d="M 930 400 C 650 432 300 412 30 356 L 30 349 C 320 356 650 352 930 338 Z" /></clipPath>
       </defs>
       <g id="l-blade-b">
-        <path d="M 930 400 C 650 432 300 412 30 356 L 30 349 C 320 356 650 352 930 338 Z" fill="url(#l-steel)" stroke="#4c535a" stroke-width="3" />
-        <path d="M 900 372 C 1000 420 1090 478 1150 498" stroke="url(#l-enamel)" stroke-width="50" fill="none" stroke-linecap="round" />
-        <ellipse cx="1300" cy="510" rx="160" ry="86" fill="none" stroke="url(#l-enamel)" stroke-width="38" />
+        <path d="M 930 400 C 650 432 300 412 30 356 L 30 349 C 320 356 650 352 930 338 Z" fill="url(#l-steel)" stroke="#3c444b" stroke-width="3" />
+        <g clip-path="url(#l-clip-b)"><rect id="l-shine-b" x="-260" y="300" width="220" height="140" fill="url(#l-shine)" /></g>
+        <path d="M 900 372 C 1000 420 1090 478 1150 498" stroke="url(#l-hgold)" stroke-width="52" fill="none" stroke-linecap="round" />
+        <ellipse cx="1300" cy="510" rx="160" ry="86" fill="none" stroke="url(#l-hgold)" stroke-width="40" />
+        <ellipse cx="1300" cy="510" rx="160" ry="86" fill="none" stroke="#5a3c10" stroke-width="3" opacity="0.6" />
       </g>
       <g id="l-blade-a">
-        <path d="M 930 300 C 650 268 300 290 30 344 L 30 351 C 320 344 650 348 930 362 Z" fill="url(#l-steel)" stroke="#4c535a" stroke-width="3" />
-        <path d="M 60 346 C 330 336 650 330 900 334" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8" />
-        <path d="M 900 330 C 1000 300 1110 232 1200 208" stroke="url(#l-enamel)" stroke-width="46" fill="none" stroke-linecap="round" />
-        <ellipse cx="1300" cy="190" rx="105" ry="76" fill="none" stroke="url(#l-enamel)" stroke-width="36" />
+        <path d="M 930 300 C 650 268 300 290 30 344 L 30 351 C 320 344 650 348 930 362 Z" fill="url(#l-steel)" stroke="#3c444b" stroke-width="3" />
+        <text x="470" y="332" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" letter-spacing="10" fill="#5d6670" transform="rotate(2.6 470 332)">GFS · MILANO</text>
+        <g clip-path="url(#l-clip-a)"><rect id="l-shine-a" x="-260" y="260" width="220" height="140" fill="url(#l-shine)" /></g>
+        <path d="M 900 330 C 1000 300 1110 232 1200 208" stroke="url(#l-hgold)" stroke-width="48" fill="none" stroke-linecap="round" />
+        <ellipse cx="1300" cy="190" rx="105" ry="76" fill="none" stroke="url(#l-hgold)" stroke-width="38" />
+        <ellipse cx="1300" cy="190" rx="105" ry="76" fill="none" stroke="#5a3c10" stroke-width="3" opacity="0.6" />
       </g>
-      <circle cx="900" cy="350" r="26" fill="#B99042" stroke="#7a5a22" stroke-width="4" />
-      <path d="M 886 350 L 914 350" stroke="#5c4318" stroke-width="5" />
+      <circle cx="900" cy="350" r="30" fill="url(#l-hgold)" stroke="#5a3c10" stroke-width="4" />
+      <circle cx="900" cy="350" r="12" fill="#c41e2b" stroke="#5a0710" stroke-width="3" />
     </svg>
+    <div id="l-cutline"></div>
     <div id="l-cap"><div class="l-cap-big">MILANO</div><div class="l-cap-small">FASHION CAPITAL OF THE WORLD</div></div>
 
     <div id="l-sparks">
@@ -116,55 +159,116 @@
     <div class="l-woman" id="l-w-cord"><img src="assets/woman-cord.png" alt="" /></div>
     <div class="l-woman" id="l-w-her"><img src="assets/woman-her.png" alt="" /></div>
 
+    <div id="l-street">
+      <img id="l-street-bg" src="assets/street-montenapo-cgi.jpg" alt="" />
+      <div id="l-street-scrim"></div>
+      <div class="l-walker" id="l-k-cord"><img src="assets/woman-cord.png" alt="" /></div>
+      <div class="l-walker" id="l-k-silk"><img src="assets/woman-silk.png" alt="" /></div>
+      <div class="l-walker" id="l-k-her"><img src="assets/woman-her.png" alt="" /></div>
+    </div>
+
+    <div class="l-loc" id="l-loc1"><div class="l-loc-line"></div><div class="l-loc-t">GALLERIA</div></div>
+    <div class="l-loc" id="l-loc2"><div class="l-loc-line"></div><div class="l-loc-t">MONTENAPOLEONE</div></div>
+    <div class="l-loc" id="l-loc3"><div class="l-loc-line"></div><div class="l-loc-t">DUOMO</div></div>
+
     <div id="l-title"><div class="l-big">IT'S OPEN</div><div class="l-small">THE GFS APP</div></div>
+    <div id="l-cgi">CGI</div>
     <div id="l-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // 1. aerial: high above the Duomo, an unknown speck spins in the sky
-    tl.fromTo("#l-aerial-wrap", { scale: 1.0 }, { scale: 1.18, duration: 2.6, ease: "none" }, 0);
-    tl.fromTo("#l-dropflash", { opacity: 0 }, { opacity: 0.9, duration: 0.12 }, 2.48);
-    tl.to("#l-dropflash", { opacity: 0, duration: 0.3 }, 2.6);
-    tl.fromTo("#l-phone",
-      { x: 260, y: -850, scale: 0.02, rotation: 0 },
-      { x: -40, y: -790, scale: 0.045, rotation: 1800, duration: 2.4, ease: "none" }, 0);
-    // 2. it drops and lands in front of the Duomo: a phone in red ribbon
-    tl.to("#l-phone", { x: 0, y: 0, scale: 1, rotation: 2160, duration: 0.9, ease: "power3.in" }, 2.4);
-    tl.fromTo("#l-shadow", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.in" }, 2.4);
-    tl.to("#l-phone", { y: -40, duration: 0.18, ease: "power2.out" }, 3.3);
-    tl.to("#l-phone", { y: 0, duration: 0.18, ease: "power2.in" }, 3.48);
-    // 3. the cut
-    tl.fromTo("#l-scissors", { x: 1500, y: -120, rotation: -8 }, { x: 0, y: 0, rotation: 0, duration: 0.55, ease: "power3.out" }, 3.55);
+
+    // 1. the swish: something spins over Milan - Galleria, Montenapoleone, Duomo
+    // shot 1: straight down on the Galleria dome, camera corkscrews in
+    tl.fromTo("#l-a1 img", { scale: 1.6, rotation: -30 }, { scale: 1.08, rotation: 12, duration: 1.15, ease: "power1.out" }, 0);
+    tl.fromTo("#l-phone", { x: -620, y: 520, scale: 0.07, rotation: 0 }, { x: 640, y: -360, scale: 0.09, rotation: 900, duration: 1.15, ease: "none" }, 0);
+    // whip pan to shot 2
+    tl.fromTo("#l-a1", { x: 0, filter: "blur(0px)" }, { x: -1100, filter: "blur(24px)", duration: 0.22, ease: "power2.in" }, 1.0);
+    tl.fromTo("#l-a2", { x: 1100, y: 0, filter: "blur(24px)" }, { x: 0, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 1.1);
+    // shot 2: rush down Via Montenapoleone, the object shoots away to the end of the street
+    tl.fromTo("#l-a2 img", { scale: 1.0, y: 0 }, { scale: 1.4, y: 60, duration: 1.1, ease: "power1.in" }, 1.1);
+    tl.fromTo("#l-phone", { x: 260, y: 380, scale: 0.32 }, { x: 0, y: -60, scale: 0.035, rotation: 1500, duration: 0.95, ease: "power2.out", immediateRender: false }, 1.15);
+    // whip tilt up to shot 3
+    tl.fromTo("#l-a2", { y: 0 }, { y: 1500, filter: "blur(24px)", duration: 0.22, ease: "power2.in", immediateRender: false }, 2.05);
+    tl.fromTo("#l-a3", { y: -1500, filter: "blur(24px)" }, { y: 0, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 2.12);
+    // shot 3: high above Piazza del Duomo, camera swings round; the speck circles in the sky
+    tl.fromTo("#l-a3 img", { scale: 1.3, rotation: 8 }, { scale: 1.05, rotation: -3, duration: 0.9, ease: "power1.out" }, 2.12);
+    tl.fromTo("#l-phone", { x: 480, y: -860, scale: 0.03 }, { x: -260, y: -780, scale: 0.06, rotation: 1980, duration: 0.83, ease: "none", immediateRender: false }, 2.12);
+    tl.fromTo("#l-a1", { opacity: 1 }, { opacity: 0, duration: 0.01, immediateRender: false }, 1.23);
+    tl.fromTo("#l-a2", { opacity: 1 }, { opacity: 0, duration: 0.01, immediateRender: false }, 2.28);
+    // location tags
+    [["#l-loc1", 0.15, 0.9], ["#l-loc2", 1.3, 1.95], ["#l-loc3", 2.3, 2.82]].forEach(([id, a, b]) => {
+      tl.fromTo(id, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2 }, a);
+      tl.to(id, { opacity: 0, duration: 0.12 }, b);
+    });
+    tl.fromTo("#l-dropflash", { opacity: 0 }, { opacity: 0.9, duration: 0.1 }, 2.88);
+    tl.fromTo("#l-a3", { opacity: 1 }, { opacity: 0, duration: 0.01, immediateRender: false }, 2.98);
+    tl.to("#l-dropflash", { opacity: 0, duration: 0.3 }, 2.99);
+
+    // 2. it drops and lands in front of the Duomo: a phone in red satin ribbon
+    tl.to("#l-phone", { x: 0, y: 0, scale: 1, rotation: 2160, duration: 0.85, ease: "power3.in" }, 2.95);
+    tl.fromTo("#l-shadow", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.85, ease: "power3.in" }, 2.95);
+    tl.to("#l-phone", { y: -40, duration: 0.16, ease: "power2.out" }, 3.8);
+    tl.to("#l-phone", { y: 0, duration: 0.16, ease: "power2.in" }, 3.96);
+    tl.fromTo("#l-glint", { opacity: 0, scale: 0.2, rotation: 0 }, { opacity: 1, scale: 1.3, rotation: 90, duration: 0.25, ease: "power2.out" }, 3.85);
+    tl.to("#l-glint", { opacity: 0, scale: 0.4, rotation: 135, duration: 0.25 }, 4.1);
+
+    // 3. the cut: gold-handled tailor's shears
+    tl.fromTo("#l-scissors", { x: 1500, y: -120, rotation: -8 }, { x: 0, y: 0, rotation: 0, duration: 0.45, ease: "power3.out" }, 3.95);
     tl.fromTo("#l-blade-a", { rotation: -20, svgOrigin: "900 350" }, { rotation: -20, svgOrigin: "900 350", duration: 0.01 }, 0);
     tl.fromTo("#l-blade-b", { rotation: 20, svgOrigin: "900 350" }, { rotation: 20, svgOrigin: "900 350", duration: 0.01 }, 0);
-    tl.to("#l-blade-a", { rotation: 0, duration: 0.18, ease: "power4.in" }, 4.18);
-    tl.to("#l-blade-b", { rotation: 0, duration: 0.18, ease: "power4.in" }, 4.18);
-    tl.to("#l-blade-a", { rotation: -10, duration: 0.2 }, 4.45);
-    tl.to("#l-blade-b", { rotation: 10, duration: 0.2 }, 4.45);
-    tl.fromTo("#l-cap", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 3.6);
-    tl.to("#l-cap", { opacity: 0, duration: 0.3 }, 5.2);
-    tl.to("#l-scissors", { x: 1500, y: 120, rotation: 10, duration: 0.5, ease: "power2.in" }, 4.65);
-    tl.to("#l-band-hl", { x: -260, y: 1700, rotation: -70, duration: 1.0, ease: "power2.in" }, 4.36);
-    tl.to("#l-band-hr", { x: 300, y: 1700, rotation: 80, duration: 1.0, ease: "power2.in" }, 4.36);
-    tl.to("#l-band-v", { y: 1800, rotation: 12, duration: 1.1, ease: "power2.in" }, 4.45);
-    tl.to("#l-bow", { y: 1400, x: -120, rotation: -220, duration: 1.2, ease: "power2.in" }, 4.4);
+    tl.fromTo("#l-shine-a", { x: 0 }, { x: 1300, duration: 0.4, ease: "power1.inOut" }, 4.0);
+    tl.fromTo("#l-shine-b", { x: 0 }, { x: 1300, duration: 0.4, ease: "power1.inOut" }, 4.05);
+    tl.to("#l-blade-a", { rotation: 0, duration: 0.15, ease: "power4.in" }, 4.3);
+    tl.to("#l-blade-b", { rotation: 0, duration: 0.15, ease: "power4.in" }, 4.3);
+    tl.fromTo("#l-cutline", { opacity: 0, scaleX: 0, scaleY: 1 }, { opacity: 1, scaleX: 1, duration: 0.12, ease: "power3.out" }, 4.44);
+    tl.to("#l-cutline", { opacity: 0, scaleY: 0.2, duration: 0.3 }, 4.58);
+    tl.to("#l-blade-a", { rotation: -10, duration: 0.18 }, 4.6);
+    tl.to("#l-blade-b", { rotation: 10, duration: 0.18 }, 4.6);
+    tl.fromTo("#l-cap", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 3.95);
+    tl.to("#l-cap", { opacity: 0, duration: 0.3 }, 5.85);
+    tl.to("#l-scissors", { x: 1500, y: 120, rotation: 10, duration: 0.45, ease: "power2.in" }, 4.75);
+    tl.to("#l-band-hl", { x: -260, y: 1700, rotation: -70, duration: 1.0, ease: "power2.in" }, 4.48);
+    tl.to("#l-band-hr", { x: 300, y: 1700, rotation: 80, duration: 1.0, ease: "power2.in" }, 4.48);
+    tl.to("#l-band-v", { y: 1800, rotation: 12, duration: 1.1, ease: "power2.in" }, 4.55);
+    tl.to("#l-bow", { y: 1400, x: -120, rotation: -220, duration: 1.2, ease: "power2.in" }, 4.5);
     const sp = [[-260,-200],[240,-240],[-320,60],[300,80],[-120,-340],[140,260]];
     sp.forEach((p, i) => {
-      tl.fromTo("#l-s" + (i + 1), { x: 0, y: 0, scale: 0.4, opacity: 0 }, { x: p[0], y: p[1], scale: 2.4, opacity: 1, duration: 0.45, ease: "power2.out" }, 4.3);
-      tl.to("#l-s" + (i + 1), { opacity: 0, duration: 0.3 }, 4.8);
+      tl.fromTo("#l-s" + (i + 1), { x: 0, y: 0, scale: 0.4, opacity: 0 }, { x: p[0], y: p[1], scale: 2.4, opacity: 1, duration: 0.45, ease: "power2.out" }, 4.44);
+      tl.to("#l-s" + (i + 1), { opacity: 0, duration: 0.3 }, 4.9);
     });
+
     // 4. it opens up into the app
-    tl.fromTo("#l-app", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 5.0);
-    tl.fromTo("#l-glow", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.in" }, 5.4);
-    tl.to("#l-phone", { scale: 1.08, duration: 0.3, ease: "power2.out" }, 5.4);
-    // 5. women step out of the app, dressed
-    const out = [["#l-w-silk", 5.75, 360], ["#l-w-cord", 6.45, -380], ["#l-w-her", 7.15, 0]];
+    tl.fromTo("#l-app", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.0);
+    tl.fromTo("#l-glow", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.in" }, 5.3);
+    tl.to("#l-phone", { scale: 1.08, duration: 0.3, ease: "power2.out" }, 5.3);
+
+    // 5. the women jump out of the app
+    const out = [["#l-w-silk", 5.6, 360], ["#l-w-cord", 6.0, -380], ["#l-w-her", 6.4, 0]];
     out.forEach(([id, t, dx]) => {
-      tl.fromTo(id, { x: -dx, y: -160, scale: 0.18, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.75, ease: "back.out(1.3)" }, t);
+      tl.fromTo(id, { x: -dx, y: 0, scale: 0.18, opacity: 0, transformOrigin: "50% 100%" }, { x: -dx * 0.4, y: -320, scale: 0.75, opacity: 1, duration: 0.3, ease: "power2.out" }, t);
+      tl.to(id, { x: 0, y: 0, scale: 1, duration: 0.32, ease: "power2.in" }, t + 0.3);
+      tl.to(id, { scaleY: 0.94, duration: 0.07 }, t + 0.62);
+      tl.to(id, { scaleY: 1, duration: 0.1 }, t + 0.69);
     });
-    tl.to("#l-phone", { scale: 0.8, y: -160, opacity: 0, duration: 0.6, ease: "power2.in" }, 7.3);
-    tl.to("#l-shadow", { opacity: 0, duration: 0.4 }, 7.3);
-    tl.fromTo("#l-title", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 7.9);
+    tl.to("#l-phone", { scale: 0.8, y: -160, opacity: 0, duration: 0.5, ease: "power2.in" }, 6.6);
+    tl.to("#l-shadow", { opacity: 0, duration: 0.4 }, 6.6);
+
+    // 6. they walk out into the streets of Milan
+    tl.fromTo("#l-flash", { opacity: 0 }, { opacity: 0.85, duration: 0.12 }, 7.05);
+    tl.fromTo("#l-street", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 7.17);
+    tl.to("#l-flash", { opacity: 0, duration: 0.3 }, 7.18);
+    tl.fromTo("#l-street-bg", { scale: 1.02 }, { scale: 1.14, duration: 2.5, ease: "none" }, 7.17);
+    const walk = [["#l-k-cord", 0.78, 0.95, -40, 0], ["#l-k-silk", 0.78, 0.95, 40, 0.13], ["#l-k-her", 0.8, 1.0, 0, 0.06]];
+    walk.forEach(([id, s0, s1, dx, ph]) => {
+      tl.fromTo(id, { scale: s0, x: 0 }, { scale: s1, x: dx, duration: 2.45, ease: "none" }, 7.17);
+      for (let i = 0; i < 9; i++) {
+        const t = 7.17 + ph + i * 0.26;
+        tl.fromTo(id + " img", { y: 0, rotation: i % 2 ? -1.2 : 1.2 }, { y: -14, rotation: 0, duration: 0.13, ease: "sine.out", immediateRender: i === 0 }, t);
+        tl.to(id + " img", { y: 0, rotation: i % 2 ? 1.2 : -1.2, duration: 0.13, ease: "sine.in" }, t + 0.13);
+      }
+    });
+    tl.fromTo("#l-title", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 7.6);
     tl.to("#l-flash", { opacity: 1, duration: 0.3 }, 9.6);
     window.__timelines["launch"] = tl;
   </script>
