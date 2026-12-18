@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 image brief</title>
+<meta name="claude:search" content="An image brief for a vertical fashion reel about wearing a statement belt over a sweater and jeans after 50. It lists each picture to create with its file name, subject, framing and details, the shared rules for every image, and the character reference photos to match. Cream, gold and black layout with a copy-as-text button, like a photographer's shot list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#141311);--ink:light-dark(#111111,#F6F1E7);--soft:light-dark(#5b564d,#bdb6a8);--gold:#B99042;--card:light-dark(#fffdf8,#1d1b18);--line:light-dark(#e2d9c6,#34302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+header{background:#111;color:#F6F1E7;padding:36px 20px 30px}
+header div{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:700}
+header p{margin:0 0 10px;color:#d9d2c4;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.figs img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.figs span{display:block;font-size:13px;color:#d9d2c4;margin-top:4px}
+button{font:600 15px Montserrat,sans-serif;background:var(--gold);color:#111;border:0;padding:12px 18px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid #F6F1E7;outline-offset:2px}
+h2{font-size:26px;line-height:1.1;margin:44px 0 6px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;padding:0;margin:0;list-style:none}
+.rules li{border-top:1px solid var(--line);padding:10px 0}
+.rules b{display:block}
+.shots{display:grid;gap:12px}
+.shot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);padding:16px}
+.n{font-size:30px;font-weight:700;color:var(--gold);line-height:1}
+.shot h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+.shot p{margin:4px 0}
+.meta{font-size:14px;color:var(--soft)}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:1px solid var(--gold);margin-left:6px;vertical-align:2px}
+.layout{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:start}
+.frame{position:relative;aspect-ratio:9/16;background:light-dark(#e9e1d0,#26231f);border:1px solid var(--line)}
+.frame i{position:absolute;font-style:normal;font-size:12px;line-height:1.2;display:grid;place-items:center;text-align:center}
+.f-safe{left:8%;right:8%;top:12%;height:38%;border:2px solid var(--gold)}
+.f-pip{left:6%;top:40%;width:31%;height:30%;background:#111;color:#F6F1E7}
+.f-cap{left:12%;width:60%;top:60%;height:4%;background:light-dark(#fff,#3a3631)}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.refs img{width:100%;display:block}
+@media(max-width:720px){header div,.layout{grid-template-columns:minmax(0,1fr)}.frame{max-width:200px}}
+</style>
+</head>
+<body>
+<header><div>
+  <section>
+    <h1>Day 2 image brief: the statement belt</h1>
+    <p>For a vertical reel in the "30 Trends Over 50" series. I talk in a small window while a new full-screen picture comes up about every 3 seconds. Please create 11 images; I'll shoot the other 5 myself.</p>
+    <p>Every character must look exactly like her reference photo below. Only the clothes change.</p>
+    <button id="copy" type="button">Copy brief as text</button> <span id="copied" class="meta" style="color:#d9d2c4"></span>
+  </section>
+  <section class="figs">
+    <figure style="margin:0"><img src="laura.jpg" alt="Laura, apple shape, curly orange bob"><span>Laura · apple · 57</span></figure>
+    <figure style="margin:0"><img src="jessie.jpg" alt="Jessie, rectangle shape, black bob"><span>Jessie · rectangle</span></figure>
+    <figure style="margin:0"><img src="penelope.jpg" alt="Penelope, pear shape, long ash blonde hair"><span>Penelope · pear · 46</span></figure>
+  </section>
+</div></header>
+<main>
+  <h2>Rules for every image</h2>
+  <p class="lead">The same rules apply to all 11 images.</p>
+  <ul class="rules" id="rules"></ul>
+
+  <h2>Where things sit in the frame</h2>
+  <div class="layout">
+    <div class="frame" aria-label="9:16 frame layout">
+      <i class="f-safe">keep faces, belts and buckles here</i>
+      <i class="f-pip">my video</i>
+      <i class="f-cap">captions</i>
+    </div>
+    <p class="lead">My video window covers the lower left, and captions run across the lower middle. Put the face and the belt in the upper half of the frame, inside the gold box, and leave the lower left calm: floor, wall or jeans, nothing important. Frame full-length looks a little loose so the belt sits around the middle of the image, never at the very bottom.</p>
+  </div>
+
+  <h2>Images to create</h2>
+  <p class="lead">Use the file names so they drop straight into the edit.</p>
+  <div class="shots" id="bob"></div>
+
+  <h2>Images I'm shooting myself</h2>
+  <p class="lead">These are for information only; nothing needed from you.</p>
+  <div class="shots" id="me"></div>
+
+  <h2>The trend, for reference only</h2>
+  <p class="lead">These street-style photos show the kind of belts and buckles. They're copyrighted: don't copy these women, poses or streets. Use them only to understand the buckle sizes and shapes.</p>
+  <div class="refs">
+    <img src="ref-leopard.jpg" alt="Leopard knit with a large gold oval buckle on jeans">
+    <img src="ref-suede.jpg" alt="Grey turtleneck tucked in, brown belt with a gold buckle, suede jacket">
+    <img src="ref-cardigan.jpg" alt="Black cardigan above a wide black belt with a silver ring buckle">
+  </div>
+</main>
+<script>
+{
+const rules=[
+ ['Format','Vertical 9:16, at least 1080 × 1920 px, JPEG or PNG.'],
+ ['Look','Photoreal editorial: soft natural daylight, warm and clean. Either a quiet Milan street (stone, shutters, cobbles) or a plain cream studio.'],
+ ['Colours','Cream #F6F1E7, gold #B99042, black #111111, plus denim blue and camel. No yellow anywhere.'],
+ ['Characters','Match the reference exactly: face, hair, height and body shape. Laura, Jessie and Penelope must look like the same women in every image.'],
+ ['Bodies','Show each body shape kindly and as it is. Never make a figure slimmer, and never show a body as a problem.'],
+ ['Clean','No text, logos, watermarks or brand names. No hands holding products, no props cutting across the belt.'],
+ ['Belts','Wide and chunky, with a big sculptural buckle. Gold buckles unless the brief says otherwise.'],
+ ['AI','These will be labelled as AI-made in the post, so photoreal is fine. Just don\u2019t make them look like real, named people.']
+];
+const bob=[
+ ['C1','day02-c1-buckle-closeup.jpg','Close-up: a big gold buckle on jeans','A wide black leather belt with a large oval gold buckle, worn on light-blue jeans, with the bottom of a cream chunky knit just above it. No face. Fills the frame; buckle in the upper half.','Cover tile'],
+ ['C2','day02-c2-knit-closeup.jpg','Close-up: chunky knit sleeve','A cream cable-knit sleeve and cuff with gold bangles, soft daylight, texture you can almost touch. No face.','Cover tile'],
+ ['3','day02-03-knits-flatlay.jpg','Flat-lay: three knits','A leopard-print fluffy knit, a black cardigan and a grey turtleneck laid side by side on cream linen, seen from directly above. Folded neatly, nothing else in shot.','0:16'],
+ ['4','day02-04-laura-runway.jpg','Laura, the runway way','Laura (apple) in a cream knit tucked tightly into straight light-blue jeans, with a wide belt cinched hard at her natural waist. Full length, standing on a Milan street, looking a little unsure. This is the "before".','0:25'],
+ ['5','day02-05-laura-herstyle.jpg','Laura, HER STYLE','Laura in the same knit worn long and untucked, to the top of her thighs, with a wide leather belt with a gold buckle sitting loosely at her hips, over the sweater. Same jeans. Confident, smiling, mid-stride. This is the "after": it has to look great.','0:33'],
+ ['6','day02-06-jessie-herstyle.jpg','Jessie, HER STYLE','Jessie (rectangle) in a long grey turtleneck sweater, untucked, with a wide belt with a silver ring buckle loose at the hip, over the knit. Wide-leg jeans and pointed black boots. Full length, street.','0:39'],
+ ['7','day02-07-penelope-herstyle.jpg','Penelope, HER STYLE','Penelope (pear) in a fitted camel knit with a wide black belt and gold buckle worn over the knit, just above the widest part of her hips, so the eye goes up to her shoulders. Straight dark jeans. Full length, street, relaxed.','0:44'],
+ ['9','day02-09-belts-flatlay.jpg','Flat-lay: old belts','Four or five well-loved belts laid out on cream linen: a western belt with a silver buckle, a 2000s chunky gold-buckle belt, a wide black leather one. A bit worn, real, not new.','0:52'],
+ ['10','day02-10-outfit-flatlay.jpg','Flat-lay: the whole look','A chunky cream knit, everyday light-blue jeans and an old wide belt with a gold buckle, laid out as an outfit on cream linen, seen from above. The belt crosses the middle of the frame.','0:58'],
+ ['12','day02-12-belt-product.jpg','Product: the one piece to add','A single wide black leather belt with a sculptural gold buckle on plain cream, softly lit, like a luxury product shot. Buckle in the upper half of the frame.','1:05'],
+ ['13','day02-13-belt-coat.jpg','The belt over a coat','A woman over 50 (Laura works well) in a long camel coat with the same sculptural gold-buckle belt cinched over the coat. Milan street, full length.','1:11']
+];
+const me=[
+ ['1','day02-01-me-sweater-jeans.jpg','Me in my everyday sweater and jeans, no belt','','0:03'],
+ ['2','day02-02-me-waistband.jpg','Close on my plain waistband','','0:07'],
+ ['8','day02-08-my-wardrobe.jpg','My wardrobe, doors open','','0:50'],
+ ['11','day02-11-me-wearing-it.jpg','Me wearing the look','','1:01'],
+ ['14','day02-14-me-full-length.jpg','Me, full length, belted','','1:18']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('rules').innerHTML=rules.map(([b,t])=>`<li><b>${esc(b)}</b>${esc(t)}</li>`).join('');
+const card=([n,f,h,d,at])=>`<article class="shot"><div class="n">${esc(n)}</div><div><h3>${esc(h)}<span class="who">${esc(at)}</span></h3>${d?`<p>${esc(d)}</p>`:''}<p class="meta">${esc(f)}</p></div></article>`;
+document.getElementById('bob').innerHTML=bob.map(card).join('');
+document.getElementById('me').innerHTML=me.map(card).join('');
+const text=['DAY 2 IMAGE BRIEF: THE STATEMENT BELT','Vertical reel, 30 Trends Over 50. Please create 11 images.','','RULES FOR EVERY IMAGE',...rules.map(([b,t])=>`- ${b}: ${t}`),'- Framing: my video covers the lower left and captions the lower middle. Keep faces and belts in the upper half; leave the lower left calm.','','IMAGES TO CREATE',...bob.map(([n,f,h,d])=>`${n}. ${h} (${f})\n   ${d}`),'','Character references: Laura (apple), Jessie (rectangle), Penelope (pear) - photos in the brief page.'].join('\n');
+const b=document.getElementById('copy'),m=document.getElementById('copied');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);m.textContent='Copied'}catch(e){m.textContent='Copy blocked: select the text on the page instead'}});
+addEventListener('claude:export',e=>e.detail.setRows('#bob',bob.map(([n,f,h,d])=>({Number:n,File:f,Image:h,Details:d}))));
+}
+</script>
+</body>
+</html>
