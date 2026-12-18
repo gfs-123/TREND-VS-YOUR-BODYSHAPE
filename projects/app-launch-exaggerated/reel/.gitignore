@@ -4,3 +4,4 @@ node_modules/
 assets/aerial-duomo.mp4
 renders/app-launch-v3.mp4
 renders/app-launch-v4.mp4
+.transcode-cache/
