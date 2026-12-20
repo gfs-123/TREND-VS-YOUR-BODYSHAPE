@@ -18,3 +18,9 @@ while the full-screen picture changes on every phrase, about every 3 seconds. Fo
    writes `out/<id>/`, a HyperFrames project: preview, check and render it there.
 
 Without a video or transcript the timing is estimated from the word count (draft only).
+
+## Second layout: cards
+
+`--layout cards` (or `"layout": "cards"` in the episode) puts your video full-screen, filmed in a room with plenty
+going on behind you, and floats each picture over you as a card, with one big italic word at a time as captions.
+Modelled on lydiaahartley's reels (2026-12-20): about one card every 1.7 s. Output goes to `out/<id>-cards/`.

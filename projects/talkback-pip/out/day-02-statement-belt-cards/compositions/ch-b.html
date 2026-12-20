@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  .pic { position: absolute; inset: 0; overflow: hidden; background: #111111; }
+  .pic .push { position: absolute; inset: 0; }
+  .pic img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .pic.ref, .pic.need { background: #F6F1E7; }
+  .pic.ref img { left: 250px; top: 340px; width: 580px; height: 760px; box-shadow: 0 18px 50px rgba(17,17,17,.18); }
+  .pic.ref .credit { position: absolute; left: 264px; top: 354px; margin: 0; padding: 6px 12px; background: rgba(17,17,17,.6);
+                     font: 500 28px Montserrat; color: #fff; letter-spacing: .02em; }
+  .pic.need .push { border: 3px solid #B99042; inset: 320px 192px 780px 120px; }
+  .pic.need .tag { margin: 70px 0 0; text-align: center; font: 600 28px Montserrat; letter-spacing: .25em; text-transform: uppercase; color: #111111; opacity: .75; }
+  .pic.need .desc { margin: 36px 48px 0; text-align: center; font: 500 46px/1.25 Montserrat; color: #111111; }
+  .word { position: absolute; left: 120px; width: 768px; top: 470px; margin: 0; text-align: center; font: 600 128px/1.05 Montserrat;
+          color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); text-transform: lowercase; }
+  .ref .word { top: 560px; font-size: 96px; }
+  .need .word { color: #111111; text-shadow: none; top: 600px; left: 150px; width: 708px; font-size: 64px; font-weight: 700; }
+  .pic, .pic.ref, .pic.need { background: transparent; overflow: visible; }
+  .pic img, .pic.ref img { left: 170px; top: 300px; width: 740px; height: 920px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .pic.ref .credit { left: 184px; top: 314px; }
+  .pic.need .push { background: #F6F1E7; inset: 300px 170px 700px 170px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  </style>
+  <div id="root" data-composition-id="ch-b" data-width="1080" data-height="1920">
+    <div id="ch-b-p7" data-start="0" data-duration="4.3" class="clip pic need"><div class="push"><p class="tag">picture needed</p><p class="desc">Laura (apple): knit tucked, belt tight at the waist</p></div></div>
+    <div id="ch-b-p8" data-start="4.3" data-duration="3.63" class="clip pic"><div class="push"><img src="assets/03-full-length-v2-master.jpg" alt=""></div></div>
+    <div id="ch-b-p9" data-start="7.93" data-duration="5.85" class="clip pic need"><div class="push"><p class="tag">picture needed</p><p class="desc">Laura HER STYLE: long knit, wide belt loose at the hip</p></div></div>
+    <div id="ch-b-p10" data-start="13.78" data-duration="3.26" class="clip pic need"><div class="push"><p class="tag">picture needed</p><p class="desc">Jessie (rectangle) HER STYLE: same idea</p></div></div>
+    <div id="ch-b-p11" data-start="17.04" data-duration="1.48" class="clip pic"><div class="push"><img src="assets/04-full-length-master.jpg" alt=""></div></div>
+    <div id="ch-b-p12" data-start="18.52" data-duration="6.59" class="clip pic need"><div class="push"><p class="tag">picture needed</p><p class="desc">Penelope (pear) HER STYLE: belt just above the widest part of the hip</p></div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch-b-p7 .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, 0);
+    tl.fromTo("#ch-b-p8 .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, 4.3);
+    tl.fromTo("#ch-b-p9 .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, 7.93);
+    tl.fromTo("#ch-b-p10 .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, 13.78);
+    tl.fromTo("#ch-b-p11 .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, 17.04);
+    tl.fromTo("#ch-b-p12 .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, 18.52);
+
+    window.__timelines["ch-b"] = tl;
+  </script>
+</template>

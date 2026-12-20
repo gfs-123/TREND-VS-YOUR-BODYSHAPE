@@ -22,7 +22,13 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const epFile = process.argv[2];
 if (!epFile) throw Error('usage: node projects/talkback-pip/build.mjs <episode.json>');
 const ep = JSON.parse(readFileSync(resolve(REPO, epFile), 'utf8'));
-const OUT = join(REPO, 'projects/talkback-pip/out', ep.id);
+// Two layouts: "pip" (her in a small lower-left window, pictures full-screen) and "cards" (her full-screen in her room,
+// pictures float over her as cards, one big word at a time). `--layout cards` overrides the episode's "layout".
+const li = process.argv.indexOf('--layout');
+const LAYOUT = li > 0 ? process.argv[li + 1] : ep.layout || 'pip';
+if (!['pip', 'cards'].includes(LAYOUT)) throw Error(`unknown layout ${LAYOUT}`);
+const CARDS = LAYOUT === 'cards';
+const OUT = join(REPO, 'projects/talkback-pip/out', ep.id + (CARDS ? '-cards' : ''));
 rmSync(join(OUT, 'compositions'), {recursive: true, force: true});
 mkdirSync(join(OUT, 'compositions'), {recursive: true});
 mkdirSync(join(OUT, 'assets'), {recursive: true});
@@ -93,7 +99,11 @@ const pictureCss = `
   .word { position: absolute; left: 120px; width: 768px; top: 470px; margin: 0; text-align: center; font: 600 128px/1.05 Montserrat;
           color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); text-transform: lowercase; }
   .ref .word { top: 560px; font-size: 96px; }
-  .need .word { color: ${C.ink}; text-shadow: none; top: 600px; left: 150px; width: 708px; font-size: 64px; font-weight: 700; }`;
+  .need .word { color: ${C.ink}; text-shadow: none; top: 600px; left: 150px; width: 708px; font-size: 64px; font-weight: 700; }` + (CARDS ? `
+  .pic, .pic.ref, .pic.need { background: transparent; overflow: visible; }
+  .pic img, .pic.ref img { left: 170px; top: 300px; width: 740px; height: 920px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .pic.ref .credit { left: 184px; top: 314px; }
+  .pic.need .push { background: ${C.cream}; inset: 300px 170px 700px 170px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }` : '');
 
 function scene(id, body, script, css = '') {
   return `<template>
@@ -122,10 +132,10 @@ for (const ch of ['a', 'b', 'c', 'd']) {
   for (const b of bs) {
     const pid = `${id}-p${b.i}`, st = b.start - s0, d = b.end - b.start;
     let pic = picture(b, pid, st, d);
-    if (b.word) pic = pic.replace(/<\/div><\/div>$/, `</div><p id="${pid}-w" class="word">${esc(b.word)}</p></div>`);
+    if (b.word && !CARDS) pic = pic.replace(/<\/div><\/div>$/, `</div><p id="${pid}-w" class="word">${esc(b.word)}</p></div>`);
     body += `    ${pic}\n`;
     js += `    tl.fromTo("#${pid} .push", {scale: 1.06}, {scale: 1, duration: 0.5, ease: "expo.out"}, ${r3(st)});\n`;
-    if (b.word) js += `    tl.fromTo("#${pid}-w", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, ${r3(st + 0.15)});\n`;
+    if (b.word && !CARDS) js += `    tl.fromTo("#${pid}-w", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out"}, ${r3(st + 0.15)});\n`;
   }
   writeFileSync(join(OUT, 'compositions', `${id}.html`), scene(id, body, js));
   hosts.push({id, start: s0, dur: s1 - s0, track: 1});
@@ -190,7 +200,7 @@ for (const ch of ['a', 'b', 'c', 'd']) {
   words.forEach((w, i) => {
     g.push(w);
     const next = words[i + 1];
-    if (!next || g.length === 4 || /[.!?:,]$/.test(w.text) || next.beat !== w.beat) { groups.push(g); g = []; }
+    if (!next || g.length === (CARDS ? 1 : 4) || /[.!?:,]$/.test(w.text) || next.beat !== w.beat) { groups.push(g); g = []; }
   });
   const onCream = t => { const b = beats.find(x => t >= x.start && t < x.end); return b && !b.cover && b.ch !== 'end' && !b.src; };
   const usable = groups.filter(gr => !beats[gr[0].beat].cover && beats[gr[0].beat].ch !== 'end');
@@ -198,12 +208,16 @@ for (const ch of ['a', 'b', 'c', 'd']) {
     const at = x => Math.max(0.15, x[0].start - 0.05);
     const s = at(gr), e = usable[k + 1] ? at(usable[k + 1]) - 0.02 : gr.at(-1).end + 0.4;
     const text = gr.map(w => w.text).join(' ').replace(/[.,:]$/, '').toLowerCase();
+    if (CARDS) return `    <div id="cap${k}" class="clip cap" data-start="${r3(s)}" data-duration="${r3(e - s)}"><span${gr[0].text.length > 8 ? ' style="font-size:80px"' : ''}>${esc(gr[0].text.replace(/[.,:!?]$/, ''))}</span></div>`;
     return `    <div id="cap${k}" class="clip cap${onCream(gr[0].start) ? ' dark' : ''}" data-start="${r3(s)}" data-duration="${r3(e - s)}"><span>${esc(text)}</span></div>`;
   }).join('\n');
   const css = `
     .cap { position: absolute; left: 120px; width: 660px; top: 1150px; text-align: center; overflow: visible; }
     .cap span { display: inline-block; padding: 4px 16px 6px; background: rgba(17,17,17,.5); font: 600 46px/1.15 Montserrat; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
-    .cap.dark span { background: none; color: ${C.ink}; text-shadow: none; }`;
+    .cap.dark span { background: none; color: ${C.ink}; text-shadow: none; }` + (CARDS ? `
+    .cap { left: 120px; width: 768px; top: 1100px; }
+    .cap span { background: none; padding: 0; font: italic 700 104px/1.1 Montserrat; color: ${C.cream};
+                -webkit-text-stroke: 2px ${C.ink}; paint-order: stroke fill; text-shadow: 0 4px 24px rgba(0,0,0,.55); }` : '');
   writeFileSync(join(OUT, 'compositions', `${id}.html`), scene(id, body, '', css));
   hosts.push({id, start: 0, dur: endStart, track: 3, kind: 'captions'});
 }
@@ -211,7 +225,7 @@ for (const ch of ['a', 'b', 'c', 'd']) {
 // ---- root: scene hosts, and her window (one video with sound; a labelled slot until the video exists)
 const talk = ep.talk?.src
   ? `<video id="talk" class="clip" data-start="0" data-duration="${DUR}" data-track-index="2" data-has-audio="true" playsinline src="${asset(ep.talk.src)}"></video>`
-  : `<p class="pip-need">your video</p>`;
+  : `<p class="pip-need">${CARDS ? 'your video, full screen' : 'your video'}</p>`;
 const html = `<!doctype html>
 <html>
 <head>
@@ -223,6 +237,9 @@ const html = `<!doctype html>
     #pip { position: absolute; left: ${PIP.x}px; top: ${PIP.y}px; width: ${PIP.w}px; height: ${PIP.h}px; overflow: hidden;
            border: 4px solid ${C.cream}; box-shadow: 0 12px 40px rgba(0,0,0,.35); background: ${C.cream}; z-index: 5; opacity: 0; }
     #pip video { position: absolute; left: 0; top: 0; width: ${PIP.w}px; height: ${PIP.h}px; object-fit: cover; }
+    ${CARDS ? `#pip { left: 0; top: 0; width: ${W}px; height: ${H}px; border: 0; box-shadow: none; z-index: 0; background: #6d6253; }
+    #pip video { width: ${W}px; height: ${H}px; }
+    .pip-need { margin-top: 1500px !important; color: ${C.cream} !important; }` : ''}
     .pip-need { margin: 250px 0 0; text-align: center; font: 600 28px Montserrat; letter-spacing: .2em; text-transform: uppercase; color: ${C.ink}; }
   </style>
 </head>

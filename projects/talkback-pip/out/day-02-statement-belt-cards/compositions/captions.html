@@ -1,0 +1,230 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  .pic { position: absolute; inset: 0; overflow: hidden; background: #111111; }
+  .pic .push { position: absolute; inset: 0; }
+  .pic img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .pic.ref, .pic.need { background: #F6F1E7; }
+  .pic.ref img { left: 250px; top: 340px; width: 580px; height: 760px; box-shadow: 0 18px 50px rgba(17,17,17,.18); }
+  .pic.ref .credit { position: absolute; left: 264px; top: 354px; margin: 0; padding: 6px 12px; background: rgba(17,17,17,.6);
+                     font: 500 28px Montserrat; color: #fff; letter-spacing: .02em; }
+  .pic.need .push { border: 3px solid #B99042; inset: 320px 192px 780px 120px; }
+  .pic.need .tag { margin: 70px 0 0; text-align: center; font: 600 28px Montserrat; letter-spacing: .25em; text-transform: uppercase; color: #111111; opacity: .75; }
+  .pic.need .desc { margin: 36px 48px 0; text-align: center; font: 500 46px/1.25 Montserrat; color: #111111; }
+  .word { position: absolute; left: 120px; width: 768px; top: 470px; margin: 0; text-align: center; font: 600 128px/1.05 Montserrat;
+          color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); text-transform: lowercase; }
+  .ref .word { top: 560px; font-size: 96px; }
+  .need .word { color: #111111; text-shadow: none; top: 600px; left: 150px; width: 708px; font-size: 64px; font-weight: 700; }
+  .pic, .pic.ref, .pic.need { background: transparent; overflow: visible; }
+  .pic img, .pic.ref img { left: 170px; top: 300px; width: 740px; height: 920px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .pic.ref .credit { left: 184px; top: 314px; }
+  .pic.need .push { background: #F6F1E7; inset: 300px 170px 700px 170px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .cap { position: absolute; left: 120px; width: 660px; top: 1150px; text-align: center; overflow: visible; }
+    .cap span { display: inline-block; padding: 4px 16px 6px; background: rgba(17,17,17,.5); font: 600 46px/1.15 Montserrat; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+    .cap.dark span { background: none; color: #111111; text-shadow: none; }
+    .cap { left: 120px; width: 768px; top: 1100px; }
+    .cap span { background: none; padding: 0; font: italic 700 104px/1.1 Montserrat; color: #F6F1E7;
+                -webkit-text-stroke: 2px #111111; paint-order: stroke fill; text-shadow: 0 4px 24px rgba(0,0,0,.55); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="clip cap" data-start="3.14" data-duration="0.35"><span>Your</span></div>
+    <div id="cap1" class="clip cap" data-start="3.51" data-duration="0.35"><span>sweater</span></div>
+    <div id="cap2" class="clip cap" data-start="3.88" data-duration="0.35"><span>and</span></div>
+    <div id="cap3" class="clip cap" data-start="4.25" data-duration="0.35"><span>jeans</span></div>
+    <div id="cap4" class="clip cap" data-start="4.62" data-duration="0.35"><span>the</span></div>
+    <div id="cap5" class="clip cap" data-start="4.99" data-duration="0.35"><span>outfit</span></div>
+    <div id="cap6" class="clip cap" data-start="5.36" data-duration="0.35"><span>you</span></div>
+    <div id="cap7" class="clip cap" data-start="5.73" data-duration="0.35"><span>wear</span></div>
+    <div id="cap8" class="clip cap" data-start="6.1" data-duration="0.35"><span>every</span></div>
+    <div id="cap9" class="clip cap" data-start="6.47" data-duration="0.35"><span>single</span></div>
+    <div id="cap10" class="clip cap" data-start="6.84" data-duration="0.35"><span>week</span></div>
+    <div id="cap11" class="clip cap" data-start="7.21" data-duration="0.35"><span>are</span></div>
+    <div id="cap12" class="clip cap" data-start="7.58" data-duration="0.35"><span>missing</span></div>
+    <div id="cap13" class="clip cap" data-start="7.95" data-duration="0.35"><span>one</span></div>
+    <div id="cap14" class="clip cap" data-start="8.32" data-duration="0.65"><span>thing</span></div>
+    <div id="cap15" class="clip cap" data-start="8.99" data-duration="0.35"><span>Who</span></div>
+    <div id="cap16" class="clip cap" data-start="9.36" data-duration="0.35"><span>What</span></div>
+    <div id="cap17" class="clip cap" data-start="9.73" data-duration="0.35"><span>Wear</span></div>
+    <div id="cap18" class="clip cap" data-start="10.1" data-duration="0.35"><span>says</span></div>
+    <div id="cap19" class="clip cap" data-start="10.47" data-duration="0.35"><span>it's</span></div>
+    <div id="cap20" class="clip cap" data-start="10.84" data-duration="0.35"><span>the</span></div>
+    <div id="cap21" class="clip cap" data-start="11.21" data-duration="0.65"><span>belt</span></div>
+    <div id="cap22" class="clip cap" data-start="11.88" data-duration="0.35"><span>a</span></div>
+    <div id="cap23" class="clip cap" data-start="12.25" data-duration="0.35"><span>big</span></div>
+    <div id="cap24" class="clip cap" data-start="12.62" data-duration="0.35"><span>bold</span></div>
+    <div id="cap25" class="clip cap" data-start="12.99" data-duration="0.35"><span>buckle</span></div>
+    <div id="cap26" class="clip cap" data-start="13.36" data-duration="0.35"><span>on</span></div>
+    <div id="cap27" class="clip cap" data-start="13.73" data-duration="0.35"><span>your</span></div>
+    <div id="cap28" class="clip cap" data-start="14.1" data-duration="0.35"><span>jeans</span></div>
+    <div id="cap29" class="clip cap" data-start="14.47" data-duration="0.35"><span>with</span></div>
+    <div id="cap30" class="clip cap" data-start="14.84" data-duration="0.35"><span>the</span></div>
+    <div id="cap31" class="clip cap" data-start="15.21" data-duration="0.35"><span>knit</span></div>
+    <div id="cap32" class="clip cap" data-start="15.58" data-duration="0.35"><span>tucked</span></div>
+    <div id="cap33" class="clip cap" data-start="15.95" data-duration="0.35"><span>or</span></div>
+    <div id="cap34" class="clip cap" data-start="16.32" data-duration="0.35"><span>cropped</span></div>
+    <div id="cap35" class="clip cap" data-start="16.69" data-duration="0.35"><span>so</span></div>
+    <div id="cap36" class="clip cap" data-start="17.06" data-duration="0.35"><span>the</span></div>
+    <div id="cap37" class="clip cap" data-start="17.43" data-duration="0.35"><span>buckle</span></div>
+    <div id="cap38" class="clip cap" data-start="17.8" data-duration="0.65"><span>shows</span></div>
+    <div id="cap39" class="clip cap" data-start="18.47" data-duration="0.35"><span>On</span></div>
+    <div id="cap40" class="clip cap" data-start="18.84" data-duration="0.35"><span>the</span></div>
+    <div id="cap41" class="clip cap" data-start="19.21" data-duration="0.35"><span>street</span></div>
+    <div id="cap42" class="clip cap" data-start="19.58" data-duration="0.35"><span>it's</span></div>
+    <div id="cap43" class="clip cap" data-start="19.95" data-duration="0.35"><span>gold</span></div>
+    <div id="cap44" class="clip cap" data-start="20.32" data-duration="0.35"><span>ovals</span></div>
+    <div id="cap45" class="clip cap" data-start="20.69" data-duration="0.35"><span>and</span></div>
+    <div id="cap46" class="clip cap" data-start="21.06" data-duration="0.35"><span>silver</span></div>
+    <div id="cap47" class="clip cap" data-start="21.43" data-duration="0.35"><span>rings</span></div>
+    <div id="cap48" class="clip cap" data-start="21.8" data-duration="0.35"><span>with</span></div>
+    <div id="cap49" class="clip cap" data-start="22.17" data-duration="0.35"><span>leopard</span></div>
+    <div id="cap50" class="clip cap" data-start="22.54" data-duration="0.35"><span>knits</span></div>
+    <div id="cap51" class="clip cap" data-start="22.91" data-duration="0.35"><span>black</span></div>
+    <div id="cap52" class="clip cap" data-start="23.28" data-duration="0.35"><span style="font-size:80px">cardigans</span></div>
+    <div id="cap53" class="clip cap" data-start="23.65" data-duration="0.35"><span>and</span></div>
+    <div id="cap54" class="clip cap" data-start="24.02" data-duration="0.35"><span>grey</span></div>
+    <div id="cap55" class="clip cap" data-start="24.39" data-duration="0.65"><span style="font-size:80px">turtlenecks</span></div>
+    <div id="cap56" class="clip cap" data-start="25.06" data-duration="0.35"><span>Runway</span></div>
+    <div id="cap57" class="clip cap" data-start="25.43" data-duration="0.65"><span>way</span></div>
+    <div id="cap58" class="clip cap" data-start="26.1" data-duration="0.35"><span>tucked</span></div>
+    <div id="cap59" class="clip cap" data-start="26.47" data-duration="0.35"><span>in</span></div>
+    <div id="cap60" class="clip cap" data-start="26.84" data-duration="0.35"><span>tight</span></div>
+    <div id="cap61" class="clip cap" data-start="27.21" data-duration="0.35"><span>and</span></div>
+    <div id="cap62" class="clip cap" data-start="27.58" data-duration="0.35"><span>belted</span></div>
+    <div id="cap63" class="clip cap" data-start="27.95" data-duration="0.35"><span>at</span></div>
+    <div id="cap64" class="clip cap" data-start="28.32" data-duration="0.35"><span>the</span></div>
+    <div id="cap65" class="clip cap" data-start="28.69" data-duration="0.65"><span>waist</span></div>
+    <div id="cap66" class="clip cap" data-start="29.36" data-duration="0.35"><span>Your</span></div>
+    <div id="cap67" class="clip cap" data-start="29.73" data-duration="0.65"><span>way</span></div>
+    <div id="cap68" class="clip cap" data-start="30.4" data-duration="0.35"><span>if</span></div>
+    <div id="cap69" class="clip cap" data-start="30.77" data-duration="0.35"><span>you're</span></div>
+    <div id="cap70" class="clip cap" data-start="31.14" data-duration="0.35"><span>an</span></div>
+    <div id="cap71" class="clip cap" data-start="31.51" data-duration="0.35"><span>apple</span></div>
+    <div id="cap72" class="clip cap" data-start="31.88" data-duration="0.35"><span>or</span></div>
+    <div id="cap73" class="clip cap" data-start="32.25" data-duration="0.35"><span>a</span></div>
+    <div id="cap74" class="clip cap" data-start="32.62" data-duration="0.35"><span style="font-size:80px">rectangle</span></div>
+    <div id="cap75" class="clip cap" data-start="32.99" data-duration="0.35"><span>leave</span></div>
+    <div id="cap76" class="clip cap" data-start="33.36" data-duration="0.35"><span>the</span></div>
+    <div id="cap77" class="clip cap" data-start="33.73" data-duration="0.35"><span>knit</span></div>
+    <div id="cap78" class="clip cap" data-start="34.1" data-duration="0.35"><span>long</span></div>
+    <div id="cap79" class="clip cap" data-start="34.47" data-duration="0.35"><span>and</span></div>
+    <div id="cap80" class="clip cap" data-start="34.84" data-duration="0.35"><span>wear</span></div>
+    <div id="cap81" class="clip cap" data-start="35.21" data-duration="0.35"><span>the</span></div>
+    <div id="cap82" class="clip cap" data-start="35.58" data-duration="0.35"><span>belt</span></div>
+    <div id="cap83" class="clip cap" data-start="35.95" data-duration="0.35"><span>loosely</span></div>
+    <div id="cap84" class="clip cap" data-start="36.32" data-duration="0.35"><span>at</span></div>
+    <div id="cap85" class="clip cap" data-start="36.69" data-duration="0.35"><span>the</span></div>
+    <div id="cap86" class="clip cap" data-start="37.06" data-duration="0.35"><span>hip</span></div>
+    <div id="cap87" class="clip cap" data-start="37.43" data-duration="0.35"><span>over</span></div>
+    <div id="cap88" class="clip cap" data-start="37.8" data-duration="0.35"><span>the</span></div>
+    <div id="cap89" class="clip cap" data-start="38.17" data-duration="0.65"><span>sweater</span></div>
+    <div id="cap90" class="clip cap" data-start="38.84" data-duration="0.35"><span>You</span></div>
+    <div id="cap91" class="clip cap" data-start="39.21" data-duration="0.35"><span>get</span></div>
+    <div id="cap92" class="clip cap" data-start="39.58" data-duration="0.35"><span>a</span></div>
+    <div id="cap93" class="clip cap" data-start="39.95" data-duration="0.35"><span>soft</span></div>
+    <div id="cap94" class="clip cap" data-start="40.32" data-duration="0.35"><span>break</span></div>
+    <div id="cap95" class="clip cap" data-start="40.69" data-duration="0.35"><span>not</span></div>
+    <div id="cap96" class="clip cap" data-start="41.06" data-duration="0.35"><span>a</span></div>
+    <div id="cap97" class="clip cap" data-start="41.43" data-duration="0.65"><span>squeeze</span></div>
+    <div id="cap98" class="clip cap" data-start="42.1" data-duration="0.35"><span>If</span></div>
+    <div id="cap99" class="clip cap" data-start="42.47" data-duration="0.35"><span>you're</span></div>
+    <div id="cap100" class="clip cap" data-start="42.84" data-duration="0.35"><span>a</span></div>
+    <div id="cap101" class="clip cap" data-start="43.21" data-duration="0.35"><span>pear</span></div>
+    <div id="cap102" class="clip cap" data-start="43.58" data-duration="0.35"><span>belt</span></div>
+    <div id="cap103" class="clip cap" data-start="43.95" data-duration="0.35"><span>over</span></div>
+    <div id="cap104" class="clip cap" data-start="44.32" data-duration="0.35"><span>the</span></div>
+    <div id="cap105" class="clip cap" data-start="44.69" data-duration="0.35"><span>knit</span></div>
+    <div id="cap106" class="clip cap" data-start="45.06" data-duration="0.35"><span>just</span></div>
+    <div id="cap107" class="clip cap" data-start="45.43" data-duration="0.35"><span>above</span></div>
+    <div id="cap108" class="clip cap" data-start="45.8" data-duration="0.35"><span>the</span></div>
+    <div id="cap109" class="clip cap" data-start="46.17" data-duration="0.35"><span>widest</span></div>
+    <div id="cap110" class="clip cap" data-start="46.54" data-duration="0.35"><span>part</span></div>
+    <div id="cap111" class="clip cap" data-start="46.91" data-duration="0.35"><span>of</span></div>
+    <div id="cap112" class="clip cap" data-start="47.28" data-duration="0.35"><span>the</span></div>
+    <div id="cap113" class="clip cap" data-start="47.65" data-duration="0.35"><span>hip</span></div>
+    <div id="cap114" class="clip cap" data-start="48.02" data-duration="0.35"><span>so</span></div>
+    <div id="cap115" class="clip cap" data-start="48.39" data-duration="0.35"><span>the</span></div>
+    <div id="cap116" class="clip cap" data-start="48.76" data-duration="0.35"><span>eye</span></div>
+    <div id="cap117" class="clip cap" data-start="49.13" data-duration="0.35"><span>goes</span></div>
+    <div id="cap118" class="clip cap" data-start="49.5" data-duration="0.65"><span>up</span></div>
+    <div id="cap119" class="clip cap" data-start="50.17" data-duration="0.35"><span>Now</span></div>
+    <div id="cap120" class="clip cap" data-start="50.54" data-duration="0.35"><span>open</span></div>
+    <div id="cap121" class="clip cap" data-start="50.91" data-duration="0.35"><span>your</span></div>
+    <div id="cap122" class="clip cap" data-start="51.28" data-duration="0.65"><span style="font-size:80px">wardrobe</span></div>
+    <div id="cap123" class="clip cap" data-start="51.95" data-duration="0.35"><span>The</span></div>
+    <div id="cap124" class="clip cap" data-start="52.32" data-duration="0.35"><span style="font-size:80px">chunkiest</span></div>
+    <div id="cap125" class="clip cap" data-start="52.69" data-duration="0.35"><span>belt</span></div>
+    <div id="cap126" class="clip cap" data-start="53.06" data-duration="0.35"><span>you</span></div>
+    <div id="cap127" class="clip cap" data-start="53.43" data-duration="0.35"><span>own</span></div>
+    <div id="cap128" class="clip cap" data-start="53.8" data-duration="0.35"><span>the</span></div>
+    <div id="cap129" class="clip cap" data-start="54.17" data-duration="0.35"><span>one</span></div>
+    <div id="cap130" class="clip cap" data-start="54.54" data-duration="0.35"><span>from</span></div>
+    <div id="cap131" class="clip cap" data-start="54.91" data-duration="0.35"><span>the</span></div>
+    <div id="cap132" class="clip cap" data-start="55.28" data-duration="0.35"><span>2000s</span></div>
+    <div id="cap133" class="clip cap" data-start="55.65" data-duration="0.35"><span>that</span></div>
+    <div id="cap134" class="clip cap" data-start="56.02" data-duration="0.35"><span>western</span></div>
+    <div id="cap135" class="clip cap" data-start="56.39" data-duration="0.35"><span>belt</span></div>
+    <div id="cap136" class="clip cap" data-start="56.76" data-duration="0.35"><span>from</span></div>
+    <div id="cap137" class="clip cap" data-start="57.13" data-duration="0.35"><span>years</span></div>
+    <div id="cap138" class="clip cap" data-start="57.5" data-duration="0.65"><span>ago</span></div>
+    <div id="cap139" class="clip cap" data-start="58.17" data-duration="0.35"><span>Put</span></div>
+    <div id="cap140" class="clip cap" data-start="58.54" data-duration="0.35"><span>it</span></div>
+    <div id="cap141" class="clip cap" data-start="58.91" data-duration="0.35"><span>on</span></div>
+    <div id="cap142" class="clip cap" data-start="59.28" data-duration="0.35"><span>with</span></div>
+    <div id="cap143" class="clip cap" data-start="59.65" data-duration="0.35"><span>the</span></div>
+    <div id="cap144" class="clip cap" data-start="60.02" data-duration="0.35"><span>sweater</span></div>
+    <div id="cap145" class="clip cap" data-start="60.39" data-duration="0.35"><span>and</span></div>
+    <div id="cap146" class="clip cap" data-start="60.76" data-duration="0.35"><span>the</span></div>
+    <div id="cap147" class="clip cap" data-start="61.13" data-duration="0.35"><span>jeans</span></div>
+    <div id="cap148" class="clip cap" data-start="61.5" data-duration="0.35"><span>you</span></div>
+    <div id="cap149" class="clip cap" data-start="61.87" data-duration="0.35"><span>already</span></div>
+    <div id="cap150" class="clip cap" data-start="62.24" data-duration="0.65"><span>love</span></div>
+    <div id="cap151" class="clip cap" data-start="62.91" data-duration="0.35"><span>That's</span></div>
+    <div id="cap152" class="clip cap" data-start="63.28" data-duration="0.35"><span>the</span></div>
+    <div id="cap153" class="clip cap" data-start="63.65" data-duration="0.65"><span>look</span></div>
+    <div id="cap154" class="clip cap" data-start="64.32" data-duration="0.35"><span>Nothing</span></div>
+    <div id="cap155" class="clip cap" data-start="64.69" data-duration="0.65"><span>new</span></div>
+    <div id="cap156" class="clip cap" data-start="65.36" data-duration="0.35"><span>If</span></div>
+    <div id="cap157" class="clip cap" data-start="65.73" data-duration="0.35"><span>you</span></div>
+    <div id="cap158" class="clip cap" data-start="66.1" data-duration="0.35"><span>want</span></div>
+    <div id="cap159" class="clip cap" data-start="66.47" data-duration="0.35"><span>to</span></div>
+    <div id="cap160" class="clip cap" data-start="66.84" data-duration="0.35"><span>add</span></div>
+    <div id="cap161" class="clip cap" data-start="67.21" data-duration="0.35"><span>one</span></div>
+    <div id="cap162" class="clip cap" data-start="67.58" data-duration="0.35"><span>piece</span></div>
+    <div id="cap163" class="clip cap" data-start="67.95" data-duration="0.35"><span>choose</span></div>
+    <div id="cap164" class="clip cap" data-start="68.32" data-duration="0.35"><span>a</span></div>
+    <div id="cap165" class="clip cap" data-start="68.69" data-duration="0.35"><span>wide</span></div>
+    <div id="cap166" class="clip cap" data-start="69.06" data-duration="0.35"><span>leather</span></div>
+    <div id="cap167" class="clip cap" data-start="69.43" data-duration="0.35"><span>belt</span></div>
+    <div id="cap168" class="clip cap" data-start="69.8" data-duration="0.35"><span>with</span></div>
+    <div id="cap169" class="clip cap" data-start="70.17" data-duration="0.35"><span>a</span></div>
+    <div id="cap170" class="clip cap" data-start="70.54" data-duration="0.35"><span style="font-size:80px">sculptural</span></div>
+    <div id="cap171" class="clip cap" data-start="70.91" data-duration="0.35"><span>gold</span></div>
+    <div id="cap172" class="clip cap" data-start="71.28" data-duration="0.65"><span>buckle</span></div>
+    <div id="cap173" class="clip cap" data-start="71.95" data-duration="0.35"><span>You'll</span></div>
+    <div id="cap174" class="clip cap" data-start="72.32" data-duration="0.35"><span>wear</span></div>
+    <div id="cap175" class="clip cap" data-start="72.69" data-duration="0.35"><span>it</span></div>
+    <div id="cap176" class="clip cap" data-start="73.06" data-duration="0.35"><span>for</span></div>
+    <div id="cap177" class="clip cap" data-start="73.43" data-duration="0.35"><span>years</span></div>
+    <div id="cap178" class="clip cap" data-start="73.8" data-duration="0.35"><span>on</span></div>
+    <div id="cap179" class="clip cap" data-start="74.17" data-duration="0.35"><span>coats</span></div>
+    <div id="cap180" class="clip cap" data-start="74.54" data-duration="0.35"><span>and</span></div>
+    <div id="cap181" class="clip cap" data-start="74.91" data-duration="0.35"><span>dresses</span></div>
+    <div id="cap182" class="clip cap" data-start="75.28" data-duration="0.65"><span>too</span></div>
+    <div id="cap183" class="clip cap" data-start="75.95" data-duration="0.35"><span>You're</span></div>
+    <div id="cap184" class="clip cap" data-start="76.32" data-duration="0.35"><span>not</span></div>
+    <div id="cap185" class="clip cap" data-start="76.69" data-duration="0.35"><span>too</span></div>
+    <div id="cap186" class="clip cap" data-start="77.06" data-duration="0.35"><span>old</span></div>
+    <div id="cap187" class="clip cap" data-start="77.43" data-duration="0.35"><span>for</span></div>
+    <div id="cap188" class="clip cap" data-start="77.8" data-duration="0.35"><span>a</span></div>
+    <div id="cap189" class="clip cap" data-start="78.17" data-duration="0.65"><span style="font-size:80px">statement</span></div>
+    <div id="cap190" class="clip cap" data-start="78.84" data-duration="0.35"><span>You</span></div>
+    <div id="cap191" class="clip cap" data-start="79.21" data-duration="0.35"><span>ARE</span></div>
+    <div id="cap192" class="clip cap" data-start="79.58" data-duration="0.35"><span>the</span></div>
+    <div id="cap193" class="clip cap" data-start="79.95" data-duration="0.78"><span style="font-size:80px">statement</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
