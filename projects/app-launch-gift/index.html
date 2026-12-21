@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #vwrap { position: absolute; inset: 0; transform-origin: 50% 30%; }
+      #a-roll { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #scrim { position: absolute; left: 0; right: 0; top: 820px; height: 1100px; background: linear-gradient(180deg, rgba(12,6,4,0) 0%, rgba(12,6,4,0.72) 38%, rgba(12,6,4,0.78) 100%); }
+      #hook { position: absolute; left: 70px; right: 70px; top: 1000px; text-align: center; }
+      #hook .h1 { font-family: "Playfair Display", serif; font-weight: 700; font-size: 104px; line-height: 1.02; color: #fffaf2; text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
+      #hook .h2 { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 104px; line-height: 1.02; color: #f0cf7e; text-shadow: 0 4px 24px rgba(0,0,0,0.75); margin-top: 6px; }
+      #hook .rule { width: 0; height: 4px; margin: 34px auto 0; background: #e8c36a; }
+      #pay { position: absolute; left: 80px; right: 80px; top: 300px; text-align: center; opacity: 0; }
+      #pay .p1 { display: inline-block; padding: 14px 34px 20px; border-radius: 60px; background: rgba(14,8,6,0.72); font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 64px; color: #f0cf7e; }
+      #cgi { position: absolute; left: 70px; top: 300px; padding: 6px 16px; border-radius: 20px; background: rgba(20,12,8,0.6); color: #fffaf2; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.2em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.58" data-width="1080" data-height="1920">
+      <div id="vwrap">
+        <video id="a-roll" class="clip" src="assets/gift-final.mp4" playsinline data-start="0" data-duration="21.58" data-track-index="0" data-has-audio="true"></video>
+      </div>
+      <div id="scrim"></div>
+      <div id="hook">
+        <div class="h1">What's inside</div>
+        <div class="h2">Milan's biggest gift?</div>
+        <div class="rule"></div>
+      </div>
+      <div id="pay"><div class="p1">Your personal stylist.</div></div>
+      <div id="cgi" class="clip" data-start="0" data-duration="20">CGI</div>
+      <audio id="sfx-whoosh" class="clip" src="assets/whoosh-spin.mp3" data-start="0" data-duration="1.2" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-sparkle" class="clip" src="assets/sparkle.mp3" data-start="12.6" data-duration="1.5" data-track-index="3" data-volume="0.7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // hook: on screen from the very first frame, with a punch-in on the footage
+      tl.fromTo("#vwrap", { scale: 1.14 }, { scale: 1, duration: 1.3, ease: "expo.out" }, 0);
+      tl.fromTo("#hook .h1", { scale: 1.18, opacity: 1 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, 0);
+      tl.fromTo("#hook .h2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.35);
+      tl.fromTo("#hook .rule", { width: 0 }, { width: 220, duration: 0.6, ease: "power2.out" }, 0.6);
+      tl.to("#hook", { opacity: 0, y: 30, duration: 0.3, ease: "power2.in" }, 2.5);
+      tl.fromTo("#scrim", { opacity: 1 }, { opacity: 0, duration: 0.5 }, 2.5);
+      // payoff when she steps out of the phone
+      tl.fromTo("#pay", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 14.2);
+      tl.to("#pay", { opacity: 0, duration: 0.35 }, 17.4);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
