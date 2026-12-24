@@ -1,0 +1,172 @@
+{
+ "fps": 24,
+ "turn": 0.56,
+ "duration": 31.5,
+ "cards": [
+  {
+   "at": 0,
+   "text": [
+    "There's SO much",
+    "noise on",
+    "social media"
+   ],
+   "bg": "white-walk.mp4",
+   "clipStart": 0.0
+  },
+  {
+   "at": 3.2,
+   "text": [
+    "We love it…",
+    "but noise brings",
+    "comparison"
+   ],
+   "bg": "leather-galleria.jpg",
+   "x": 0.5,
+   "y": 0.09,
+   "h": 0.8
+  },
+  {
+   "at": 5.3,
+   "text": [
+    "And comparison",
+    "brings",
+    "nervous energy"
+   ],
+   "bg": "brera-walk.mp4",
+   "clipStart": 0.0
+  },
+  {
+   "at": 7.4,
+   "text": [
+    "Click here.",
+    "Comment this.",
+    "Do more."
+   ],
+   "bg": "silver-galleria.jpg",
+   "x": 0.505,
+   "y": 0.14,
+   "h": 0.72
+  },
+  {
+   "at": 9.5,
+   "text": [
+    "Sometimes it",
+    "makes you",
+    "feel behind"
+   ],
+   "bg": "white-tree.jpg",
+   "x": 0.51,
+   "y": 0,
+   "h": 0.98
+  },
+  {
+   "at": 11.6,
+   "text": [
+    "You're",
+    "NOT behind."
+   ],
+   "bg": "red-duomo.jpg",
+   "x": 0.43,
+   "y": 0,
+   "h": 0.9,
+   "face": "smile"
+  },
+  {
+   "at": 14.2,
+   "text": [
+    "Everyone's",
+    "on their",
+    "own journey"
+   ],
+   "bg": "brera-walk.mp4",
+   "clipStart": 1.7
+  },
+  {
+   "at": 16.3,
+   "text": [
+    "So I paused.",
+    "And reflected."
+   ],
+   "bg": "purple-window.jpg",
+   "x": 0.64,
+   "y": 0,
+   "h": 0.8
+  },
+  {
+   "at": 18.4,
+   "text": [
+    "And it was",
+    "amazing",
+    "for me"
+   ],
+   "bg": "leather-galleria.jpg",
+   "x": 0.5,
+   "y": 0.13,
+   "h": 0.58
+  },
+  {
+   "at": 20.5,
+   "text": [
+    "2027…",
+    "I'm back"
+   ],
+   "bg": "white-walk.mp4",
+   "clipStart": 1.3
+  },
+  {
+   "at": 22.6,
+   "text": [
+    "With a",
+    "brand new app"
+   ],
+   "bg": "red-duomo.jpg",
+   "x": 0.43,
+   "y": 0.02,
+   "h": 0.64
+  },
+  {
+   "at": 24.7,
+   "text": [
+    "A new",
+    "12-week",
+    "program"
+   ],
+   "bg": "purple-window.jpg",
+   "x": 0.62,
+   "y": 0.03,
+   "h": 0.64
+  },
+  {
+   "at": 26.8,
+   "text": [
+    "And a whole",
+    "Refind HER"
+   ],
+   "bg": "silver-galleria.jpg",
+   "x": 0.505,
+   "y": 0.17,
+   "h": 0.58
+  },
+  {
+   "at": 28.9,
+   "text": [
+    "Live on",
+    "Google Play 🎉"
+   ],
+   "bg": "brera-walk.mp4",
+   "clipStart": 3.2,
+   "face": "wink"
+  }
+ ],
+ "finals": {
+  "gfs": [
+   "Live on",
+   "Google Play 🎉"
+  ],
+  "ignite": [
+   "15 January.",
+   "Just 10 women.",
+   "Comment HER 💬"
+  ]
+ }
+}

@@ -6,6 +6,7 @@ Videos and posts for the "Trend vs Your Body Shape" series (Refind Her. Restyle 
 - `projects/pyjama-party-trend/`: Day 1, pyjamas are partywear. Storyboard generator (`build-storyboard.mjs`),
   runway source photos, storyboard sheets, and `post/` (6-slide Instagram carousel, its HTML source and caption).
 - `projects/jumpsuit-every-body/`: the jumpsuit look on all five body shapes (storyboard, clip frames, narration preview).
+- `projects/love-notes-door/`: cue cards at the front door (31.5 s reel, GFS and Ignite endings); each turned card changes the place and look.
 - `pieces/`: the custom fashion-theme pieces these storyboards use. To render, copy them into
   `library/themes/fashion/overlays/pieces/` of a ContentSkills checkout (and add catalog entries).
 - `characters/`: the five named characters (Helen, Jessie, Cheryl, Laura, Penelope), one per body shape. See characters/README.md.
