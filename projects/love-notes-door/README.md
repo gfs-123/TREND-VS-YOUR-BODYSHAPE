@@ -7,10 +7,10 @@ Each turned card wipes to a new place and look. 1080x1920, 24 fps, 31.5 s, two e
 - `reel/notes.json`: the words, timings, backgrounds and the two final cards. Edit here to change the film.
 - `reel/index.html` draws a frame, `reel/render.cjs` renders the frames, `reel/score.py` makes the soundtrack, `reel/mux.sh` joins them.
 
-## Second reel: the comeback (35 s)
+## Second reel: the comeback (38.5 s)
 
 `out/love-notes-comeback.mp4`, words and timings in `reel/notes-comeback.json`, footage in `assets/comeback/`.
-Cards 1-3 at home with a face mask and tea, 4-10 walking in Milan, 11-14 by the Christmas lights, last card held 4 s.
+Cards 1-3 at home with a face mask and tea, 4-10 walking in Milan, 11-14 by the Christmas lights, last card held 4 s, then the phone with the logo.
 Build it with `NOTES=notes-comeback.json V=comeback` set for render.cjs and score.py, then `reel/mux.sh comeback <work> <wav>`.
 If you replace a clip, clear the work folder first: extracted frames are cached there by file name.
 
