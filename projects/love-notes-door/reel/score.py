@@ -19,7 +19,7 @@ def note(n,t,v,L):
     rel=np.ones(ln);st=int(L*SR)
     if ln>st: rel[st:]=np.exp(-np.arange(ln-st)/(.22*SR))
     i=int(max(0,t+rng.normal(0,.007))*SR);out=(out*rel[:,None])[:len(mus)-i];mus[i:i+len(out)]+=out*v*(1+rng.normal(0,.05))
-at=[c['at'] for c in cfg['cards']]+[cfg['duration']];at[0]=1.1
+at=[c['at'] for c in cfg['cards']]+[cfg['duration']];at[0]=0.05 if cfg.get('nodoor') else 1.1
 # bass, arpeggio, melody as (eighth, note); eighths divide each card into 8
 B=[('D3',['A3','D4','F#4','A3'],[(2,'F#5'),(5,'E5'),(6,'D5')],.5),
 ('B2',['F#3','B3','D4','F#3'],[(1,'F#5'),(4,'D5'),(6,'E5')],.52),
@@ -36,10 +36,11 @@ B=[('D3',['A3','D4','F#4','A3'],[(2,'F#5'),(5,'E5'),(6,'D5')],.5),
 ('G2',['D3','B3','D4','G4'],[(0,'B5'),(2,'A5'),(4,'G5'),(6,'E5')],.95),
 ('D2',['D3','A3','D4','F#4'],[(0,'F#5'),(2,'A5'),(4,'D6')],.8)]
 if 'score' in cfg: B=[(*B[k][:3],v) for k,v in cfg['score']]  # same bars, another order and strength
+hold=cfg.get('hold') or range(13,99)
 for i,(b,ar,me,v) in enumerate(B):
     t,T=at[i],at[i+1]-at[i]
-    if i>=13:T=2.1
-    e=T/8;last=i>=13;L=T if not last else 4
+    if i in hold:T=2.1
+    e=T/8;last=i in hold;L=T if not last else 4
     note(b,t,v*.75,L)
     if v>.7: note(midi(b)+12,t+.01,v*.45,L)
     for k in range(4 if last else 8):
@@ -54,10 +55,11 @@ def put(f,t_peak,peak,rate=1):
     a=load(here+'/../audio/'+f,rate);p=np.abs(a).max(1).argmax();a=a/np.abs(a).max()*peak;i=int(t_peak*SR)-p
     if i<0:a=a[-i:];i=0
     fx[i:i+len(a)]+=a
-k=load(here+'/../audio/knock.mp3');k=k/np.abs(k).max()*.5;fx[:len(k)]+=k
-q=k[int(.19*SR):int(.36*SR)]*1.1;q[-480:]*=np.linspace(1,0,480)[:,None];fx[int(.37*SR):int(.37*SR)+len(q)]+=q  # third knock
-put('door.mp3',.80,.3)
-for i,t in enumerate(at[1:len(cfg['cards'])]): put(['page1.mp3','page3.mp3'][i%2],t,.2 if i%2==0 else .17,1+rng.uniform(-.08,.08))
+if not cfg.get('nodoor'):
+  k=load(here+'/../audio/knock.mp3');k=k/np.abs(k).max()*.5;fx[:len(k)]+=k
+  q=k[int(.19*SR):int(.36*SR)]*1.1;q[-480:]*=np.linspace(1,0,480)[:,None];fx[int(.37*SR):int(.37*SR)+len(q)]+=q  # third knock
+  put('door.mp3',.80,.3)
+for i,t in enumerate(cfg.get('pages') or at[1:len(cfg['cards'])]): put(['page1.mp3','page3.mp3'][i%2],t,.2 if i%2==0 else .17,1+rng.uniform(-.08,.08))
 mus*=.6/np.abs(mus).max();x=(mus+fx)[:N];f=int(1.0*SR);x[-f:]*=np.cos(np.linspace(0,np.pi/2,f))[:,None]**1.2
 import wave
 def w(p,a):

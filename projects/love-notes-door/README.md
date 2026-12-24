@@ -18,3 +18,8 @@ Rebuild: `WORK=/tmp/w V=gfs node reel/render.cjs`, `python3 reel/score.py <piano
 
 Credits: original piano cue played with Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Door, knock and paper sounds: ElevenLabs.
 Font: Covered By Your Grace (OFL). Her photos and clips are used as supplied; only cropped or slightly slowed.
+
+## Launch v4 with sound (54.5 s)
+
+`out/launch-v4-4x5-sound.mp4` and `out/launch-v4-9x16-sound.mp4`: her v4 cut (supplied silent, picture unchanged) with the piano cue timed to its
+scenes (`reel/score-v4.json`). The 9:16 version is cropped to the footage, without the blurred side bars.
