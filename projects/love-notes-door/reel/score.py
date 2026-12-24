@@ -2,7 +2,7 @@
 Piano: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0 (npm @audio-samples/piano-velocity8)."""
 import sys,json,subprocess,os,numpy as np
 from scipy.signal import fftconvolve,butter,sosfilt
-SR=48000;here=os.path.dirname(os.path.abspath(__file__));cfg=json.load(open(here+'/notes.json'));rng=np.random.default_rng(4)
+SR=48000;here=os.path.dirname(os.path.abspath(__file__));cfg=json.load(open(here+'/'+os.environ.get('NOTES','notes.json')));rng=np.random.default_rng(4)
 def load(f,rate=1.0):
     r=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'asetrate={int(44100*rate)},aresample={SR}' if rate!=1 else f'aresample={SR}','-ac','2','-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(r,np.float32).reshape(-1,2).astype(float)
@@ -35,6 +35,7 @@ B=[('D3',['A3','D4','F#4','A3'],[(2,'F#5'),(5,'E5'),(6,'D5')],.5),
 ('B2',['F#3','B3','D4','F#4'],[(0,'D6'),(3,'B5'),(6,'F#5')],.92),
 ('G2',['D3','B3','D4','G4'],[(0,'B5'),(2,'A5'),(4,'G5'),(6,'E5')],.95),
 ('D2',['D3','A3','D4','F#4'],[(0,'F#5'),(2,'A5'),(4,'D6')],.8)]
+if 'score' in cfg: B=[(*B[k][:3],v) for k,v in cfg['score']]  # same bars, another order and strength
 for i,(b,ar,me,v) in enumerate(B):
     t,T=at[i],at[i+1]-at[i]
     if i==13:T=2.1

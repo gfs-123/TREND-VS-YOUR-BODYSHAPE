@@ -4,16 +4,16 @@
 <script type=module>
 import * as T from 'three';
 const W=1080,H=1920,CW=880,CH=960,TOP=1120,HX=(W-CW)/2;
-const cfg=await (await fetch('notes.json')).json(), C=cfg.cards, FIN=new URLSearchParams(location.search).get('v')||'gfs', TURN=cfg.turn;
+const Q=new URLSearchParams(location.search), cfg=await (await fetch(Q.get('n')||'notes.json')).json(), C=cfg.cards, FIN=Q.get('v')||'gfs', TURN=cfg.turn;
 await document.fonts.load('100px Hand');
-C.at(-1).text=cfg.finals[FIN];
+if(cfg.finals) C.at(-1).text=cfg.finals[FIN];
 const out=document.getElementById('out').getContext('2d');
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sm=x=>{x=cl(x);return x*x*(3-2*x)}, eo=x=>1-Math.pow(1-cl(x),3);
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const img=src=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=src});
 const stills={}; for(const c of C) if(!c.bg.endsWith('.mp4')) stills[c.bg]=await img('../assets/'+c.bg);
 const frames={};
-async function clip(c,t){const n=Math.min(Math.floor((t-c.at+(c.at?TURN/2:0)+c.clipStart)*24)+1,c.bg.startsWith('white')?96:144);
+async function clip(c,t){const n=Math.min(Math.floor((t-c.at+(c.at?TURN/2:0)+c.clipStart)*24)+1,c.frames||(c.bg.startsWith('white')?96:144));
   const k=`/frames/${c.bg.replace('.mp4','')}/${String(Math.max(1,n)).padStart(3,'0')}.jpg`; return frames[k]??=await img(k)}
 async function bg(g,i,t){const c=C[i]; const life=(t-c.at)/(((C[i+1]?.at??cfg.duration)-c.at));
   if(c.bg.endsWith('.mp4')) return void g.drawImage(await clip(c,t),0,0,W,H);
@@ -32,7 +32,7 @@ function cardTex(c,i){const k=document.createElement('canvas');k.width=CW*1.5;k.
   for(let n=0;n<9000;n++){g.fillStyle=`rgba(90,70,40,${rnd()*.035})`;g.fillRect(rnd()*CW,rnd()*CH,1+rnd()*3,1)}
   g.fillStyle='#15130f';g.textAlign='center';g.textBaseline='middle';
   const n=c.text.length, fit=Math.min(...c.text.map(s=>{g.font='100px Hand';return (CW-90)/g.measureText(s).width*100}));
-  const sz=Math.min(fit,n==3?158:205), lh=Math.min(sz*.98,n==3?140:185), y0=(n==3?262:c.face?222:255)-(n-1)*lh/2;
+  const sz=Math.min(fit,n==4?132:n==3?158:205), lh=Math.min(sz*.98,n==4?118:n==3?140:185), y0=(n==4?275:n==3?262:c.face?222:255)-(n-1)*lh/2;
   c.text.forEach((s,j)=>{g.font=sz+'px Hand, "Noto Color Emoji"';g.save();g.translate(CW/2+(rnd()-.5)*14,y0+j*lh);g.rotate((rnd()-.5)*.035-.012);
     g.lineWidth=sz*.028;g.lineJoin='round';g.strokeStyle='#15130f';const w=s.replace(/\s*\p{Extended_Pictographic}/gu,''),em=s.slice(w.length).trim(),full=g.measureText(s).width,tw=g.measureText(w).width,x=(tw-full)/2;
     g.strokeText(w,x,0);g.fillText(w,x,0);if(em){g.textAlign='right';g.fillText(em,full/2,0)}g.restore()});
