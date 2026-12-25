@@ -23,3 +23,9 @@ Font: Covered By Your Grace (OFL). Her photos and clips are used as supplied; on
 
 `out/launch-v4-4x5-sound.mp4` and `out/launch-v4-9x16-sound.mp4`: her v4 cut (supplied silent, picture unchanged) with the piano cue timed to its
 scenes (`reel/score-v4.json`). The 9:16 version is cropped to the footage, without the blurred side bars.
+
+## Launch v5, 30 s
+
+`out/launch-v5-30s.mp4`: her blank-card v5 clip (720x1280, silent, not stored here) lettered and cut to 30 s by `reel/letter/letter.py <src> <out>`.
+Words, timings and gold accents are in `PLAN`; tracked card corners per frame are in `quads-v5.npz` (tied to that exact clip).
+Music timing: `reel/score-v5.json`. Font: Caveat Brush (OFL).
