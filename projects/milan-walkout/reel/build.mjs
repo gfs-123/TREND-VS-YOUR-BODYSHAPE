@@ -32,7 +32,8 @@ const LOOKS = [
     n: "02", title: "Black tailoring & fedora", sub: "all black, with a gold chain", note: ["gold chain =", "instant waist"],
     kicker: "THE DETAILS", head: ["THE", "DETAILS"], waist: 0.44, step: 1.38, fade: [92, 100],
     video: { src: "look2-walk-cut.webm", last: "look2-cut-last.png", dur: 1.7, rate: 0.7 },
-    wear: { piece: 2 },  // flies onto the bag she carries in the last frame of the clip
+    // the clean product cut-out flies onto the bag she carries (box: where it sits in the last frame of the clip, photo px)
+    wear: { piece: 2, src: "l2-acc-tight.png", box: [438, 800, 556, 1036], merge: true },
     grid: [
       { src: "l2-fedora.png", label: "black fedora" },
       { src: "l2-chain-belt.png", label: "gold chain belt" },
@@ -247,7 +248,7 @@ function lookScene(L) {
   // the accessory she wears flies off its photo on the right page and onto her (made by unwear.py)
   const Wr = L.wear, wb = Wr && boxes[Wr.piece];
   if (Wr) {
-    const J = JSON.parse(readFileSync(`assets/img/look${L.i}-wear.json`, "utf8"));
+    const J = Wr.box ? { box: Wr.box, w: L.photo.w, h: L.photo.h } : JSON.parse(readFileSync(`assets/img/look${L.i}-wear.json`, "utf8"));
     const k = iw / J.w;                                   // photo px -> page px, before the step out
     const [b0, b1, b2, b3] = J.box.map((v) => v * k);
     const ox = fx + BORDER, oy = fy + BORDER;
@@ -259,7 +260,9 @@ function lookScene(L) {
     const tFly = tWalk + 2.05, fly = 1.15;
     accMarkup = `
     <div id="${p}-wear" class="abs" style="left:${X0.toFixed(1)}px;top:${Y0.toFixed(1)}px;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px;z-index:36;overflow:visible">
-      <img id="${p}-wimg" src="assets/img/look${L.i}-wear.png" alt="" style="position:absolute;max-width:none;left:${(-b0 * S).toFixed(1)}px;top:${(-b1 * S).toFixed(1)}px;width:${(iw * S).toFixed(1)}px;height:${(ih * S).toFixed(1)}px"/>
+      ${Wr.src
+        ? `<img id="${p}-wimg" src="assets/img/${Wr.src}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain"/>`
+        : `<img id="${p}-wimg" src="assets/img/look${L.i}-wear.png" alt="" style="position:absolute;max-width:none;left:${(-b0 * S).toFixed(1)}px;top:${(-b1 * S).toFixed(1)}px;width:${(iw * S).toFixed(1)}px;height:${(ih * S).toFixed(1)}px"/>`}
     </div>`;
     accScript = `
     // dress her: the accessory lifts off its photo, arcs across the spread and lands where she wears it
@@ -273,7 +276,10 @@ function lookScene(L) {
     // it settles on her with a little bounce
     tl.fromTo("#${p}-wear", { scaleY: 1 }, { keyframes: [{ scaleY: 0.94, duration: 0.1 }, { scaleY: 1, duration: 0.18 }], ease: "sine.out", immediateRender: false }, ${(tFly + 0.3 + fly).toFixed(2)});
     tl.fromTo("#${p}-pi${Wr.piece}", { opacity: 0.15 }, { opacity: 1, duration: 0.5, immediateRender: false }, ${(tFly + 0.3 + fly + 0.3).toFixed(2)});
-    tl.fromTo("#${p}-wear", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});`;
+    ${Wr.merge
+      ? `// it lands on the bag in her hand and melts into it
+    tl.fromTo("#${p}-wear", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power1.in", immediateRender: false }, ${(tFly + 0.3 + fly + 0.1).toFixed(2)});`
+      : `tl.fromTo("#${p}-wear", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, ${(T.look - 0.3).toFixed(2)});`}`;
   }
   const body = `${bookShell(p, pickBg(L), left, right)}
     <!-- the photo on the left page -->

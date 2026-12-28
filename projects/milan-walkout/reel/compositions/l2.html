@@ -66,8 +66,8 @@
       <img id="l2-cut2" class="clip" data-start="3.43" data-duration="2.77" src="assets/img/look2-cut-last.png" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block;filter: drop-shadow(0 22px 26px rgba(30,20,8,0.38));"/>
     </div>
 
-    <div id="l2-wear" class="abs" style="left:397.7px;top:560.3px;width:160.7px;height:157.5px;z-index:36;overflow:visible">
-      <img id="l2-wimg" src="assets/img/look2-wear.png" alt="" style="position:absolute;max-width:none;left:-283.4px;top:-492.7px;width:455.4px;height:1214.4px"/>
+    <div id="l2-wear" class="abs" style="left:391.3px;top:573.6px;width:74.6px;height:149.3px;z-index:36;overflow:visible">
+      <img id="l2-wimg" src="assets/img/l2-acc-tight.png" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain"/>
     </div>
     <div id="l2-note" class="note" style="left:91px;top:1180px;z-index:34">gold chain =<br/>instant waist</div>
 
@@ -104,15 +104,16 @@
     // dress her: the accessory lifts off its photo, arcs across the spread and lands where she wears it
     tl.fromTo("#l2-wear", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.05);
     tl.fromTo("#l2-pi2", { opacity: 1 }, { opacity: 0.15, duration: 0.25, immediateRender: false }, 3.05);
-    tl.fromTo("#l2-wear", { x: 197, scale: 0.997, transformOrigin: "50% 50%" }, { x: 197, scale: 1.177, duration: 0.3, ease: "back.out(2)" }, 3.05);
-    tl.fromTo("#l2-wear", { x: 197, scale: 1.177 }, { x: 0, scale: 1, duration: 1.15, ease: "power2.inOut", immediateRender: false }, 3.35);
-    tl.fromTo("#l2-wear", { y: 327 }, { keyframes: [{ y: 301, duration: 0.3, ease: "power2.out" }, { y: -120, duration: 0.52, ease: "sine.out" }, { y: 0, duration: 0.63, ease: "power2.in" }] }, 3.05);
+    tl.fromTo("#l2-wear", { x: 246, scale: 1.073, transformOrigin: "50% 50%" }, { x: 246, scale: 1.266, duration: 0.3, ease: "back.out(2)" }, 3.05);
+    tl.fromTo("#l2-wear", { x: 246, scale: 1.266 }, { x: 0, scale: 1, duration: 1.15, ease: "power2.inOut", immediateRender: false }, 3.35);
+    tl.fromTo("#l2-wear", { y: 318 }, { keyframes: [{ y: 292, duration: 0.3, ease: "power2.out" }, { y: -120, duration: 0.52, ease: "sine.out" }, { y: 0, duration: 0.63, ease: "power2.in" }] }, 3.05);
     tl.fromTo("#l2-wear", { rotation: 0, rotationY: 0, transformPerspective: 900 }, { keyframes: [{ rotation: -14, rotationY: 30, duration: 0.5 }, { rotation: 8, rotationY: -20, duration: 0.5 }, { rotation: 0, rotationY: 0, duration: 0.45 }], ease: "sine.inOut" }, 3.05);
     tl.fromTo("#l2-wimg", { filter: "drop-shadow(0px 30px 22px rgba(30,20,8,0.45))" }, { filter: "drop-shadow(0px 0px 0px rgba(30,20,8,0))", duration: 0.35, ease: "power1.in", immediateRender: false }, 4.20);
     // it settles on her with a little bounce
     tl.fromTo("#l2-wear", { scaleY: 1 }, { keyframes: [{ scaleY: 0.94, duration: 0.1 }, { scaleY: 1, duration: 0.18 }], ease: "sine.out", immediateRender: false }, 4.50);
     tl.fromTo("#l2-pi2", { opacity: 0.15 }, { opacity: 1, duration: 0.5, immediateRender: false }, 4.80);
-    tl.fromTo("#l2-wear", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5.90);
+    // it lands on the bag in her hand and melts into it
+    tl.fromTo("#l2-wear", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power1.in", immediateRender: false }, 4.60);
     tl.fromTo("#l2-note", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 2.6);
     // the pieces land on the right page, one by one
     
